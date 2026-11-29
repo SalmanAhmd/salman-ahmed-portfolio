@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import Reveal from './Reveal'
 import SectionHeading from './SectionHeading'
-import { PROJECTS, type Project } from '../data/content'
+import { PROJECTS, SECTION_NUMBERS, type Project } from '../data/content'
 
 const linkClass =
   'group/link inline-flex min-h-8 items-center gap-1.5 py-1.5 text-sm font-medium text-accent-deep'
@@ -134,7 +134,9 @@ function ProjectRow({ project, defaultOpen, index }: { project: Project; default
                 <span className="text-[15px] text-ink-muted">- {project.subtitle}</span>
               ) : null}
             </span>
-            {project.kind ? <span className="label mt-2 block">{project.kind}</span> : null}
+            <span className="label mt-2 block">
+              {project.kind} · {project.status}
+            </span>
             {project.aiAssisted ? (
               <span className="label mt-2 block text-accent-deep">AI-assisted build</span>
             ) : null}
@@ -213,7 +215,7 @@ export default function Work() {
     <section id="work" className="section border-t border-line" aria-labelledby="work-title">
       <div className="container-page">
         <SectionHeading
-          index="03"
+          index={SECTION_NUMBERS.work}
           label="Selected work"
           title={<span id="work-title">Things I have actually built and shipped.</span>}
           intro="Some work that represent how I operate, a platform at scale, production mobile applications, and personal products I designed and shipped on my own."

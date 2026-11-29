@@ -1,13 +1,13 @@
 import Reveal from './Reveal'
 import SectionHeading from './SectionHeading'
-import { HORIZONS } from '../data/content'
+import { HORIZONS, SECTION_NUMBERS } from '../data/content'
 
 export default function Focus() {
   return (
     <section className="section border-t border-line" aria-labelledby="focus-title">
       <div className="container-page">
         <SectionHeading
-          index="09"
+          index={SECTION_NUMBERS.focus}
           label="What I’m building toward"
           title={<span id="focus-title">From frontend implementation to frontend systems.</span>}
           intro="A roadmap, not a course checklist, organised by what it adds to the work: depth in the tools, a wider frame around them, and leverage for the team."

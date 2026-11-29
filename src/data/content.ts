@@ -1,16 +1,44 @@
 import githubTotals from './github-totals.json'
 
+/** Build date, injected by Vite (`define` in vite.config.ts) so prerendered HTML and the browser agree. */
+export const BUILD_DATE = new Date(__BUILD_DATE__)
+
+const CAREER_START = new Date(2020, 5, 1) // June 2020, joined FynTune
+
+function fullYearsSince(start: Date, now: Date): number {
+  const years = now.getFullYear() - start.getFullYear()
+  const beforeAnniversary =
+    now.getMonth() < start.getMonth() ||
+    (now.getMonth() === start.getMonth() && now.getDate() < start.getDate())
+  return beforeAnniversary ? years - 1 : years
+}
+
 export const PROFILE = {
   name: 'Salman Ahmed Ansari',
   role: 'Sr. Lead Engineer, Frontend',
   location: 'Mumbai, Maharashtra, India',
-  experience: '6.5+ years building production software',
+  experience: `${fullYearsSince(CAREER_START, BUILD_DATE)}+ years building production software`,
   email: 'developer.salmanahmed@gmail.com',
   github: 'https://github.com/SalmanAhmd',
   linkedin: 'https://www.linkedin.com/in/ansari-salman',
   company: 'FynTune Solution Private Limited',
   since: 'June 2020',
   resume: '/SalmanResume.pdf',
+} as const
+
+/** Section numbers shown in each section's eyebrow label, in page order. */
+export const SECTION_NUMBERS = {
+  about: '01',
+  caseStudy: '02',
+  work: '03',
+  journey: '04',
+  experience: '05',
+  github: '06',
+  engineering: '07',
+  method: '08',
+  focus: '09',
+  notes: '10',
+  contact: '11',
 } as const
 
 export const NAV_LINKS = [
@@ -64,7 +92,7 @@ export const CASE_METRICS = [
     suffix: '+',
     label: 'routes',
     meaning:
-      'A route graph large enough that naive eager loading stops being viable, routing, splitting and loading strategy become architecture.',
+      'A route graph large enough that naive eager loading stops being viable: routing, splitting and loading strategy become architecture.',
   },
 ] as const
 
@@ -74,21 +102,21 @@ export const CASE_LAYERS = [
     title: 'Tenant',
     meta: 'entry',
     detail:
-      'The request arrives with a tenant identity. Everything downstream, theme, product catalogue, feature flags, navigation, resolves from it, so the shell never hard-codes which organization it is serving.',
+      'The request arrives with a tenant identity. Everything downstream (theme, product catalog, feature flags, navigation) resolves from it, so the shell never hard-codes which organization it is serving.',
   },
   {
     id: 'shell',
     title: 'Application Shell',
     meta: 'composition root',
     detail:
-      'The persistent frame: routing, layout, navigation, tenant theme. It owns what is shared across every screen and stays deliberately thin so tenant-specific behaviour enters through configuration, not conditionals scattered through components.',
+      'The persistent frame: routing, layout, navigation, tenant theme. It owns what is shared across every screen and stays deliberately thin so tenant-specific behavior enters through configuration, not conditionals scattered through components.',
   },
   {
     id: 'permissions',
     title: 'Permission Engine',
     meta: 'backend-driven',
     detail:
-      'Permissions are read from the backend rather than guessed in the client. The engine translates them into capabilities the UI can ask about "can this user see this block?", so access control has a single source of truth.',
+      'Permissions are read from the backend rather than guessed in the client. The engine translates them into capabilities the UI can ask about ("can this user see this block?"), so access control has a single source of truth.',
   },
   {
     id: 'features',
@@ -120,59 +148,35 @@ export const CASE_CHALLENGES = [
   },
   {
     title: 'Separating broker and insurer applications',
-    body: 'Defining the architectural boundaries that let broker and insurer applications live in independent repositories, cleaner ownership, independent releases and a path to onboard new insurer partners.',
+    body: 'Defining the architectural boundaries that let broker and insurer applications live in independent repositories, for cleaner ownership, independent releases and a path to onboard new insurer partners.',
   },
   {
-    title: 'Configuration-driven onboarding',
-    body: 'New brokers and insurers onboard with minimal custom development: products, branding, permissions and rules are configuration the platform reads, not code each client forks.',
-  },
-  {
-    title: 'Dynamic business rules',
-    body: 'Insurance products change constantly. Rules are resolved by the backend and consumed as data, so a pricing or eligibility change ships without a client release.',
+    title: 'Configuration-driven onboarding and rules',
+    body: 'Products, branding, permissions and rules are configuration the platform reads, not code each client forks. Business rules resolve on the backend, so a pricing or eligibility change ships without a client release.',
   },
   {
     title: 'Backend-driven permissions & conditional UI',
     body: 'The client renders from capabilities it is given, not roles it assumes. Blocks, actions and routes appear only where the permission engine allows them.',
   },
   {
-    title: 'Large route structure',
-    body: '500+ routes organized around feature ownership, with route-level code splitting, lazy loading and React Suspense keeping first paint small.',
+    title: '500+ routes, loaded on demand',
+    body: 'Routes organized around feature ownership, with route-level code splitting, lazy loading and React Suspense keeping first paint small, and render cost reviewed continuously.',
   },
   {
     title: 'Reusable modules & design system',
     body: '300+ modules built from shared primitives so new workflows are assembled, not rebuilt, and visual consistency survives team growth.',
   },
   {
-    title: 'Performance engineering',
-    body: 'Code splitting, lazy loading, image optimization and render-cost review applied continuously, because a platform this size makes every kilobyte and re-render visible to users.',
+    title: 'Modernization without a freeze',
+    body: 'React 16 → 18, Create React App → Vite, Vite 6 → 8, and React Hook Form v5 → v7 behind an internal adapter, staged so product delivery never stopped.',
   },
   {
-    title: 'Framework modernization: React 16 → 18',
-    body: 'Led a staged React 16 to React 18 migration with dependency upgrades and React Router modernization, modernizing a large surface without stalling delivery.',
-  },
-  {
-    title: 'Build modernization: CRA → Vite',
-    body: 'Migrated the application from Create React App to Vite, reworking configuration, environment handling and build scripts to cut developer feedback loops and modernize the toolchain.',
+    title: 'Dead code and duplication at scale',
+    body: 'A repo-wide audit with jscpd, unimported and knip removed ~513 files and 83.6k lines. Combined with the Vite upgrade, initial build output fell from 16MB to 6MB, with builds of roughly 10 seconds.',
   },
   {
     title: 'Leading a frontend team of nine',
-    body: 'Owning architecture, technical design, sprint planning, code quality, release management and engineering standards while mentoring a growing team of React engineers.',
-  },
-  {
-    title: 'Testing & engineering practice',
-    body: 'Automated testing introduced where it protects critical workflows, paired with code review discipline and CI checks so refactors on a large codebase stay safe.',
-  },
-  {
-    title: 'Codebase hygiene: dead code and duplication at scale',
-    body: 'A repo-wide audit with jscpd (duplication), unimported (unreferenced files) and knip (unused exports, files and dependencies), run with OpenCode, removed ~513 files and 83.6k lines. Unused code is a tax on reading, review and build output, not just bytes.',
-  },
-  {
-    title: 'React Hook Form v5 → v7 behind a wrapper',
-    body: 'Hundreds of forms shared one form layer, so the upgrade landed behind an internal adapter: the wrapper absorbs v7 API differences and forms migrate through a single seam instead of a rewrite of every call site.',
-  },
-  {
-    title: 'Build performance: Vite 6 → 8',
-    body: 'Upgrading Vite to the current major brought production builds to roughly 10 seconds, and combined with dead-code removal cut initial build output from 16MB to 6MB.',
+    body: 'Owning architecture, technical design, sprint planning, code quality and release management, with code review, CI checks and automated tests protecting critical workflows.',
   },
 ] as const
 
@@ -189,12 +193,12 @@ export const JOURNEY = [
   {
     year: '',
     title: 'Built the platform foundation',
-    note: 'Delivered 80+ business modules, claims, policy administration, enrollment, wellness and hospital discovery.',
+    note: 'Delivered 80+ business modules: claims, policy administration, enrollment, wellness and hospital discovery.',
   },
   {
     year: '',
-    title: 'Mentored to build Cyber Insurance and build Travel Insurance within three months',
-    note: 'Led a team of three to launch a new insurance line end to end, alongside Cyber and Travel offerings.',
+    title: 'Shipped Travel Insurance in three months',
+    note: 'Led a team of three to launch a new insurance line end to end.',
   },
   {
     year: '2021',
@@ -238,18 +242,13 @@ export const JOURNEY = [
   },
   {
     year: '',
-    title: 'Codebase cleanup at scale',
-    note: 'Audited the platform with jscpd, unimported and knip, assisted by OpenCode, removing ~513 files and 83.6k lines of unused code, duplication and dead exports.',
-  },
-  {
-    year: '',
-    title: 'Faster builds, smaller output',
-    note: 'Moved React Hook Form from v5 to v7 behind an adapter wrapper, upgraded Vite 6 to 8, and cut initial build output from 16MB to 6MB at roughly 10 second builds.',
+    title: 'Cleaner codebase, faster builds',
+    note: 'Removed ~513 files of dead code, moved React Hook Form to v7 behind an adapter, and upgraded Vite 6 → 8.',
   },
   {
     year: 'Now',
     title: 'Frontend architecture / system engineering',
-    note: 'The direction the work keeps pulling toward, structure, boundaries and contracts at platform scale.',
+    note: 'The direction the work keeps pulling toward: structure, boundaries and contracts at platform scale.',
   },
 ] as const
 
@@ -260,21 +259,14 @@ export const JOURNEY = [
 export const EXPERIENCE_POINTS = [
   'Lead frontend engineering for a multi-tenant InsurTech platform serving 9M+ users across brokers, insurers, employers and employees.',
   'Own frontend architecture, technical strategy, engineering standards and delivery for 300+ business modules and 500+ routes spanning 12 insurance organizations.',
-  'Manage and mentor a team of 9 React engineers, sprint planning, technical design, code quality, release management and engineering practices.',
-  'Spearheaded insurer onboarding by separating broker and insurer applications into independent repositories along defined architectural boundaries.',
-  'Led modernization initiatives: CRA → Vite migration, bundle optimization with lazy loading and React Suspense, image optimization, and automated testing adoption.',
-  'Ran a repo-wide dead-code, duplication and dependency audit with jscpd, unimported and knip (OpenCode-assisted), removing ~513 files and 83.6k lines of unused code.',
-  'Migrated React Hook Form from v5 to v7 behind an adapter wrapper, upgrading forms through a single seam instead of rewriting every call site.',
-  'Upgraded Vite 6 → 8, reducing production build time to roughly 10 seconds and initial build output from 16MB to 6MB.',
+  'Manage and mentor a team of 9 React engineers (sprint planning, technical design, code quality, release management) and interview and hire frontend engineers.',
+  'Partner with product leaders and enterprise clients (CEOs, CTOs and department heads) to turn complex insurance workflows into configurable solutions, owning delivery, production support and incident resolution.',
+  'Separated broker and insurer applications into independent repositories along defined architectural boundaries, opening a path to onboard insurers directly.',
   'Evolved the configuration-driven multi-tenant architecture so new brokers and insurers onboard with minimal custom development.',
-  'Drove a React 16 → React 18 migration, dependency upgrades and React Router modernization across a large surface.',
-  'Delivered 180+ business modules across RFQ and plan management, E-Cashless claim journeys, TPA portals, aviation insurance and flexible enrollment.',
-  'As a founding engineer, delivered the first 80+ modules that became the foundation of the platform, plus the first enterprise client onboarding.',
-  'Launched employee-facing React Native apps on the App Store and Google Play, and led a team of three to ship the Travel Insurance platform in three months.',
-  'Integrated third-party services, payment gateways, wellness platforms and TPAs, to extend platform capabilities.',
-  'Partner closely with product leaders, business stakeholders and enterprise clients (CEOs, CTOs and department heads) to translate complex insurance workflows into configurable solutions.',
-  'Own delivery and stakeholder management for enterprise accounts, requirement analysis, production support and incident resolution.',
-  'Contribute to organizational growth through technical interviewing, hiring, mentoring and career development of frontend engineers.',
+  'Led modernization: React 16 → 18, CRA → Vite, Vite 6 → 8 (about 10-second builds, initial output 16MB → 6MB), and React Hook Form v5 → v7 behind an adapter.',
+  'Ran a repo-wide dead-code, duplication and dependency audit with jscpd, unimported and knip (OpenCode-assisted), removing ~513 files and 83.6k lines.',
+  'Delivered 180+ business modules across RFQ and plan management, E-Cashless claims, TPA portals, aviation insurance and flexible enrollment, integrating payment gateways, wellness platforms and TPAs.',
+  'As a founding engineer, built the first 80+ modules and onboarded the first enterprise client; launched React Native apps on the App Store and Google Play, and led a team of three to ship Travel Insurance in three months.',
 ] as const
 
 /* ------------------------------------------------------------------ */
@@ -344,7 +336,7 @@ export const STACK: { group: string; caption: string; items: StackItem[] }[] = [
       { name: 'CI/CD' },
       { name: 'API Integration' },
       { name: 'Dead-code analysis', note: 'jscpd · unimported · knip' },
-      { name: 'Build tooling', note: 'Vite 8, ~10s builds' },
+      { name: 'Build tooling', note: 'Vite, bundle analysis' },
       { name: 'AI-assisted engineering', note: 'OpenCode for audits and migrations' },
     ],
   },
@@ -357,15 +349,17 @@ export const STACK: { group: string; caption: string; items: StackItem[] }[] = [
 export type Project = {
   id: string
   title: string
-  subtitle?: string
-  kind?: string
+  subtitle: string
+  kind: 'Product' | 'Personal' | 'Freelance' | 'Team project'
+  /** Short status shown after the kind, e.g. "Shipped" or "Prototype". */
+  status: string
   aiAssisted?: boolean
   fromScratch?: boolean
-  problem?: string
-  solution?: string
-  stack?: string[]
-  challenge?: string
-  outcome?: string
+  problem: string
+  solution: string
+  stack: string[]
+  challenge: string
+  outcome: string
   repo?: string
   href?: string
   demo?: string
@@ -377,7 +371,8 @@ export const PROJECTS: Project[] = [
     id: 'ebp',
     title: 'Employee Benefit Platform',
     subtitle: 'Large-scale InsurTech platform',
-    kind: 'Product · Ongoing',
+    kind: 'Product',
+    status: 'Ongoing',
     fromScratch: true,
     problem:
       'Insurance organizations each need their own products, branding, permissions and rules, but maintaining separate frontends for every tenant does not scale in cost, quality or speed.',
@@ -385,7 +380,7 @@ export const PROJECTS: Project[] = [
       'A multi-tenant React platform: tenant resolved at the shell, permissions read from the backend, business rules consumed as data, and 300+ feature modules composed into 500+ routes, with broker and insurer applications separated into independent repositories as it grew.',
     stack: ['React', 'JavaScript', 'Modular architecture', 'React Router', 'Vite', 'Testing'],
     challenge:
-      'Keeping the system understandable as it grew, defining module boundaries, separating broker and insurer concerns, preventing tenant-specific conditionals from leaking everywhere, and holding performance steady across a route graph too large to load eagerly.',
+      'Keeping the system understandable as it grew: defining module boundaries, separating broker and insurer concerns, preventing tenant-specific conditionals from leaking everywhere, and holding performance steady across a route graph too large to load eagerly.',
     outcome:
       'Twelve organizations and 9M+ users served from one platform, now led by a team of nine engineers, with a structure that lets new products and workflows be assembled from existing modules instead of rebuilt.',
   },
@@ -393,7 +388,8 @@ export const PROJECTS: Project[] = [
     id: 'rn',
     title: 'React Native Applications',
     subtitle: 'Production mobile applications',
-    kind: 'Mobile · Production',
+    kind: 'Product',
+    status: 'In production',
     fromScratch: true,
     problem:
       'Product workflows needed to reach mobile without splitting the team or duplicating business logic across platforms.',
@@ -401,7 +397,7 @@ export const PROJECTS: Project[] = [
       'React Native applications sharing React conventions, component thinking and API contracts with the web platform, so the same engineering habits apply on both surfaces.',
     stack: ['React Native', 'React', 'JavaScript', 'API integration'],
     challenge:
-      'Platform differences: navigation, performance characteristics, release cadence and device behaviour all diverge from the web, while the product language must stay consistent.',
+      'Platform differences: navigation, performance characteristics, release cadence and device behavior all diverge from the web, while the product language must stay consistent.',
     outcome:
       'Employee-facing apps shipped to production on the Apple App Store and Google Play, with a shared mental model across web and mobile that kept the team able to move between surfaces.',
   },
@@ -409,7 +405,8 @@ export const PROJECTS: Project[] = [
     id: 'life-os',
     title: 'Life OS',
     subtitle: 'Personal operating system',
-    kind: 'Personal · Shipped',
+    kind: 'Personal',
+    status: 'Shipped',
     aiAssisted: true,
     problem:
       'Tasks, events, goals, habits, notes and journaling each live in separate apps, so nothing connects, and the overhead of switching tools eats the time they were meant to save.',
@@ -428,18 +425,19 @@ export const PROJECTS: Project[] = [
       'Zod',
     ],
     challenge:
-      'Designing one coherent model for very different content types, a habit is not a note is not a task, and keeping it fast and simple as the data grows.',
+      'Designing one coherent model for very different content types (a habit is not a note is not a task), while keeping it fast and simple as the data grows.',
     outcome:
       'A live system for tracking and managing tasks, events, goals, habits, notes and journal, deployed on Vercel and in daily use.',
     repo: 'https://github.com/SalmanAhmd/life-os',
-    href: 'https://life-os-salman.vercel.app/',
+    href: 'https://life-os.salman-ahmed.site/',
     demo: 'https://app.trupeer.ai/view/IwNd2CqUc/life-os-feature-tour',
   },
   {
     id: 'linkcraft',
     title: 'LinkCraft',
     subtitle: 'QR code generator and URL shortener',
-    kind: 'Personal · Shipped',
+    kind: 'Personal',
+    status: 'Shipped',
     aiAssisted: true,
     problem:
       'Short links and QR codes are usually handled by separate tools, each with its own account, limits and tracking, so managing them becomes fragmented.',
@@ -449,16 +447,16 @@ export const PROJECTS: Project[] = [
     challenge:
       'Keeping the client and server in one workspace with shared tooling, tests, typechecking and database migrations, and deploying the result reliably.',
     outcome:
-      'A shipped QR code generator and URL shortener, deployed on Render.',
+      'A shipped QR code generator and URL shortener, deployed on Render. It runs on the free tier, so the first visit can take around 30 seconds to wake up.',
     repo: 'https://github.com/SalmanAhmd/qr-code',
     href: 'https://qr-code-h7dg.onrender.com/',
   },
-
   {
     id: 'mac-clipboard',
     title: 'ClipVault',
     subtitle: 'Mac clipboard history manager',
-    kind: 'Personal · Desktop application',
+    kind: 'Personal',
+    status: 'Desktop app',
     aiAssisted: true,
     problem:
       'Copied text and other clipboard content is easy to lose when a new copy replaces it, making it difficult to retrieve something copied earlier.',
@@ -470,13 +468,12 @@ export const PROJECTS: Project[] = [
     outcome: 'A desktop clipboard history manager focused on fast access and local-only storage.',
     repo: 'https://github.com/SalmanAhmd/mac-clipboard',
   },
-
-
   {
     id: 'phunny-tools',
     title: 'Phunny Tools',
     subtitle: 'Playful web utilities',
-    kind: 'Personal · Shipped',
+    kind: 'Personal',
+    status: 'Shipped',
     aiAssisted: true,
     problem:
       'Everyday utilities promise to make things easier, but often quietly make them worse, and nothing pokes fun at that.',
@@ -497,13 +494,14 @@ export const PROJECTS: Project[] = [
     outcome:
       'A shipped, shareable web tool that people open for a laugh, and that shows a small product built end to end.',
     repo: 'https://github.com/SalmanAhmd/phunny-tools',
-    href: 'https://salmanahmd.github.io/phunny-tools/',
+    href: 'https://phunny-tools.salman-ahmed.site/',
   },
   {
     id: 'salah',
     title: 'Salah Mumbai',
-    subtitle: 'Personal Android application',
-    kind: 'Personal · Shipped',
+    subtitle: 'Prayer times app for Android',
+    kind: 'Personal',
+    status: 'Shipped',
     aiAssisted: true,
     problem:
       'A personal need: reliable prayer times for Mumbai, with reminders, goal tracking and a history of one’s own observance, in a calm, focused interface.',
@@ -513,34 +511,36 @@ export const PROJECTS: Project[] = [
     challenge:
       'Designing for daily use: correct timing, dependable reminders and an interface that stays out of the way every single day.',
     outcome:
-      'A shipped, usable personal application, live on the web.',
-    href: 'https://salmanahmd.github.io/Salah-Mumbai/',
+      'A shipped Android application in daily use, with a landing page on the web.',
+    href: 'http://salah.salman-ahmed.site/',
   },
   {
     id: 'locking-popping',
     title: 'Locking Popping',
     subtitle: 'Retro rhythm battle game',
-    kind: 'Personal · Shipped',
+    kind: 'Personal',
+    status: 'Shipped',
     aiAssisted: true,
     problem:
       'A quick, playful idea: two dancers face off in a battle, decided in the moment rather than across a long session.',
     solution:
-      'A retro underground locking vs popping rhythm battle game, players pick moves and the outcome is judged on the spot, light enough for a break and replayable enough to share.',
+      'A retro underground locking vs popping rhythm battle game: players pick moves and the outcome is judged on the spot, light enough for a break and replayable enough to share.',
     stack: ['React', 'TypeScript', 'Vite', 'Tailwind CSS', 'Framer Motion', 'Vitest'],
     challenge:
       'Keeping the battle readable and responsive in the browser: timing, animation and input feel matter far more than any feature list.',
     outcome:
       'A shipped, playable browser game with a clear battle loop that runs in any modern browser.',
     repo: 'https://github.com/SalmanAhmd/locking-popping',
-    href: 'https://salmanahmd.github.io/locking-popping/',
+    href: 'https://locking-popping.salman-ahmed.site/',
   },
   {
     id: 'superbond',
     title: 'Superbond',
     subtitle: 'Decentralized bond market on Solana',
     kind: 'Freelance',
+    status: 'Not live',
     fromScratch: true,
-    problem: 'Bond markets are opaque and hard to access. Superbond set out to make it possible for consumers to buy, trade and store yield-generating bonds on the Solana network — a decentralized bonds exchange that gives customers access to DeFi marketplaces while ensuring their bonds or non-fungible tokens are properly valued.',
+    problem: 'Bond markets are opaque and hard to access. Superbond set out to make it possible for consumers to buy, trade and store yield-generating bonds on the Solana network: a decentralized bonds exchange that gives customers access to DeFi marketplaces while ensuring their bonds or non-fungible tokens are properly valued.',
     solution: 'Designed and implemented the React API layer that connects the frontend to the Solana-based decentralized bond market, letting users interact with yield-generating bonds and NFTs through a web interface.',
     stack: ['React', 'Solana', 'Web3 API', 'DeFi'],
     challenge: 'Bridging a traditional React frontend with a decentralized Solana backend: handling wallet integration, on-chain data, and bond/NFT valuation flows in a seamless way.',
@@ -550,7 +550,8 @@ export const PROJECTS: Project[] = [
     id: 'agricom',
     title: 'Agricom',
     subtitle: 'Agriculture marketplace connecting farmers, sellers and consumers',
-    kind: 'Personal · Built from scratch',
+    kind: 'Team project',
+    status: 'Prototype',
     fromScratch: true,
     problem:
       'Farmers in India are not getting a fair price for their products because of contractors sitting between them and buyers. The aim was to bring the whole agriculture industry onto a single platform so farmers, sellers and consumers can trade directly.',
@@ -560,7 +561,7 @@ export const PROJECTS: Project[] = [
     challenge:
       'Designing role-based experiences for farmers, sellers and consumers, each with their own profiles, inventory and flows, while keeping the marketplace, chat, payments and order acknowledgement consistent across the platform.',
     outcome:
-      'A working agriculture marketplace prototype connecting farmers, sellers and consumers, with roles, profiles, cart, checkout, orders, chat and a blog page.',
+      'A working agriculture marketplace prototype, built with a teammate, connecting farmers, sellers and consumers, with roles, profiles, cart, checkout, orders, chat and a blog page.',
     repo: 'https://github.com/SalmanAhmd/Salman-Sitanshu-Kissan-Junction-au4',
     demo: 'https://drive.google.com/file/d/1SRzREnaXyMat04TImXR2F4BvqUiT-MBB/view?usp=sharing',
     doc: 'https://docs.google.com/document/d/1SH3liTO59viYvGi6V7J5R95MmqyycTOOl1jeo8YNKNY/edit?tab=t.0',
@@ -573,11 +574,11 @@ export const PROJECTS: Project[] = [
 
 export const METHOD = [
   { step: 'Problem', body: 'Start from the actual constraint, not the requested feature.' },
-  { step: 'Understand constraints', body: 'Data, team, time, existing system, what cannot move.' },
+  { step: 'Understand constraints', body: 'Data, team, time, the existing system: what cannot move.' },
   { step: 'Model the system', body: 'Name the entities, boundaries and contracts before components.' },
   { step: 'Design architecture', body: 'Choose where complexity is allowed to live.' },
   { step: 'Build the smallest reliable solution', body: 'Enough to be real, simple enough to change.' },
-  { step: 'Measure', body: 'Observe behaviour in production terms, not assumptions.' },
+  { step: 'Measure', body: 'Observe behavior in production terms, not assumptions.' },
   { step: 'Optimize', body: 'Only where measurement says it matters.' },
   { step: 'Document', body: 'So the next person does not need me in the room.' },
 ] as const
@@ -611,7 +612,7 @@ export const HORIZONS = [
     horizon: 'Amplify',
     caption: 'Levers that multiply the whole team',
     items: [
-      { area: 'AI-assisted development', note: 'Using it seriously as an engineering multiplier, with judgement.' },
+      { area: 'AI-assisted development', note: 'Using it seriously as an engineering multiplier, with judgment.' },
       { area: 'Developer tooling', note: 'Shortening feedback loops for everyone in the repo.' },
     ],
   },
@@ -633,15 +634,31 @@ export const NOTE_TOPICS = [
 /* Blog                                                                */
 /* ------------------------------------------------------------------ */
 
-export type BlogPost = {
+type BlogPostSource = {
   slug: string
   title: string
   summary: string
   date: string
-  readingTime: string
   tags: string[]
   body: string[]
+  /** Drafts stay in the file but are not published (no page, list entry or sitemap URL). */
+  draft?: boolean
 }
+
+export type BlogPost = Omit<BlogPostSource, 'draft'> & { readingTime: string }
+
+const WORDS_PER_MINUTE = 230
+
+function readingTime(body: string[]): string {
+  const words = body.join(' ').split(/\s+/).filter(Boolean).length
+  return `${Math.max(1, Math.round(words / WORDS_PER_MINUTE))} min read`
+}
+
+export const NOTES_PAGE = {
+  title: 'Writing, when it’s worth writing.',
+  intro:
+    'Short pieces on the things I keep re-explaining to teams: architecture decisions, performance trade-offs and lessons from a codebase that got big.',
+} as const
 
 export function formatPostDate(iso: string): string {
   return new Date(`${iso}T00:00:00`).toLocaleDateString('en-US', {
@@ -651,14 +668,13 @@ export function formatPostDate(iso: string): string {
   })
 }
 
-export const POSTS: BlogPost[] = [
+const ALL_POSTS: BlogPostSource[] = [
   {
     slug: 'deleting-513-files-safely',
     title: 'Deleting 513 files: what a dead-code audit actually teaches you',
     summary:
-      'A repo-wide cleanup with jscpd, unimported and knip removed 83.6k lines from a six-year-old platform. The tools produced candidates; judgement decided what was safe to delete.',
+      'A repo-wide cleanup with jscpd, unimported and knip removed 83.6k lines from a six-year-old platform. The tools produced candidates; judgment decided what was safe to delete.',
     date: '2026-11-12',
-    readingTime: '6 min read',
     tags: ['Code Quality', 'Tooling', 'Build Performance'],
     body: [
       'On a platform that has been shipping for six years, unused code does not announce itself. It accumulates quietly: an export nobody imports, a helper left behind by a refactor, a component superseded by a newer one, a dependency added for a feature that later changed shape. None of it breaks the build, which is precisely why it stays.',
@@ -677,16 +693,15 @@ export const POSTS: BlogPost[] = [
     summary:
       'Hundreds of forms shared one form layer. Upgrading from v5 to v7 behind an adapter meant the API change landed in a single place instead of at every call site.',
     date: '2026-10-18',
-    readingTime: '4 min read',
     tags: ['React', 'React Hook Form', 'Migration'],
     body: [
       'Library upgrades are usually described as version bumps. In a large application they are closer to contract changes: the APIs your components depend on may stay conceptually the same while behaving differently at the edges.',
       'React Hook Form v5 to v7 is a good example. Registration, controller usage, resolver wiring and error handling all shift enough that a per-file migration becomes a long, repetitive diff with many small opportunities to get something subtly wrong.',
       'The application had hundreds of forms, many written in the same internal style. So instead of upgrading call sites, I upgraded the seam between them: an internal form wrapper that exposes the API our components already use and translates it to the library underneath.',
       'That wrapper did two jobs. It kept the migration to one file of translation logic, and it gave the forms a stable contract that no longer depended on which version of the library was installed. Call sites stayed untouched, and the upgrade could ship incrementally, screen by screen where needed.',
-      'The trade-off is real. A wrapper is another layer to understand, it can hide library behaviour that some forms legitimately need, and it has to be maintained. It earns its place when many call sites share one pattern; it is overkill for a handful of forms where a direct upgrade is clearer.',
+      'The trade-off is real. A wrapper is another layer to understand, it can hide library behavior that some forms legitimately need, and it has to be maintained. It earns its place when many call sites share one pattern; it is overkill for a handful of forms where a direct upgrade is clearer.',
       'The wrapper should also be treated as temporary scaffolding, with an exit path. As forms are revisited, they can adopt the v7 API directly, and the adapter shrinks until it can be deleted. An adapter with no removal plan quietly becomes permanent architecture.',
-      'The lesson generalises beyond one library. When an upgrade would otherwise touch hundreds of files with the same mechanical change, the interesting question is not how to do it faster, but where the change can be absorbed once.',
+      'The lesson generalizes beyond one library. When an upgrade would otherwise touch hundreds of files with the same mechanical change, the interesting question is not how to do it faster, but where the change can be absorbed once.',
     ],
   },
   {
@@ -695,7 +710,6 @@ export const POSTS: BlogPost[] = [
     summary:
       'Moving from individual contribution to technical leadership means making decisions explicit, reducing ambiguity, and helping engineers deliver independently without becoming a bottleneck.',
     date: '2026-10-01',
-    readingTime: '5 min read',
     tags: ['Engineering Leadership', 'Architecture', 'Team Development'],
     body: [
       'Early in my career, being a strong engineer meant being able to solve difficult problems myself. As my responsibilities grew, I realized that individual problem-solving was only one part of the job. The bigger challenge was helping multiple engineers solve problems consistently across a shared codebase.',
@@ -713,7 +727,6 @@ export const POSTS: BlogPost[] = [
     summary:
       'You cannot eliminate complexity from a growing application. You can decide whether it spreads across components or stays contained behind explicit boundaries.',
     date: '2026-08-14',
-    readingTime: '5 min read',
     tags: ['Frontend Architecture', 'React', 'Maintainability'],
     body: [
       'Every frontend application starts with a relatively simple structure. As features, business rules, user roles, and client requirements accumulate, that simplicity disappears. The important architectural decision is where the resulting complexity should live.',
@@ -731,7 +744,6 @@ export const POSTS: BlogPost[] = [
     summary:
       'Supporting different user groups in one frontend raises an important architectural question: which capabilities should be shared, and which deserve independent ownership?',
     date: '2026-07-10',
-    readingTime: '5 min read',
     tags: ['Architecture', 'Multi-Tenant', 'Application Design'],
     body: [
       'Enterprise applications often begin with a shared interface for multiple user groups. As the product evolves, those groups develop different workflows, permissions, responsibilities, and release requirements.',
@@ -745,11 +757,11 @@ export const POSTS: BlogPost[] = [
   },
   {
     slug: 'splitting-hundreds-of-routes',
+    draft: true,
     title: 'Splitting hundreds of React routes without breaking navigation',
     summary:
       'Route-level code splitting is more than a build optimization. It requires understanding feature boundaries, loading behavior, and how users move through the application.',
     date: '2026-06-02',
-    readingTime: '5 min read',
     tags: ['React', 'Performance', 'Routing'],
     body: [
       'As a React application grows to hundreds of routes, loading every feature eagerly becomes increasingly difficult to justify. Most users do not need every part of the application during their initial visit.',
@@ -764,11 +776,11 @@ export const POSTS: BlogPost[] = [
   },
   {
     slug: 'react-16-to-18-migration',
+    draft: true,
     title: 'Modernizing React in a production application that cannot stop shipping',
     summary:
       'Framework modernization is a sequencing problem as much as a technical one. The challenge is improving the foundation without unnecessarily disrupting ongoing product development.',
     date: '2026-05-12',
-    readingTime: '5 min read',
     tags: ['React', 'Migration', 'Engineering Practices'],
     body: [
       'Upgrading a production application is different from starting a new project with the latest framework. Existing dependencies, application behavior, and business workflows all create constraints that must be understood before changes begin.',
@@ -786,7 +798,6 @@ export const POSTS: BlogPost[] = [
     summary:
       'When a client requests a variation, the important question is whether the product needs a new capability or simply another configuration of an existing one.',
     date: '2026-05-01',
-    readingTime: '5 min read',
     tags: ['Multi-Tenant', 'Architecture', 'Scalability'],
     body: [
       'Enterprise products rarely serve customers with identical requirements. Different organizations may need different workflows, products, permissions, or combinations of available features.',
@@ -805,7 +816,6 @@ export const POSTS: BlogPost[] = [
     summary:
       'A shared frontend reduces duplication, but supporting multiple organizations introduces constraints that must be managed deliberately throughout the application.',
     date: '2026-04-19',
-    readingTime: '5 min read',
     tags: ['Multi-Tenant', 'Frontend Architecture', 'Enterprise'],
     body: [
       'Multi-tenancy offers an attractive proposition: one product, one shared codebase, and the ability to serve multiple organizations without maintaining a separate application for each.',
@@ -820,11 +830,11 @@ export const POSTS: BlogPost[] = [
   },
   {
     slug: 'shipping-react-native-applications',
+    draft: true,
     title: 'Shipping React Native applications with a frontend engineering mindset',
     summary:
       'React Native allows web engineers to apply familiar component-based concepts to mobile development, but successful delivery still requires understanding platform-specific constraints.',
     date: '2026-03-08',
-    readingTime: '5 min read',
     tags: ['React Native', 'Mobile', 'Cross-Platform'],
     body: [
       'React Native provides a familiar starting point for engineers who already work with React. Components, state management, API integration, and reusable UI concepts can carry over from web development.',
@@ -838,11 +848,11 @@ export const POSTS: BlogPost[] = [
   },
   {
     slug: 'cra-to-vite-migration',
+    draft: true,
     title: 'Moving from Create React App to Vite: modernization beyond tooling',
     summary:
       'Changing build tools affects the development workflow, dependency compatibility, and production delivery. A migration should improve the engineering foundation without creating unnecessary risk.',
     date: '2026-02-16',
-    readingTime: '5 min read',
     tags: ['Vite', 'React', 'Build Tooling'],
     body: [
       'Build tooling becomes part of the daily experience of every frontend engineer. It affects how quickly developers receive feedback, how dependencies are processed, and how the application is prepared for production.',
@@ -860,7 +870,6 @@ export const POSTS: BlogPost[] = [
     summary:
       'Role-dependent interfaces become difficult to maintain when access rules are scattered across routes, navigation, and individual components.',
     date: '2026-01-20',
-    readingTime: '5 min read',
     tags: ['React', 'Authorization', 'Enterprise Architecture'],
     body: [
       'Enterprise applications often serve users with different responsibilities. Brokers, administrators, employees, and other roles may have access to different workflows and capabilities.',
@@ -875,11 +884,11 @@ export const POSTS: BlogPost[] = [
   },
   {
     slug: 'building-reusable-feature-modules',
+    draft: true,
     title: 'Building reusable feature modules in a growing React application',
     summary:
       'Reusable architecture is not about extracting every component. It is about identifying stable responsibilities and defining boundaries that make features easier to evolve.',
     date: '2025-12-12',
-    readingTime: '5 min read',
     tags: ['React', 'Modular Architecture', 'Maintainability'],
     body: [
       'As a frontend application grows, the number of components and modules increases. The temptation is to extract every repeated pattern into a shared abstraction, but reuse by itself is not a sufficient architectural goal.',
@@ -893,11 +902,11 @@ export const POSTS: BlogPost[] = [
   },
   {
     slug: 'frontend-engineering-beyond-components',
+    draft: true,
     title: 'Frontend engineering is more than building components',
     summary:
       'The difficult part of enterprise frontend development is often not rendering a screen, but coordinating business rules, data, permissions, architecture, and change.',
     date: '2025-11-05',
-    readingTime: '4 min read',
     tags: ['Frontend Engineering', 'React', 'Career Growth'],
     body: [
       'When people think about frontend development, they often picture components, styling, and interactions. Those are essential, but they represent only one part of building a production application.',
@@ -909,14 +918,18 @@ export const POSTS: BlogPost[] = [
       'The strongest frontend engineering combines detailed implementation skills with an understanding of the larger system those implementations become part of.',
     ],
   },
-];
+]
+
+/** Published posts, newest first. */
+export const POSTS: BlogPost[] = ALL_POSTS.filter((post) => !post.draft).map(
+  ({ draft: _draft, ...post }) => ({ ...post, readingTime: readingTime(post.body) }),
+)
 
 /* ------------------------------------------------------------------ */
 /* GitHub activity                                                     */
 /* ------------------------------------------------------------------ */
 
 export const GITHUB_SECTION = {
-  index: '06',
   label: 'Open source activity',
   title: 'The work shows up daily.',
   intro:

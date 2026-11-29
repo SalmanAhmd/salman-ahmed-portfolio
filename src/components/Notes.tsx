@@ -1,14 +1,14 @@
 import { Link } from 'react-router-dom'
 import Reveal from './Reveal'
 import SectionHeading from './SectionHeading'
-import { formatPostDate, NOTE_TOPICS, POSTS } from '../data/content'
+import { NOTE_TOPICS, POSTS, SECTION_NUMBERS, formatPostDate } from '../data/content'
 
 export default function Notes() {
   return (
     <section id="notes" className="section border-t border-line" aria-labelledby="notes-title">
       <div className="container-page">
         <SectionHeading
-          index="10"
+          index={SECTION_NUMBERS.notes}
           label="Notes"
           title={<span id="notes-title">Writing, when it’s worth writing.</span>}
           intro="Short pieces on the things I keep re-explaining to teams, architecture decisions, performance trade-offs and lessons from a codebase that got big."

@@ -18,7 +18,15 @@
   "rules": {
     "react/react-in-jsx-scope": "off",
     "jsx-a11y/prefer-tag-over-role": "off",
-    "import/no-unassigned-import": "off"
+    "import/no-unassigned-import": "off",
+    "no-underscore-dangle": [
+      "warn",
+      {
+        "allow": [
+          "__BUILD_DATE__"
+        ]
+      }
+    ]
   },
   "ignorePatterns": [
     "dist",

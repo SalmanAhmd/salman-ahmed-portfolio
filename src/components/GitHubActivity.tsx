@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react'
 import Reveal from './Reveal'
-import { GITHUB_ACTIVITY, GITHUB_SECTION } from '../data/content'
+import { BUILD_DATE, GITHUB_ACTIVITY, GITHUB_SECTION, SECTION_NUMBERS } from '../data/content'
 
 type Level = 0 | 1 | 2 | 3 | 4
 
@@ -56,7 +56,7 @@ const MONTH_LABELS = [
 
 const WEEKDAY_LABELS = ['', 'Mon', '', 'Wed', '', 'Fri', '']
 
-const CURRENT_YEAR = new Date().getFullYear()
+const CURRENT_YEAR = BUILD_DATE.getFullYear()
 
 function parseDate(date: string): Date {
   const [year, month, day] = date.split('-').map(Number)
@@ -366,7 +366,7 @@ export default function GitHubActivity() {
 
       <div className="container-page relative">
         <Reveal className="section-index">
-          <span className="tabular text-accent">{GITHUB_SECTION.index}</span>
+          <span className="tabular text-accent">{SECTION_NUMBERS.github}</span>
           <span className="text-white/50">{GITHUB_SECTION.label}</span>
         </Reveal>
 
@@ -384,7 +384,7 @@ export default function GitHubActivity() {
           <figure className="rounded-2xl border border-line-dark bg-panel-raised p-5 sm:p-7 lg:p-9">
             <div className="flex flex-wrap items-center justify-between gap-3">
               <p className="font-mono text-[10px] uppercase tracking-label text-white/40">
-                fig. {GITHUB_SECTION.index} — github.com/{GITHUB_ACTIVITY.username}
+                fig. {SECTION_NUMBERS.github} — github.com/{GITHUB_ACTIVITY.username}
               </p>
               <span className="flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-label text-white/40">
                 <span

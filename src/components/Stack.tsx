@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import Reveal from './Reveal'
 import SectionHeading from './SectionHeading'
-import { STACK, type StackItem } from '../data/content'
+import { SECTION_NUMBERS, STACK, type StackItem } from '../data/content'
 
 const DEFAULT_READOUT = 'Hover or focus a technology to see where I actually stand with it.'
 
@@ -12,7 +12,7 @@ export default function Stack() {
     <section id="engineering" className="section border-t border-line" aria-labelledby="stack-title">
       <div className="container-page">
         <SectionHeading
-          index="07"
+          index={SECTION_NUMBERS.engineering}
           label="Engineering stack"
           title={<span id="stack-title">The instruments, honestly labelled.</span>}
           intro="No bars, no percentages. Just the tools I work with daily, and a clear note where something is still becoming a strength rather than one already."
