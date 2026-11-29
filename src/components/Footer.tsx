@@ -1,7 +1,5 @@
 import { Link } from 'react-router-dom'
-import { PROFILE } from '../data/content'
-
-const CURRENT_YEAR = new Date().getFullYear()
+import { BUILD_DATE, PROFILE } from '../data/content'
 
 export default function Footer() {
   return (
@@ -46,7 +44,7 @@ export default function Footer() {
         </div>
 
         <p className="label normal-case tracking-normal text-ink-faint">
-          © {CURRENT_YEAR} · Built with React &amp; Vite
+          © {BUILD_DATE.getFullYear()} · Built with React &amp; Vite
         </p>
       </div>
     </footer>

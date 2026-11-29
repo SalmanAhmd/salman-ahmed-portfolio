@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { usePrefersReducedMotion } from '../hooks'
 import Reveal from './Reveal'
 import SectionHeading from './SectionHeading'
-import { JOURNEY } from '../data/content'
+import { JOURNEY, SECTION_NUMBERS } from '../data/content'
 
 export default function Journey() {
   const listRef = useRef<HTMLOListElement>(null)
@@ -42,7 +42,7 @@ export default function Journey() {
         <div className="lg:col-span-4">
           <div className="lg:sticky lg:top-[calc(var(--nav-h)+40px)]">
             <SectionHeading
-              index="04"
+              index={SECTION_NUMBERS.journey}
               label="Technical journey"
               title={<span id="journey-title">How the work kept widening.</span>}
               intro="Not a list of jobs, the sequence of problems that reshaped how I build software."

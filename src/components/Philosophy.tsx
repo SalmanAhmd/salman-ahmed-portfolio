@@ -1,6 +1,6 @@
 import Reveal from './Reveal'
 import SectionHeading from './SectionHeading'
-import { PROFILE } from '../data/content'
+import { PROFILE, SECTION_NUMBERS } from '../data/content'
 
 const PRINCIPLES = [
   {
@@ -34,7 +34,7 @@ export default function Philosophy() {
     <section id="about" className="section border-t border-line" aria-labelledby="about-title">
       <div className="container-page">
         <SectionHeading
-          index="01"
+          index={SECTION_NUMBERS.about}
           label="Engineering Philosophy"
           title={
             <span id="about-title">
@@ -48,8 +48,7 @@ export default function Philosophy() {
           <div className="lg:col-span-5">
             <Reveal>
               <p className="body-lg text-ink">
-                I’m a frontend engineer based in {PROFILE.location}, with {PROFILE.experience} in
-                production software.
+                I’m a frontend engineer based in {PROFILE.location}, with {PROFILE.experience}.
               </p>
               <p className="body-lg mt-5">
                 I joined {PROFILE.company} in 2020 as a founding frontend engineer and helped build a

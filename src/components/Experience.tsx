@@ -1,6 +1,6 @@
 import Reveal from './Reveal'
 import SectionHeading from './SectionHeading'
-import { EXPERIENCE_POINTS, PROFILE } from '../data/content'
+import { EXPERIENCE_POINTS, PROFILE, SECTION_NUMBERS } from '../data/content'
 
 const TRAJECTORY = [
   'Developer',
@@ -16,7 +16,7 @@ export default function Experience() {
     <section id="experience" className="section border-t border-line" aria-labelledby="experience-title">
       <div className="container-page">
         <SectionHeading
-          index="05"
+          index={SECTION_NUMBERS.experience}
           label="Experience"
           title={<span id="experience-title">Where the depth was built.</span>}
         />

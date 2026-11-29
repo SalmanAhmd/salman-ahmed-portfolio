@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom'
 import Reveal from '../components/Reveal'
-import { formatPostDate as formatDate, POSTS, PROFILE } from '../data/content'
+import { formatPostDate as formatDate, NOTES_PAGE, POSTS, PROFILE, SECTION_NUMBERS } from '../data/content'
 import { useDocumentTitle } from '../hooks'
 
 export default function Blog() {
@@ -10,21 +10,16 @@ export default function Blog() {
     <div className="section pt-[calc(var(--nav-h)+56px)]">
       <div className="container-page">
         <Reveal className="section-index">
-          <span className="tabular text-accent-deep">09</span>
+          <span className="tabular text-accent-deep">{SECTION_NUMBERS.notes}</span>
           <span>Notes</span>
         </Reveal>
 
         <Reveal delay={80}>
-          <h1 className="headline-lg max-w-3xl">
-            Writing, when it’s worth writing.
-          </h1>
+          <h1 className="headline-lg max-w-3xl">{NOTES_PAGE.title}</h1>
         </Reveal>
 
         <Reveal delay={160}>
-          <p className="body-lg mt-6 max-w-2xl">
-            Short pieces on the things I keep re-explaining to teams architecture decisions,
-            performance trade-offs and lessons from a codebase that got big.
-          </p>
+          <p className="body-lg mt-6 max-w-2xl">{NOTES_PAGE.intro}</p>
         </Reveal>
 
         {POSTS.length > 0 ? (

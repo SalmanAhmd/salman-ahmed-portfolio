@@ -1,6 +1,6 @@
 import Magnetic from './Magnetic'
 import Reveal from './Reveal'
-import { PROFILE } from '../data/content'
+import { PROFILE, SECTION_NUMBERS } from '../data/content'
 
 const LINKS: { label: string; href: string; kind: 'solid' | 'ghost'; external?: boolean }[] = [
   { label: 'Email me', href: `mailto:${PROFILE.email}`, kind: 'solid' },
@@ -32,7 +32,7 @@ export default function Contact() {
 
       <div className="container-page relative">
         <Reveal className="section-index">
-          <span className="tabular text-accent">11</span>
+          <span className="tabular text-accent">{SECTION_NUMBERS.contact}</span>
           <span className="text-white/50">Contact</span>
         </Reveal>
 

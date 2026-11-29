@@ -23,7 +23,7 @@ Prerendering:
 - `src/entry-server.tsx` renders a route with `StaticRouter`; `scripts/prerender.mjs` writes `dist/<route>/index.html`, `dist/404.html` and `dist/sitemap.xml`.
 - Per-page `<head>` tags (title, description, canonical, OG, article meta) come from `src/seo.ts` and replace the `<!--page-head:start-->…<!--page-head:end-->` block in `index.html`. A new route must be added to `getPages()` there, or it gets no HTML file or sitemap entry.
 - `src/main.tsx` hydrates when `#root[data-route]` matches the URL; otherwise (404.html) it renders from scratch. It also redirects old hash-router URLs (`/#/blog/<slug>`, `/#/#work`).
-- Render must match between build and browser: don't read `window`, `localStorage`, `matchMedia`, `Math.random` or the current time during render. Use effects, `usePrefersReducedMotion` (`useSyncExternalStore`), or render client-only like `SnakeGame` in `pages/Play.tsx`.
+- Render must match between build and browser: don't read `window`, `localStorage`, `matchMedia`, `Math.random` or the current time during render. For dates use `BUILD_DATE` from `content.ts` (one timestamp per build, injected via `define` in `vite.config.ts`). Use effects, `usePrefersReducedMotion` (`useSyncExternalStore`), or render client-only like `SnakeGame` in `pages/Play.tsx`.
 
 ## Content
 

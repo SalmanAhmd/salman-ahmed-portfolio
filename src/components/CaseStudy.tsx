@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import Reveal from './Reveal'
-import { CASE_CHALLENGES, CASE_LAYERS, CASE_METRICS } from '../data/content'
+import { CASE_CHALLENGES, CASE_LAYERS, CASE_METRICS, SECTION_NUMBERS } from '../data/content'
 import { useCounter, useInView } from '../hooks'
 
 function Metric({
@@ -53,7 +53,7 @@ export default function CaseStudy() {
       <div className="container-page relative">
         <header className="mb-14 sm:mb-20">
           <Reveal className="section-index">
-            <span className="tabular text-accent">02</span>
+            <span className="tabular text-accent">{SECTION_NUMBERS.caseStudy}</span>
             <span className="text-white/60">Signature case study</span>
           </Reveal>
 
