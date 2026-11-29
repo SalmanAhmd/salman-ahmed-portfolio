@@ -7,15 +7,16 @@ npm run dev        # Start Vite dev server
 npm run typecheck  # tsc --noEmit (strict, noUnusedLocals/Parameters)
 npm run build      # tsc -b && vite build — required before deploy
 npm run deploy     # gh-pages -d dist
+npm run lint       # oxlint src (config: .oxlintrc.json)
 ```
 
-- No test suite, no linter, no CI.
+- No test suite, no CI. Linting uses oxlint, not ESLint, because typescript-eslint doesn't support TypeScript 7 yet.
 - Deploy is manual: `npm run deploy` builds and pushes `dist/` to the `gh-pages` branch.
 - The site is served at `https://salman-ahmed.site/` — the custom domain is set via `public/CNAME`, and the Vite `base` and `package.json` `homepage` both point at the root (`/`).
 
 ## Architecture
 
-Single-page React 18 + TypeScript + Tailwind app. No routing library for sections — the page uses anchor links (`#/about`, `#/work`, `#/experience`, `#/engineering`, `#/notes`). `react-router-dom` is a dependency but sections are anchors.
+React 19 + TypeScript + Tailwind app using `HashRouter` (`src/main.tsx`). Routes in `src/App.tsx`: `/` (Home), `/blog`, `/blog/:slug`, `/play`, and a `*` NotFound. Home sections (`about`, `work`, `experience`, `engineering`, `notes`, `contact`) are reached with router links like `<Link to="/#work">`; `ScrollManager` in `App.tsx` scrolls to the element whose `id` matches the hash.
 
 ## Content
 
