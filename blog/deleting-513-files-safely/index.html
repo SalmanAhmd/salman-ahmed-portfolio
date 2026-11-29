@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#F7F7F4" />
+    <title>Deleting 513 files: what a dead-code audit actually teaches you — Salman Ahmed Ansari</title>
+    <meta name="description" content="A repo-wide cleanup with jscpd, unimported and knip removed 83.6k lines from a six-year-old platform. The tools produced candidates; judgement decided what was safe to delete." />
+    <meta name="robots" content="index, follow" />
+    <link rel="canonical" href="https://salman-ahmed.site/blog/deleting-513-files-safely/" />
+    <meta property="og:type" content="article" />
+    <meta property="og:title" content="Deleting 513 files: what a dead-code audit actually teaches you — Salman Ahmed Ansari" />
+    <meta property="og:description" content="A repo-wide cleanup with jscpd, unimported and knip removed 83.6k lines from a six-year-old platform. The tools produced candidates; judgement decided what was safe to delete." />
+    <meta property="og:url" content="https://salman-ahmed.site/blog/deleting-513-files-safely/" />
+    <meta name="twitter:title" content="Deleting 513 files: what a dead-code audit actually teaches you — Salman Ahmed Ansari" />
+    <meta name="twitter:description" content="A repo-wide cleanup with jscpd, unimported and knip removed 83.6k lines from a six-year-old platform. The tools produced candidates; judgement decided what was safe to delete." />
+    <meta property="article:published_time" content="2026-11-12" />
+    <meta property="article:author" content="Salman Ahmed Ansari" />
+    <meta property="article:tag" content="Code Quality" />
+    <meta property="article:tag" content="Tooling" />
+    <meta property="article:tag" content="Build Performance" />
+    <meta name="author" content="Salman Ahmed Ansari" />
+
+    <meta property="og:site_name" content="Salman Ahmed Ansari" />
+    <meta property="og:image" content="https://salman-ahmed.site/og-image.png" />
+    <meta property="og:image:alt" content="Salman Ahmed Ansari - Building frontend systems that scale." />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:locale" content="en_IN" />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content="https://salman-ahmed.site/og-image.png" />
+    <meta name="twitter:image:alt" content="Salman Ahmed Ansari - Building frontend systems that scale." />
+
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <script>
+      document.documentElement.classList.add('js')
+    </script>
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Salman Ahmed Ansari",
+        "jobTitle": "Sr. Lead Engineer, Frontend",
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Mumbai",
+          "addressCountry": "IN"
+        },
+        "url": "https://salman-ahmed.site/",
+        "sameAs": [
+          "https://github.com/SalmanAhmd",
+          "https://www.linkedin.com/in/ansari-salman/"
+        ],
+        "knowsAbout": [
+          "React",
+          "React Native",
+          "JavaScript",
+          "Frontend Architecture",
+          "Multi-tenant applications",
+          "Performance engineering"
+        ]
+      }
+    </script>
+    <script type="module" crossorigin src="/assets/index-D8riDb8b.js"></script>
+    <link rel="modulepreload" crossorigin href="/assets/rolldown-runtime-Dl_DZoUm.js">
+    <link rel="modulepreload" crossorigin href="/assets/react-Dl9_LRfl.js">
+    <link rel="stylesheet" crossorigin href="/assets/index-BmDp0IW0.css">
+  </head>
+  <body>
+    <div id="root" data-route="/blog/deleting-513-files-safely"><a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-full focus:bg-ink focus:px-4 focus:py-2 focus:text-sm focus:text-paper">Skip to content</a><header class="fixed inset-x-0 top-0 z-50 transition-colors duration-300 border-b border-transparent" style="height:var(--nav-h)"><nav class="container-page flex h-full items-center justify-between gap-6" aria-label="Primary"><a class="group flex min-h-10 items-center gap-2.5 py-2 text-[15px] font-medium tracking-tight" href="/#top" data-discover="true"><span aria-hidden="true" class="h-4 w-4 rounded-[5px] bg-ink transition-transform duration-500 ease-out-expo group-hover:rotate-90"></span>Salman Ahmed Ansari</a><ul class="hidden items-center gap-1 lg:flex"><li><a class="relative block px-3.5 py-2 text-[13.5px] transition-colors duration-200 text-ink-muted hover:text-ink" href="/#about" data-discover="true">About<span aria-hidden="true" class="absolute inset-x-3.5 -bottom-0.5 h-px origin-left bg-accent transition-transform duration-300 ease-out-expo scale-x-0"></span></a></li><li><a class="relative block px-3.5 py-2 text-[13.5px] transition-colors duration-200 text-ink-muted hover:text-ink" href="/#work" data-discover="true">Work<span aria-hidden="true" class="absolute inset-x-3.5 -bottom-0.5 h-px origin-left bg-accent transition-transform duration-300 ease-out-expo scale-x-0"></span></a></li><li><a class="relative block px-3.5 py-2 text-[13.5px] transition-colors duration-200 text-ink-muted hover:text-ink" href="/#experience" data-discover="true">Experience<span aria-hidden="true" class="absolute inset-x-3.5 -bottom-0.5 h-px origin-left bg-accent transition-transform duration-300 ease-out-expo scale-x-0"></span></a></li><li><a class="relative block px-3.5 py-2 text-[13.5px] transition-colors duration-200 text-ink-muted hover:text-ink" href="/#engineering" data-discover="true">Engineering<span aria-hidden="true" class="absolute inset-x-3.5 -bottom-0.5 h-px origin-left bg-accent transition-transform duration-300 ease-out-expo scale-x-0"></span></a></li><li><a class="relative block px-3.5 py-2 text-[13.5px] transition-colors duration-200 text-ink-muted hover:text-ink" href="/#notes" data-discover="true">Notes<span aria-hidden="true" class="absolute inset-x-3.5 -bottom-0.5 h-px origin-left bg-accent transition-transform duration-300 ease-out-expo scale-x-0"></span></a></li></ul><div class="flex items-center gap-2"><a href="/SalmanResume.pdf" download="" class="btn-ghost group hidden h-9 px-4 text-[13.5px] sm:inline-flex" target="_blank" rel="noreferrer">Resume<span aria-hidden="true" class="transition-transform duration-300 group-hover:-translate-y-0.5">↓</span></a><a class="btn-ghost group hidden h-9 px-4 text-[13.5px] sm:inline-flex" href="/#contact" data-discover="true">Let’s talk<span aria-hidden="true" class="transition-transform duration-300 group-hover:translate-x-0.5">→</span></a><button type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open menu" class="flex h-10 w-10 items-center justify-center rounded-full border border-line md:hidden"><span class="relative block h-3 w-4"><span class="absolute left-0 block h-px w-full bg-ink transition-all duration-300 ease-out-expo top-0"></span><span class="absolute left-0 block h-px w-full bg-ink transition-all duration-300 ease-out-expo top-3"></span></span></button></div></nav><div aria-hidden="true" class="absolute inset-x-0 bottom-0 h-px origin-left bg-accent/70 transition-transform duration-150 ease-out" style="transform:scaleX(0)"></div></header><main id="main" tabindex="-1" class="outline-hidden"><!--$--><article class="section pt-[calc(var(--nav-h)+56px)]"><div class="container-page"><div class="reveal  " style="--reveal-delay:0ms"><a class="link-underline inline-flex min-h-8 items-center gap-1.5 py-1.5 font-mono text-[11.5px] uppercase tracking-label text-ink-muted hover:text-ink" href="/blog" data-discover="true"><span aria-hidden="true">←</span> All notes</a></div><header class="mt-10 max-w-3xl"><div class="reveal  " style="--reveal-delay:0ms"><p class="label">Nov 12, 2026<!-- --> · <!-- -->6 min read</p></div><div class="reveal  " style="--reveal-delay:80ms"><h1 class="headline-lg mt-5">Deleting 513 files: what a dead-code audit actually teaches you</h1></div><div class="reveal  " style="--reveal-delay:160ms"><p class="body-lg mt-6">A repo-wide cleanup with jscpd, unimported and knip removed 83.6k lines from a six-year-old platform. The tools produced candidates; judgement decided what was safe to delete.</p></div><div class="reveal  " style="--reveal-delay:220ms"><ul class="mt-7 flex flex-wrap gap-2"><li class="code-chip">Code Quality</li><li class="code-chip">Tooling</li><li class="code-chip">Build Performance</li></ul></div></header><div class="mt-12 border-t border-line pt-10"><div class="max-w-2xl space-y-6"><div class="reveal  " style="--reveal-delay:0ms"><p class="text-[17px] leading-relaxed text-ink-muted">On a platform that has been shipping for six years, unused code does not announce itself. It accumulates quietly: an export nobody imports, a helper left behind by a refactor, a component superseded by a newer one, a dependency added for a feature that later changed shape. None of it breaks the build, which is precisely why it stays.</p></div><div class="reveal  " style="--reveal-delay:60ms"><p class="text-[17px] leading-relaxed text-ink-muted">I ran a cleanup pass on the FynTune platform with three tools that answer three different questions. jscpd looks for duplication, the same logic written more than once. unimported looks for files nothing reaches. knip looks for exports, files and dependencies that exist but are never used. Together they turn &quot;the codebase feels heavy&quot; into a list of specific candidates.</p></div><div class="reveal  " style="--reveal-delay:120ms"><p class="text-[17px] leading-relaxed text-ink-muted">The important word is candidates. Static analysis reads syntax, not intent. A file with no importers may still be reached through a dynamic import, a route registry, or a string that resolves at runtime. An export may exist only for a tenant-specific entry point or a permission map. A dependency may be required by a tool rather than by application code.</p></div><div class="reveal  " style="--reveal-delay:180ms"><p class="text-[17px] leading-relaxed text-ink-muted">So the output has to be read, not applied. I grouped findings by confidence: clearly dead, deleted immediately; probably dead, verified against routes and dynamic imports and then deleted; and unclear, kept and documented. Anything touching notification flows, permission rendering or tenant configuration got checked by hand, because that is where a false positive becomes a production incident instead of a smaller diff.</p></div><div class="reveal  " style="--reveal-delay:240ms"><p class="text-[17px] leading-relaxed text-ink-muted">The safety net was deliberately boring: typecheck, a production build, and a walk through the main user journeys after each batch. Small batches mattered more than any single check, because a failure points to a cause when thirty files changed rather than five hundred.</p></div><div class="reveal  " style="--reveal-delay:240ms"><p class="text-[17px] leading-relaxed text-ink-muted">The result was roughly 513 files and 83.6k lines removed. The number is satisfying, but the more useful change is what the repository looks like afterwards: fewer places a reader has to rule out, fewer near-duplicate implementations of the same rule, and less code for reviewers to hold in their heads.</p></div><div class="reveal  " style="--reveal-delay:240ms"><p class="text-[17px] leading-relaxed text-ink-muted">The cleanup also made the next round of modernization tractable. The form layer moved from React Hook Form v5 to v7 behind an internal adapter, so hundreds of forms upgraded through one seam instead of a rewrite of every call site. With the dead code gone, upgrading Vite from 6 to 8 brought production builds to roughly ten seconds while initial build output fell from 16MB to 6MB.</p></div><div class="reveal  " style="--reveal-delay:240ms"><p class="text-[17px] leading-relaxed text-ink-muted">What I would do differently is schedule it. A cleanup that runs as an occasional heroic sprint is expensive and easy to postpone; one that runs as a recurring piece of engineering work stays cheap. Dead code is not a cosmetic problem. It is a standing cost on every change, and it is worth paying down deliberately.</p></div></div></div><div class="mt-14 flex flex-wrap items-center gap-x-6 gap-y-3 border-t border-line pt-8"><a class="link-underline inline-flex min-h-8 items-center gap-1.5 py-1.5 font-mono text-[11.5px] uppercase tracking-label text-ink-muted hover:text-ink" href="/blog" data-discover="true"><span aria-hidden="true">←</span> All notes</a><span aria-hidden="true" class="hidden h-3 w-px bg-line-strong sm:block"></span><a class="link-underline inline-flex min-h-8 items-center gap-1.5 py-1.5 font-mono text-[11.5px] uppercase tracking-label text-ink-muted hover:text-ink" href="/#contact" data-discover="true">Get in touch <span aria-hidden="true">→</span></a></div></div></article><!--/$--></main><footer class="border-t border-line bg-paper py-10"><div class="container-page flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between"><div><p class="text-[15px] font-medium tracking-tight">Salman Ahmed Ansari</p><p class="label mt-1.5">Sr. Lead Engineer, Frontend<!-- --> · <!-- -->Mumbai, Maharashtra, India</p></div><div class="flex flex-wrap items-center gap-x-5 gap-y-2"><a href="https://github.com/SalmanAhmd" target="_blank" rel="noreferrer" class="link-underline inline-flex min-h-8 items-center py-1.5 font-mono text-[11.5px] uppercase tracking-label text-ink-muted hover:text-ink">GitHub</a><a href="https://www.linkedin.com/in/ansari-salman" target="_blank" rel="noreferrer" class="link-underline inline-flex min-h-8 items-center py-1.5 font-mono text-[11.5px] uppercase tracking-label text-ink-muted hover:text-ink">LinkedIn</a><a href="mailto:developer.salmanahmed@gmail.com" class="link-underline inline-flex min-h-8 items-center py-1.5 font-mono text-[11.5px] uppercase tracking-label text-ink-muted hover:text-ink">Email</a><a class="link-underline inline-flex min-h-8 items-center py-1.5 font-mono text-[11.5px] uppercase tracking-label text-ink-muted hover:text-ink" href="/#top" data-discover="true">Back to top ↑</a></div><p class="label normal-case tracking-normal text-ink-faint">© <!-- -->2026<!-- --> · Built with React &amp; Vite</p></div></footer></div>
+    <noscript>
+      <div style="font-family: sans-serif; padding: 48px; max-width: 720px; margin: 0 auto">
+        <h1>Salman Ahmed Ansari - Sr. Lead Engineer, Frontend</h1>
+        <p>
+          Frontend lead from Mumbai, India. 6.5+ years building production
+          software with React, React Native, JavaScript and frontend architecture.
+        </p>
+        <p>
+          <a href="mailto:developer.salmanahmed@gmail.com">Email</a> ·
+          <a href="https://github.com/SalmanAhmd">GitHub</a> ·
+          <a href="https://www.linkedin.com/in/ansari-salman/">LinkedIn</a>
+        </p>
+      </div>
+    </noscript>
+  </body>
+</html>

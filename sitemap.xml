@@ -2,32 +2,87 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://salman-ahmed.site/</loc>
-    <changefreq>monthly</changefreq>
+    <lastmod>2026-11-29</lastmod>
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://salman-ahmed.site/#work</loc>
-    <changefreq>monthly</changefreq>
+    <loc>https://salman-ahmed.site/blog/</loc>
+    <lastmod>2026-11-29</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://salman-ahmed.site/#engineering</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://salman-ahmed.site/#experience</loc>
-    <changefreq>monthly</changefreq>
+    <loc>https://salman-ahmed.site/blog/deleting-513-files-safely/</loc>
+    <lastmod>2026-11-12</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://salman-ahmed.site/#notes</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.5</priority>
+    <loc>https://salman-ahmed.site/blog/migrating-react-hook-form-behind-a-wrapper/</loc>
+    <lastmod>2026-10-18</lastmod>
+    <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://salman-ahmed.site/#about</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
+    <loc>https://salman-ahmed.site/blog/leading-a-team-of-nine/</loc>
+    <lastmod>2026-10-01</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://salman-ahmed.site/blog/where-complexity-lives/</loc>
+    <lastmod>2026-08-14</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://salman-ahmed.site/blog/separating-broker-and-insurer-surfaces/</loc>
+    <lastmod>2026-07-10</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://salman-ahmed.site/blog/splitting-hundreds-of-routes/</loc>
+    <lastmod>2026-06-02</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://salman-ahmed.site/blog/react-16-to-18-migration/</loc>
+    <lastmod>2026-05-12</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://salman-ahmed.site/blog/configuration-over-customization/</loc>
+    <lastmod>2026-05-01</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://salman-ahmed.site/blog/one-frontend-twelve-tenants/</loc>
+    <lastmod>2026-04-19</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://salman-ahmed.site/blog/shipping-react-native-applications/</loc>
+    <lastmod>2026-03-08</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://salman-ahmed.site/blog/cra-to-vite-migration/</loc>
+    <lastmod>2026-02-16</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://salman-ahmed.site/blog/permission-driven-interfaces/</loc>
+    <lastmod>2026-01-20</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://salman-ahmed.site/blog/building-reusable-feature-modules/</loc>
+    <lastmod>2025-12-12</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://salman-ahmed.site/blog/frontend-engineering-beyond-components/</loc>
+    <lastmod>2025-11-05</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://salman-ahmed.site/play/</loc>
+    <lastmod>2026-11-29</lastmod>
+    <priority>0.3</priority>
   </url>
 </urlset>

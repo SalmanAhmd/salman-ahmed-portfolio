@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#F7F7F4" />
+    <title>Migrating React Hook Form without rewriting every form — Salman Ahmed Ansari</title>
+    <meta name="description" content="Hundreds of forms shared one form layer. Upgrading from v5 to v7 behind an adapter meant the API change landed in a single place instead of at every call site." />
+    <meta name="robots" content="index, follow" />
+    <link rel="canonical" href="https://salman-ahmed.site/blog/migrating-react-hook-form-behind-a-wrapper/" />
+    <meta property="og:type" content="article" />
+    <meta property="og:title" content="Migrating React Hook Form without rewriting every form — Salman Ahmed Ansari" />
+    <meta property="og:description" content="Hundreds of forms shared one form layer. Upgrading from v5 to v7 behind an adapter meant the API change landed in a single place instead of at every call site." />
+    <meta property="og:url" content="https://salman-ahmed.site/blog/migrating-react-hook-form-behind-a-wrapper/" />
+    <meta name="twitter:title" content="Migrating React Hook Form without rewriting every form — Salman Ahmed Ansari" />
+    <meta name="twitter:description" content="Hundreds of forms shared one form layer. Upgrading from v5 to v7 behind an adapter meant the API change landed in a single place instead of at every call site." />
+    <meta property="article:published_time" content="2026-10-18" />
+    <meta property="article:author" content="Salman Ahmed Ansari" />
+    <meta property="article:tag" content="React" />
+    <meta property="article:tag" content="React Hook Form" />
+    <meta property="article:tag" content="Migration" />
+    <meta name="author" content="Salman Ahmed Ansari" />
+
+    <meta property="og:site_name" content="Salman Ahmed Ansari" />
+    <meta property="og:image" content="https://salman-ahmed.site/og-image.png" />
+    <meta property="og:image:alt" content="Salman Ahmed Ansari - Building frontend systems that scale." />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:locale" content="en_IN" />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content="https://salman-ahmed.site/og-image.png" />
+    <meta name="twitter:image:alt" content="Salman Ahmed Ansari - Building frontend systems that scale." />
+
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <script>
+      document.documentElement.classList.add('js')
+    </script>
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Salman Ahmed Ansari",
+        "jobTitle": "Sr. Lead Engineer, Frontend",
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Mumbai",
+          "addressCountry": "IN"
+        },
+        "url": "https://salman-ahmed.site/",
+        "sameAs": [
+          "https://github.com/SalmanAhmd",
+          "https://www.linkedin.com/in/ansari-salman/"
+        ],
+        "knowsAbout": [
+          "React",
+          "React Native",
+          "JavaScript",
+          "Frontend Architecture",
+          "Multi-tenant applications",
+          "Performance engineering"
+        ]
+      }
+    </script>
+    <script type="module" crossorigin src="/assets/index-D8riDb8b.js"></script>
+    <link rel="modulepreload" crossorigin href="/assets/rolldown-runtime-Dl_DZoUm.js">
+    <link rel="modulepreload" crossorigin href="/assets/react-Dl9_LRfl.js">
+    <link rel="stylesheet" crossorigin href="/assets/index-BmDp0IW0.css">
+  </head>
+  <body>
+    <div id="root" data-route="/blog/migrating-react-hook-form-behind-a-wrapper"><a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-full focus:bg-ink focus:px-4 focus:py-2 focus:text-sm focus:text-paper">Skip to content</a><header class="fixed inset-x-0 top-0 z-50 transition-colors duration-300 border-b border-transparent" style="height:var(--nav-h)"><nav class="container-page flex h-full items-center justify-between gap-6" aria-label="Primary"><a class="group flex min-h-10 items-center gap-2.5 py-2 text-[15px] font-medium tracking-tight" href="/#top" data-discover="true"><span aria-hidden="true" class="h-4 w-4 rounded-[5px] bg-ink transition-transform duration-500 ease-out-expo group-hover:rotate-90"></span>Salman Ahmed Ansari</a><ul class="hidden items-center gap-1 lg:flex"><li><a class="relative block px-3.5 py-2 text-[13.5px] transition-colors duration-200 text-ink-muted hover:text-ink" href="/#about" data-discover="true">About<span aria-hidden="true" class="absolute inset-x-3.5 -bottom-0.5 h-px origin-left bg-accent transition-transform duration-300 ease-out-expo scale-x-0"></span></a></li><li><a class="relative block px-3.5 py-2 text-[13.5px] transition-colors duration-200 text-ink-muted hover:text-ink" href="/#work" data-discover="true">Work<span aria-hidden="true" class="absolute inset-x-3.5 -bottom-0.5 h-px origin-left bg-accent transition-transform duration-300 ease-out-expo scale-x-0"></span></a></li><li><a class="relative block px-3.5 py-2 text-[13.5px] transition-colors duration-200 text-ink-muted hover:text-ink" href="/#experience" data-discover="true">Experience<span aria-hidden="true" class="absolute inset-x-3.5 -bottom-0.5 h-px origin-left bg-accent transition-transform duration-300 ease-out-expo scale-x-0"></span></a></li><li><a class="relative block px-3.5 py-2 text-[13.5px] transition-colors duration-200 text-ink-muted hover:text-ink" href="/#engineering" data-discover="true">Engineering<span aria-hidden="true" class="absolute inset-x-3.5 -bottom-0.5 h-px origin-left bg-accent transition-transform duration-300 ease-out-expo scale-x-0"></span></a></li><li><a class="relative block px-3.5 py-2 text-[13.5px] transition-colors duration-200 text-ink-muted hover:text-ink" href="/#notes" data-discover="true">Notes<span aria-hidden="true" class="absolute inset-x-3.5 -bottom-0.5 h-px origin-left bg-accent transition-transform duration-300 ease-out-expo scale-x-0"></span></a></li></ul><div class="flex items-center gap-2"><a href="/SalmanResume.pdf" download="" class="btn-ghost group hidden h-9 px-4 text-[13.5px] sm:inline-flex" target="_blank" rel="noreferrer">Resume<span aria-hidden="true" class="transition-transform duration-300 group-hover:-translate-y-0.5">↓</span></a><a class="btn-ghost group hidden h-9 px-4 text-[13.5px] sm:inline-flex" href="/#contact" data-discover="true">Let’s talk<span aria-hidden="true" class="transition-transform duration-300 group-hover:translate-x-0.5">→</span></a><button type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open menu" class="flex h-10 w-10 items-center justify-center rounded-full border border-line md:hidden"><span class="relative block h-3 w-4"><span class="absolute left-0 block h-px w-full bg-ink transition-all duration-300 ease-out-expo top-0"></span><span class="absolute left-0 block h-px w-full bg-ink transition-all duration-300 ease-out-expo top-3"></span></span></button></div></nav><div aria-hidden="true" class="absolute inset-x-0 bottom-0 h-px origin-left bg-accent/70 transition-transform duration-150 ease-out" style="transform:scaleX(0)"></div></header><main id="main" tabindex="-1" class="outline-hidden"><!--$--><article class="section pt-[calc(var(--nav-h)+56px)]"><div class="container-page"><div class="reveal  " style="--reveal-delay:0ms"><a class="link-underline inline-flex min-h-8 items-center gap-1.5 py-1.5 font-mono text-[11.5px] uppercase tracking-label text-ink-muted hover:text-ink" href="/blog" data-discover="true"><span aria-hidden="true">←</span> All notes</a></div><header class="mt-10 max-w-3xl"><div class="reveal  " style="--reveal-delay:0ms"><p class="label">Oct 18, 2026<!-- --> · <!-- -->4 min read</p></div><div class="reveal  " style="--reveal-delay:80ms"><h1 class="headline-lg mt-5">Migrating React Hook Form without rewriting every form</h1></div><div class="reveal  " style="--reveal-delay:160ms"><p class="body-lg mt-6">Hundreds of forms shared one form layer. Upgrading from v5 to v7 behind an adapter meant the API change landed in a single place instead of at every call site.</p></div><div class="reveal  " style="--reveal-delay:220ms"><ul class="mt-7 flex flex-wrap gap-2"><li class="code-chip">React</li><li class="code-chip">React Hook Form</li><li class="code-chip">Migration</li></ul></div></header><div class="mt-12 border-t border-line pt-10"><div class="max-w-2xl space-y-6"><div class="reveal  " style="--reveal-delay:0ms"><p class="text-[17px] leading-relaxed text-ink-muted">Library upgrades are usually described as version bumps. In a large application they are closer to contract changes: the APIs your components depend on may stay conceptually the same while behaving differently at the edges.</p></div><div class="reveal  " style="--reveal-delay:60ms"><p class="text-[17px] leading-relaxed text-ink-muted">React Hook Form v5 to v7 is a good example. Registration, controller usage, resolver wiring and error handling all shift enough that a per-file migration becomes a long, repetitive diff with many small opportunities to get something subtly wrong.</p></div><div class="reveal  " style="--reveal-delay:120ms"><p class="text-[17px] leading-relaxed text-ink-muted">The application had hundreds of forms, many written in the same internal style. So instead of upgrading call sites, I upgraded the seam between them: an internal form wrapper that exposes the API our components already use and translates it to the library underneath.</p></div><div class="reveal  " style="--reveal-delay:180ms"><p class="text-[17px] leading-relaxed text-ink-muted">That wrapper did two jobs. It kept the migration to one file of translation logic, and it gave the forms a stable contract that no longer depended on which version of the library was installed. Call sites stayed untouched, and the upgrade could ship incrementally, screen by screen where needed.</p></div><div class="reveal  " style="--reveal-delay:240ms"><p class="text-[17px] leading-relaxed text-ink-muted">The trade-off is real. A wrapper is another layer to understand, it can hide library behaviour that some forms legitimately need, and it has to be maintained. It earns its place when many call sites share one pattern; it is overkill for a handful of forms where a direct upgrade is clearer.</p></div><div class="reveal  " style="--reveal-delay:240ms"><p class="text-[17px] leading-relaxed text-ink-muted">The wrapper should also be treated as temporary scaffolding, with an exit path. As forms are revisited, they can adopt the v7 API directly, and the adapter shrinks until it can be deleted. An adapter with no removal plan quietly becomes permanent architecture.</p></div><div class="reveal  " style="--reveal-delay:240ms"><p class="text-[17px] leading-relaxed text-ink-muted">The lesson generalises beyond one library. When an upgrade would otherwise touch hundreds of files with the same mechanical change, the interesting question is not how to do it faster, but where the change can be absorbed once.</p></div></div></div><div class="mt-14 flex flex-wrap items-center gap-x-6 gap-y-3 border-t border-line pt-8"><a class="link-underline inline-flex min-h-8 items-center gap-1.5 py-1.5 font-mono text-[11.5px] uppercase tracking-label text-ink-muted hover:text-ink" href="/blog" data-discover="true"><span aria-hidden="true">←</span> All notes</a><span aria-hidden="true" class="hidden h-3 w-px bg-line-strong sm:block"></span><a class="link-underline inline-flex min-h-8 items-center gap-1.5 py-1.5 font-mono text-[11.5px] uppercase tracking-label text-ink-muted hover:text-ink" href="/#contact" data-discover="true">Get in touch <span aria-hidden="true">→</span></a></div></div></article><!--/$--></main><footer class="border-t border-line bg-paper py-10"><div class="container-page flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between"><div><p class="text-[15px] font-medium tracking-tight">Salman Ahmed Ansari</p><p class="label mt-1.5">Sr. Lead Engineer, Frontend<!-- --> · <!-- -->Mumbai, Maharashtra, India</p></div><div class="flex flex-wrap items-center gap-x-5 gap-y-2"><a href="https://github.com/SalmanAhmd" target="_blank" rel="noreferrer" class="link-underline inline-flex min-h-8 items-center py-1.5 font-mono text-[11.5px] uppercase tracking-label text-ink-muted hover:text-ink">GitHub</a><a href="https://www.linkedin.com/in/ansari-salman" target="_blank" rel="noreferrer" class="link-underline inline-flex min-h-8 items-center py-1.5 font-mono text-[11.5px] uppercase tracking-label text-ink-muted hover:text-ink">LinkedIn</a><a href="mailto:developer.salmanahmed@gmail.com" class="link-underline inline-flex min-h-8 items-center py-1.5 font-mono text-[11.5px] uppercase tracking-label text-ink-muted hover:text-ink">Email</a><a class="link-underline inline-flex min-h-8 items-center py-1.5 font-mono text-[11.5px] uppercase tracking-label text-ink-muted hover:text-ink" href="/#top" data-discover="true">Back to top ↑</a></div><p class="label normal-case tracking-normal text-ink-faint">© <!-- -->2026<!-- --> · Built with React &amp; Vite</p></div></footer></div>
+    <noscript>
+      <div style="font-family: sans-serif; padding: 48px; max-width: 720px; margin: 0 auto">
+        <h1>Salman Ahmed Ansari - Sr. Lead Engineer, Frontend</h1>
+        <p>
+          Frontend lead from Mumbai, India. 6.5+ years building production
+          software with React, React Native, JavaScript and frontend architecture.
+        </p>
+        <p>
+          <a href="mailto:developer.salmanahmed@gmail.com">Email</a> ·
+          <a href="https://github.com/SalmanAhmd">GitHub</a> ·
+          <a href="https://www.linkedin.com/in/ansari-salman/">LinkedIn</a>
+        </p>
+      </div>
+    </noscript>
+  </body>
+</html>
