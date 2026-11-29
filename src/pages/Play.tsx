@@ -1,10 +1,20 @@
+import { lazy, Suspense, useSyncExternalStore } from 'react'
 import { Link } from 'react-router-dom'
-import SnakeGame from '../components/SnakeGame'
 import { PROFILE } from '../data/content'
 import { useDocumentTitle } from '../hooks'
 
+// The game reads localStorage and randomizes food placement, so it only renders
+// in the browser; the prerendered page shows an empty board of the same size.
+const SnakeGame = lazy(() => import('../components/SnakeGame'))
+const noopSubscribe = () => () => {}
+
+function BoardPlaceholder() {
+  return <div aria-hidden className="aspect-square w-full max-w-[520px] mx-auto rounded-md bg-panel" />
+}
+
 export default function Play() {
   useDocumentTitle(`Snake — ${PROFILE.name}`)
+  const isClient = useSyncExternalStore(noopSubscribe, () => true, () => false)
 
   return (
     <div className="section pt-[calc(var(--nav-h)+56px)]">
@@ -19,7 +29,13 @@ export default function Play() {
             A tiny game. A quick break. Back to building.
           </p>
           <div className="mt-10">
-            <SnakeGame />
+            {isClient ? (
+              <Suspense fallback={<BoardPlaceholder />}>
+                <SnakeGame />
+              </Suspense>
+            ) : (
+              <BoardPlaceholder />
+            )}
           </div>
           <Link
             to="/"

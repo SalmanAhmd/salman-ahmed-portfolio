@@ -5,8 +5,9 @@
 ```bash
 npm run dev        # Start Vite dev server
 npm run typecheck  # tsc --noEmit (strict, noUnusedLocals/Parameters)
-npm run build      # tsc -b && vite build — required before deploy
-npm run deploy     # gh-pages -d dist
+npm run build      # typecheck, client + SSR build, then prerender every route — required before deploy
+npm run deploy     # refresh GitHub snapshot, build, gh-pages -d dist
+npm run snapshot   # refresh public/github-snapshot.json + src/data/github-totals.json
 npm run lint       # oxlint src (config: .oxlintrc.json)
 ```
 
@@ -16,7 +17,13 @@ npm run lint       # oxlint src (config: .oxlintrc.json)
 
 ## Architecture
 
-React 19 + TypeScript + Tailwind app using `HashRouter` (`src/main.tsx`). Routes in `src/App.tsx`: `/` (Home), `/blog`, `/blog/:slug`, `/play`, and a `*` NotFound. Home sections (`about`, `work`, `experience`, `engineering`, `notes`, `contact`) are reached with router links like `<Link to="/#work">`; `ScrollManager` in `App.tsx` scrolls to the element whose `id` matches the hash.
+React 19 + TypeScript + Tailwind app using `BrowserRouter`, prerendered to static HTML at build time. Routes in `src/App.tsx`: `/` (Home, eager), `/blog`, `/blog/:slug`, `/play`, and a `*` NotFound (all `React.lazy`). Home sections (`about`, `work`, `experience`, `engineering`, `notes`, `contact`) are reached with links like `<Link to="/#work">`; `ScrollManager` in `App.tsx` scrolls to the element whose `id` matches the hash.
+
+Prerendering:
+- `src/entry-server.tsx` renders a route with `StaticRouter`; `scripts/prerender.mjs` writes `dist/<route>/index.html`, `dist/404.html` and `dist/sitemap.xml`.
+- Per-page `<head>` tags (title, description, canonical, OG, article meta) come from `src/seo.ts` and replace the `<!--page-head:start-->…<!--page-head:end-->` block in `index.html`. A new route must be added to `getPages()` there, or it gets no HTML file or sitemap entry.
+- `src/main.tsx` hydrates when `#root[data-route]` matches the URL; otherwise (404.html) it renders from scratch. It also redirects old hash-router URLs (`/#/blog/<slug>`, `/#/#work`).
+- Render must match between build and browser: don't read `window`, `localStorage`, `matchMedia`, `Math.random` or the current time during render. Use effects, `usePrefersReducedMotion` (`useSyncExternalStore`), or render client-only like `SnakeGame` in `pages/Play.tsx`.
 
 ## Content
 
@@ -26,5 +33,5 @@ All site content (bio, journey, experience, projects, blog posts, stack) lives i
 
 - Tailwind design tokens: `ink`, `paper`, `line`, `panel`, `accent` color families (see the `@theme` block in `src/index.css`). Use these, not arbitrary hex values.
 - Styling is Tailwind CSS v4 via `@tailwindcss/vite`. There is no `tailwind.config.js` or PostCSS config — theme tokens, keyframes and animations are defined in the `@theme` block of `src/index.css`.
-- Typography: Inter (sans), Instrument Serif (serif), JetBrains Mono (mono) — loaded in `index.html`.
-- Reveal animations: wrap sections in `<Reveal>` from `./components/Reveal`.
+- Typography: Inter Variable (sans), Instrument Serif (serif), JetBrains Mono (mono), self-hosted via `@fontsource` imports in `src/main.tsx`.
+- Reveal animations: wrap sections in `<Reveal>` from `./components/Reveal`. Hidden-before-reveal styles are scoped to `.js` (set by an inline script in `index.html`), so prerendered content stays visible without JS.

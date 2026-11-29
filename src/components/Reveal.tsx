@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState, type CSSProperties, type ReactNode, type RefObject } from 'react'
+import { usePrefersReducedMotion } from '../hooks'
 
 type RevealProps = {
   children: ReactNode
@@ -9,19 +10,17 @@ type RevealProps = {
 
 export default function Reveal({ children, delay = 0, as = 'div', className = '' }: RevealProps) {
   const ref = useRef<HTMLElement>(null)
-  const [visible, setVisible] = useState(false)
+  const [inView, setInView] = useState(false)
+  const reduced = usePrefersReducedMotion()
+  const visible = inView || reduced
 
   useEffect(() => {
     const el = ref.current
-    if (!el) return
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      setVisible(true)
-      return
-    }
+    if (!el || reduced) return
     const observer = new IntersectionObserver(
       ([entry]) => {
         if (entry.isIntersecting) {
-          setVisible(true)
+          setInView(true)
           observer.disconnect()
         }
       },
@@ -29,7 +28,7 @@ export default function Reveal({ children, delay = 0, as = 'div', className = ''
     )
     observer.observe(el)
     return () => observer.disconnect()
-  }, [])
+  }, [reduced])
 
   const Tag = as as 'div'
 

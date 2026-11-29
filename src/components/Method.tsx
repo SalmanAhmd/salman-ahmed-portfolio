@@ -4,7 +4,7 @@ import { METHOD } from '../data/content'
 import { useInView } from '../hooks'
 
 export default function Method() {
-  const [ref, inView] = useInView<HTMLDivElement>({})
+  const [ref, inView] = useInView<HTMLDivElement>()
 
   return (
     <section className="section border-t border-line" aria-labelledby="method-title">

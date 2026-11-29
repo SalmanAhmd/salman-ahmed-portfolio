@@ -22,7 +22,7 @@
   --color-accent-deep: #a63c12;
   --color-accent-tint: #fbede6;
 
-  --font-sans: 'Inter', ui-sans-serif, system-ui, sans-serif;
+  --font-sans: 'Inter Variable', 'Inter', ui-sans-serif, system-ui, sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, 'SFMono-Regular', monospace;
   --font-serif: 'Instrument Serif', ui-serif, Georgia, serif;
 
@@ -252,7 +252,8 @@
 }
 
 @layer utilities {
-  .reveal {
+  /* Only hide before reveal when JS will run; otherwise prerendered content stays visible. */
+  .js .reveal {
     opacity: 0;
     transform: translateY(18px);
     transition:
@@ -262,7 +263,7 @@
     will-change: opacity, transform;
   }
 
-  .reveal.is-visible {
+  .js .reveal.is-visible {
     opacity: 1;
     transform: none;
   }

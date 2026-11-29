@@ -1,19 +1,18 @@
 import { useEffect, useRef, useState } from 'react'
+import { usePrefersReducedMotion } from '../hooks'
 import Reveal from './Reveal'
 import SectionHeading from './SectionHeading'
 import { JOURNEY } from '../data/content'
 
 export default function Journey() {
   const listRef = useRef<HTMLOListElement>(null)
-  const [progress, setProgress] = useState(0)
+  const [scrollProgress, setProgress] = useState(0)
+  const reduced = usePrefersReducedMotion()
+  const progress = reduced ? 1 : scrollProgress
 
   useEffect(() => {
     const el = listRef.current
-    if (!el) return
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      setProgress(1)
-      return
-    }
+    if (!el || reduced) return
 
     let frame = 0
     const update = () => {
@@ -35,7 +34,7 @@ export default function Journey() {
       window.removeEventListener('scroll', update)
       window.removeEventListener('resize', update)
     }
-  }, [])
+  }, [reduced])
 
   return (
     <section id="journey" className="section border-t border-line" aria-labelledby="journey-title">
