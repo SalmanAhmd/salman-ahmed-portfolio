@@ -1,25 +1,32 @@
-import { useEffect } from 'react'
+import { lazy, Suspense, useEffect, useRef } from 'react'
 import { Route, Routes, useLocation } from 'react-router-dom'
 import Nav from './components/Nav'
 import Footer from './components/Footer'
 import Home from './pages/Home'
-import Blog from './pages/Blog'
-import BlogPost from './pages/BlogPost'
-import Play from './pages/Play'
-import NotFound from './pages/NotFound'
+
+// Home is the landing page and stays in the main bundle; the rest load on demand.
+const Blog = lazy(() => import('./pages/Blog'))
+const BlogPost = lazy(() => import('./pages/BlogPost'))
+const Play = lazy(() => import('./pages/Play'))
+const NotFound = lazy(() => import('./pages/NotFound'))
 
 function ScrollManager() {
-  const location = useLocation()
+  const { pathname, hash } = useLocation()
+  // On first load, jump straight to the section: a smooth scroll started while
+  // the page is still hydrating gets dropped.
+  const firstRun = useRef(true)
 
   useEffect(() => {
-    if (location.hash) {
-      const id = location.hash.slice(1)
+    const behavior: ScrollBehavior = firstRun.current ? 'auto' : 'smooth'
+    firstRun.current = false
+    if (hash) {
+      const id = decodeURIComponent(hash.slice(1))
       let frame = 0
       let tries = 0
       const scroll = () => {
         const el = document.getElementById(id)
         if (el) {
-          el.scrollIntoView({ behavior: 'smooth', block: 'start' })
+          el.scrollIntoView({ behavior, block: 'start' })
           return
         }
         if (tries++ < 30) frame = requestAnimationFrame(scroll)
@@ -29,7 +36,9 @@ function ScrollManager() {
     }
 
     window.scrollTo({ top: 0, left: 0, behavior: 'auto' })
-  }, [location.pathname, location.hash])
+    // pathname is intentional: a new route without a hash scrolls back to top.
+    // oxlint-disable-next-line react/exhaustive-effect-dependencies
+  }, [pathname, hash])
 
   return null
 }
@@ -40,13 +49,15 @@ export default function App() {
       <ScrollManager />
       <Nav />
       <main id="main" tabIndex={-1} className="outline-hidden">
-        <Routes>
-          <Route path="/" element={<Home />} />
-          <Route path="/blog" element={<Blog />} />
-          <Route path="/blog/:slug" element={<BlogPost />} />
-          <Route path="/play" element={<Play />} />
-          <Route path="*" element={<NotFound />} />
-        </Routes>
+        <Suspense fallback={null}>
+          <Routes>
+            <Route path="/" element={<Home />} />
+            <Route path="/blog" element={<Blog />} />
+            <Route path="/blog/:slug" element={<BlogPost />} />
+            <Route path="/play" element={<Play />} />
+            <Route path="*" element={<NotFound />} />
+          </Routes>
+        </Suspense>
       </main>
       <Footer />
     </>

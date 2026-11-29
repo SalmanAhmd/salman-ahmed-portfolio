@@ -1,22 +1,26 @@
-import { useEffect, useRef, useState, type RefObject } from 'react'
+import { useEffect, useRef, useState, useSyncExternalStore, type RefObject } from 'react'
 
-export function usePrefersReducedMotion(): boolean {
-  const [reduced, setReduced] = useState(false)
+const REDUCED_MOTION_QUERY = '(prefers-reduced-motion: reduce)'
 
-  useEffect(() => {
-    const mq = window.matchMedia('(prefers-reduced-motion: reduce)')
-    const update = () => setReduced(mq.matches)
-    update()
-    mq.addEventListener('change', update)
-    return () => mq.removeEventListener('change', update)
-  }, [])
-
-  return reduced
+function subscribeReducedMotion(onChange: () => void): () => void {
+  const mq = window.matchMedia(REDUCED_MOTION_QUERY)
+  mq.addEventListener('change', onChange)
+  return () => mq.removeEventListener('change', onChange)
 }
 
-export function useInView<T extends HTMLElement>(
-  options: IntersectionObserverInit = {},
-): [RefObject<T | null>, boolean] {
+/** `false` during prerender/hydration, then the live media-query value. */
+export function usePrefersReducedMotion(): boolean {
+  return useSyncExternalStore(
+    subscribeReducedMotion,
+    () => window.matchMedia(REDUCED_MOTION_QUERY).matches,
+    () => false,
+  )
+}
+
+export function useInView<T extends HTMLElement>({
+  rootMargin = '0px 0px -12% 0px',
+  threshold = 0.15,
+}: { rootMargin?: string; threshold?: number } = {}): [RefObject<T | null>, boolean] {
   const ref = useRef<T>(null)
   const [inView, setInView] = useState(false)
 
@@ -30,11 +34,11 @@ export function useInView<T extends HTMLElement>(
           observer.disconnect()
         }
       },
-      { rootMargin: '0px 0px -12% 0px', threshold: 0.15, ...options },
+      { rootMargin, threshold },
     )
     observer.observe(el)
     return () => observer.disconnect()
-  }, [options.rootMargin, options.threshold])
+  }, [rootMargin, threshold])
 
   return [ref, inView]
 }
@@ -78,11 +82,7 @@ export function useCounter(target: number, active: boolean, duration = 1400): nu
   const reduced = usePrefersReducedMotion()
 
   useEffect(() => {
-    if (!active) return
-    if (reduced) {
-      setValue(target)
-      return
-    }
+    if (!active || reduced) return
     let frame = 0
     const start = performance.now()
     const tick = (now: number) => {
@@ -95,7 +95,7 @@ export function useCounter(target: number, active: boolean, duration = 1400): nu
     return () => cancelAnimationFrame(frame)
   }, [target, active, duration, reduced])
 
-  return value
+  return active && reduced ? target : value
 }
 
 export function useScrollProgress(): number {
@@ -130,37 +130,42 @@ export function useDocumentTitle(title: string): void {
   }, [title])
 }
 
+const NO_KEY = Symbol('no-key')
+
 /**
  * Tracks which section is currently in view. `key` should change whenever the
  * underlying sections are (re)mounted — e.g. the route pathname — otherwise the
  * observer keeps holding detached nodes after navigating away and back.
  */
-export function useActiveSection(ids: string[], key?: unknown): string {
-  const [active, setActive] = useState(ids[0] ?? '')
+export function useActiveSection(ids: readonly string[], key?: unknown): string {
+  // Nothing is active until the observer reports a visible section.
+  const [active, setActive] = useState<{ key: unknown; id: string }>({ key: NO_KEY, id: '' })
+  // Depend on the ids' contents, not the array's identity, so an inline array
+  // literal doesn't rebuild the observer on every render.
+  const idList = ids.join(' ')
 
   useEffect(() => {
-    const sections = ids
+    const sections = idList
+      .split(' ')
       .map((id) => document.getElementById(id))
       .filter((el): el is HTMLElement => Boolean(el))
 
-    if (sections.length === 0) {
-      setActive('')
-      return
-    }
+    if (sections.length === 0) return
 
     const observer = new IntersectionObserver(
       (entries) => {
         const visible = entries
           .filter((e) => e.isIntersecting)
           .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0]
-        if (visible) setActive(visible.target.id)
+        if (visible) setActive({ key, id: visible.target.id })
       },
       { rootMargin: '-30% 0px -55% 0px', threshold: [0, 0.25, 0.5] },
     )
 
     sections.forEach((section) => observer.observe(section))
     return () => observer.disconnect()
-  }, [ids, key])
+  }, [idList, key])
 
-  return active
+  // An id observed under a previous key (e.g. another route) is stale.
+  return active.key === key ? active.id : ''
 }

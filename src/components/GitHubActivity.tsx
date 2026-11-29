@@ -15,7 +15,7 @@ type ContributionData = {
   contributions: ContributionDay[]
 }
 
-type Status = 'loading' | 'ready' | 'fallback'
+type Status = 'loading' | 'ready' | 'snapshot' | 'fallback'
 
 type Week = (ContributionDay | null)[]
 
@@ -55,6 +55,8 @@ const MONTH_LABELS = [
 ]
 
 const WEEKDAY_LABELS = ['', 'Mon', '', 'Wed', '', 'Fri', '']
+
+const CURRENT_YEAR = new Date().getFullYear()
 
 function parseDate(date: string): Date {
   const [year, month, day] = date.split('-').map(Number)
@@ -143,6 +145,23 @@ function writeCache(data: ContributionData): void {
   }
 }
 
+async function loadSnapshot(): Promise<{ data: ContributionData; fetchedAt: string | null } | null> {
+  try {
+    const response = await fetch(`${import.meta.env.BASE_URL}${GITHUB_ACTIVITY.snapshotFile}`)
+    if (!response.ok) return null
+    const payload = (await response.json()) as Record<string, unknown>
+    const data = normalize(payload)
+    if (!data) return null
+    const fetchedAt =
+      typeof payload.fetchedAt === 'string' && /^\d{4}-\d{2}-\d{2}/.test(payload.fetchedAt)
+        ? payload.fetchedAt.slice(0, 10)
+        : null
+    return { data, fetchedAt }
+  } catch {
+    return null
+  }
+}
+
 function buildWeeks(year: number, contributions: ContributionDay[]): Week[] {
   const byDate = new Map(
     contributions.filter((day) => day.date.startsWith(`${year}-`)).map((day) => [day.date, day]),
@@ -228,7 +247,8 @@ function Stat({
 export default function GitHubActivity() {
   const [status, setStatus] = useState<Status>('loading')
   const [data, setData] = useState<ContributionData | null>(null)
-  const [year, setYear] = useState(() => new Date().getFullYear())
+  const [selectedYear, setYear] = useState(CURRENT_YEAR)
+  const [snapshotDate, setSnapshotDate] = useState<string | null>(null)
   const [hovered, setHovered] = useState<{ date: string; count: number } | null>(null)
 
   useEffect(() => {
@@ -244,12 +264,9 @@ export default function GitHubActivity() {
         return
       }
 
-      if (typeof navigator !== 'undefined' && !navigator.onLine) {
-        setStatus('fallback')
-        return
-      }
-
       try {
+        if (typeof navigator !== 'undefined' && !navigator.onLine) throw new Error('Offline')
+
         const response = await fetch(GITHUB_ACTIVITY.apiUrl, {
           signal: controller.signal,
           headers: { Accept: 'application/json' },
@@ -266,7 +283,16 @@ export default function GitHubActivity() {
         setData(parsed)
         setStatus('ready')
       } catch {
-        if (active) setStatus('fallback')
+        if (!active) return
+        const snapshot = await loadSnapshot()
+        if (!active) return
+        if (snapshot) {
+          setData(snapshot.data)
+          setSnapshotDate(snapshot.fetchedAt)
+          setStatus('snapshot')
+        } else {
+          setStatus('fallback')
+        }
       } finally {
         window.clearTimeout(timer)
       }
@@ -292,11 +318,9 @@ export default function GitHubActivity() {
     [totals],
   )
 
-  useEffect(() => {
-    if (years.length > 0 && !years.includes(year)) {
-      setYear(years[years.length - 1])
-    }
-  }, [years, year])
+  // Fall back to the latest year with data when the selected one has none.
+  const year =
+    years.length > 0 && !years.includes(selectedYear) ? years[years.length - 1] : selectedYear
 
   const allTime = years.reduce((sum, value) => sum + (totals[String(value)] ?? 0), 0)
   const yearTotal = totals[String(year)] ?? 0
@@ -320,6 +344,7 @@ export default function GitHubActivity() {
     [data, year],
   )
 
+  const hasGrid = status === 'ready' || status === 'snapshot'
   const statusLabel = status === 'ready' ? 'live' : status === 'loading' ? 'syncing' : 'snapshot'
   const imageSrc = `${import.meta.env.BASE_URL}${GITHUB_ACTIVITY.fallbackImage}`
 
@@ -378,7 +403,7 @@ export default function GitHubActivity() {
 
             <div
               className={`mt-7 grid grid-cols-2 gap-x-6 gap-y-6 border-t border-line-dark pt-7 sm:gap-x-10 ${
-                status === 'ready' ? 'sm:grid-cols-4' : 'sm:grid-cols-3'
+                hasGrid ? 'sm:grid-cols-4' : 'sm:grid-cols-3'
               }`}
             >
               <Stat
@@ -387,7 +412,7 @@ export default function GitHubActivity() {
                 active={status !== 'loading'}
               />
               <Stat
-                label={`${year}${year === new Date().getFullYear() ? ' so far' : ''}`}
+                label={`${year}${year === CURRENT_YEAR ? ' so far' : ''}`}
                 value={status === 'loading' ? '—' : formatCount(yearTotal)}
                 active={status !== 'loading'}
               />
@@ -396,7 +421,7 @@ export default function GitHubActivity() {
                 value={status === 'loading' ? '—' : formatCount(totals[String(bestYear)] ?? 0)}
                 active={status !== 'loading'}
               />
-              {status === 'ready' ? (
+              {hasGrid ? (
                 <Stat label={`Active days · ${year}`} value={formatCount(activeDays)} active />
               ) : null}
             </div>
@@ -589,7 +614,9 @@ export default function GitHubActivity() {
               <p className="font-mono text-[10px] text-white/35">
                 {status === 'fallback'
                   ? GITHUB_ACTIVITY.fallbackNote
-                  : status === 'loading'
+                  : status === 'snapshot'
+                    ? `${GITHUB_ACTIVITY.snapshotNote}${snapshotDate ? ` (${formatDay(snapshotDate)})` : ''}.`
+                    : status === 'loading'
                     ? 'Fetching the contribution calendar from GitHub.'
                     : `Public contributions across ${years.length} years.`}
               </p>
