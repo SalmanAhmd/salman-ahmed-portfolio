@@ -6,14 +6,13 @@
 npm run dev        # Start Vite dev server
 npm run typecheck  # tsc --noEmit (strict, noUnusedLocals/Parameters)
 npm run build      # typecheck, client + SSR build, then prerender every route — required before deploy
-npm run deploy     # refresh GitHub snapshot, build, gh-pages -d dist
 npm run snapshot   # refresh public/github-snapshot.json + src/data/github-totals.json
 npm run lint       # oxlint src (config: .oxlintrc.json)
 ```
 
-- No test suite, no CI. Linting uses oxlint, not ESLint, because typescript-eslint doesn't support TypeScript 7 yet.
-- Deploy is manual: `npm run deploy` builds and pushes `dist/` to the `gh-pages` branch.
-- The site is served at `https://salman-ahmed.site/` — the custom domain is set via `public/CNAME`, and the Vite `base` and `package.json` `homepage` both point at the root (`/`).
+- No test suite. Linting uses oxlint, not ESLint, because typescript-eslint doesn't support TypeScript 7 yet.
+- Deploy is CI: every push to `master` runs `.github/workflows/deploy.yml` (snapshot, lint, build, then deploy to GitHub Pages). Re-run it with `gh workflow run deploy.yml`.
+- The site is served at `https://salman-ahmed.site/` — the custom domain is set in the repo's Pages settings (`public/CNAME` is kept but not used by Actions deploys), and the Vite `base` and `package.json` `homepage` both point at the root (`/`).
 
 ## Architecture
 
