@@ -5,19 +5,23 @@ export const BUILD_DATE = new Date(__BUILD_DATE__)
 
 const CAREER_START = new Date(2020, 5, 1) // June 2020, joined FynTune
 
-function fullYearsSince(start: Date, now: Date): number {
-  const years = now.getFullYear() - start.getFullYear()
-  const beforeAnniversary =
-    now.getMonth() < start.getMonth() ||
-    (now.getMonth() === start.getMonth() && now.getDate() < start.getDate())
-  return beforeAnniversary ? years - 1 : years
+/** Completed half-years between two dates, e.g. June 2020 → December 2026 is 6.5. */
+function halfYearsSince(start: Date, now: Date): number {
+  const months =
+    (now.getFullYear() - start.getFullYear()) * 12 +
+    (now.getMonth() - start.getMonth()) -
+    (now.getDate() < start.getDate() ? 1 : 0)
+  return Math.floor(Math.max(0, months) / 6) / 2
 }
+
+/** Career length at build time, as shown on the site: "6.5", then "7" from June 2027. */
+export const CAREER_YEARS = halfYearsSince(CAREER_START, BUILD_DATE)
 
 export const PROFILE = {
   name: 'Salman Ahmed Ansari',
   role: 'Sr. Lead Engineer, Frontend',
   location: 'Mumbai, Maharashtra, India',
-  experience: `${fullYearsSince(CAREER_START, BUILD_DATE)}+ years building production software`,
+  experience: `${CAREER_YEARS}+ years building production software`,
   email: 'developer.salmanahmed@gmail.com',
   github: 'https://github.com/SalmanAhmd',
   linkedin: 'https://www.linkedin.com/in/ansari-salman',
