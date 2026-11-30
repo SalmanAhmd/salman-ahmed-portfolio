@@ -1,47 +1,230 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-11-30T00:00:00Z",
+  "generatedAt": "2026-11-30T12:00:00Z",
   "title": "Design System: Salman Ahmed Ansari — Portfolio",
   "extensions": {
     "colorMeta": {
-      "accent": { "role": "primary", "displayName": "Kiln Orange", "canonical": "#d4541e" },
-      "accent-deep": { "role": "primary", "displayName": "Fired Clay", "canonical": "#a63c12" },
-      "accent-soft": { "role": "primary", "displayName": "Ember", "canonical": "#e8703c" },
-      "accent-tint": { "role": "primary", "displayName": "Clay Wash", "canonical": "#fbede6" },
-      "ink": { "role": "neutral", "displayName": "Press Ink", "canonical": "#111110" },
-      "ink-soft": { "role": "neutral", "displayName": "Soft Ink", "canonical": "#1a1a18" },
-      "ink-muted": { "role": "neutral", "displayName": "Graphite", "canonical": "#55554f" },
-      "ink-faint": { "role": "neutral", "displayName": "Pencil", "canonical": "#6f6f67" },
-      "paper": { "role": "neutral", "displayName": "Warm Paper", "canonical": "#f7f7f4" },
-      "paper-raised": { "role": "neutral", "displayName": "Bright Sheet", "canonical": "#ffffff" },
-      "paper-sunk": { "role": "neutral", "displayName": "Pressed Paper", "canonical": "#efefea" },
-      "line": { "role": "neutral", "displayName": "Hairline", "canonical": "#e3e3dc" },
-      "line-strong": { "role": "neutral", "displayName": "Rule", "canonical": "#cfcfc6" },
-      "line-dark": { "role": "neutral", "displayName": "Panel Rule", "canonical": "#26262a" },
-      "panel": { "role": "neutral", "displayName": "Instrument Black", "canonical": "#0b0b0d" },
-      "panel-raised": { "role": "neutral", "displayName": "Instrument Raised", "canonical": "#131316" }
+      "accent": {
+        "role": "primary",
+        "displayName": "Kiln Orange",
+        "canonical": "#d4541e"
+      },
+      "accent-deep": {
+        "role": "primary",
+        "displayName": "Fired Clay",
+        "canonical": "#a63c12"
+      },
+      "accent-soft": {
+        "role": "primary",
+        "displayName": "Ember",
+        "canonical": "#e8703c"
+      },
+      "accent-tint": {
+        "role": "primary",
+        "displayName": "Clay Wash",
+        "canonical": "#fbede6"
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Press Ink",
+        "canonical": "#111110"
+      },
+      "ink-soft": {
+        "role": "neutral",
+        "displayName": "Soft Ink",
+        "canonical": "#1a1a18"
+      },
+      "ink-muted": {
+        "role": "neutral",
+        "displayName": "Graphite",
+        "canonical": "#55554f"
+      },
+      "ink-faint": {
+        "role": "neutral",
+        "displayName": "Pencil",
+        "canonical": "#6f6f67"
+      },
+      "paper": {
+        "role": "neutral",
+        "displayName": "Warm Paper",
+        "canonical": "#f7f7f4"
+      },
+      "paper-raised": {
+        "role": "neutral",
+        "displayName": "Bright Sheet",
+        "canonical": "#ffffff"
+      },
+      "paper-sunk": {
+        "role": "neutral",
+        "displayName": "Pressed Paper",
+        "canonical": "#efefea"
+      },
+      "line": {
+        "role": "neutral",
+        "displayName": "Hairline",
+        "canonical": "#e3e3dc"
+      },
+      "line-strong": {
+        "role": "neutral",
+        "displayName": "Rule",
+        "canonical": "#cfcfc6"
+      },
+      "line-dark": {
+        "role": "neutral",
+        "displayName": "Panel Rule",
+        "canonical": "#26262a"
+      },
+      "panel": {
+        "role": "neutral",
+        "displayName": "Instrument Black",
+        "canonical": "#0b0b0d"
+      },
+      "panel-raised": {
+        "role": "neutral",
+        "displayName": "Instrument Raised",
+        "canonical": "#131316"
+      },
+      "panel-wire": {
+        "role": "neutral",
+        "displayName": "Wire",
+        "canonical": "#2c2c33"
+      },
+      "panel-node": {
+        "role": "neutral",
+        "displayName": "Node",
+        "canonical": "#4a4a55"
+      },
+      "panel-caption": {
+        "role": "neutral",
+        "displayName": "Caption Grey",
+        "canonical": "#82828c"
+      },
+      "terminal": {
+        "role": "tertiary",
+        "displayName": "Phosphor",
+        "canonical": "oklch(76.5% 0.177 163.223)"
+      },
+      "terminal-bright": {
+        "role": "tertiary",
+        "displayName": "Bright Phosphor",
+        "canonical": "oklch(84.5% 0.143 164.978)"
+      },
+      "terminal-pale": {
+        "role": "tertiary",
+        "displayName": "Pale Phosphor",
+        "canonical": "oklch(90.5% 0.093 164.15)"
+      },
+      "terminal-dim": {
+        "role": "tertiary",
+        "displayName": "Dim Phosphor",
+        "canonical": "oklch(69.6% 0.17 162.48)"
+      },
+      "terminal-bg": {
+        "role": "tertiary",
+        "displayName": "CRT Black",
+        "canonical": "#101113"
+      },
+      "alert": {
+        "role": "tertiary",
+        "displayName": "Fault Red",
+        "canonical": "oklch(71.2% 0.194 13.428)"
+      }
     },
     "typographyMeta": {
-      "display": { "displayName": "Display", "purpose": "Hero headline only." },
-      "headline": { "displayName": "Headline", "purpose": "Section titles." },
-      "accent-italic": { "displayName": "Accent Italic", "purpose": "One emphasized word per headline, in accent." },
-      "body-lg": { "displayName": "Body Large", "purpose": "Section intros in Graphite." },
-      "body": { "displayName": "Body", "purpose": "Cards, lists, timeline entries." },
-      "label": { "displayName": "Label", "purpose": "Mono uppercase eyebrows, metadata, figure captions." }
+      "display": {
+        "displayName": "Display",
+        "purpose": "Hero headline only."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Section titles."
+      },
+      "accent-italic": {
+        "displayName": "Accent Italic",
+        "purpose": "One emphasized word per headline, in accent."
+      },
+      "body-lg": {
+        "displayName": "Body Large",
+        "purpose": "Section intros in Graphite."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Cards, lists, timeline entries."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Mono uppercase eyebrows, metadata, figure captions."
+      },
+      "display-mobile": {
+        "displayName": "Display (mobile)",
+        "purpose": "Hero headline below sm."
+      },
+      "headline-mobile": {
+        "displayName": "Headline (mobile)",
+        "purpose": "Section titles below sm."
+      },
+      "quote": {
+        "displayName": "Quote",
+        "purpose": "The single serif pull quote."
+      },
+      "lead": {
+        "displayName": "Lead",
+        "purpose": "Standalone intro paragraphs."
+      },
+      "small": {
+        "displayName": "Small",
+        "purpose": "Secondary card copy."
+      },
+      "ui": {
+        "displayName": "UI",
+        "purpose": "Nav links and compact buttons."
+      },
+      "mono-link": {
+        "displayName": "Mono link",
+        "purpose": "Back links and footer links (.link-mono)."
+      }
     },
     "shadows": [
-      { "name": "float-soft", "value": "0 18px 50px -32px rgba(17,17,16,0.45)", "purpose": "Lifts the hero visual slightly off the page." },
-      { "name": "float-panel", "value": "0 24px 70px -38px rgba(0,0,0,0.65)", "purpose": "Under dark instrument panels." }
+      {
+        "name": "float-soft",
+        "value": "0 18px 50px -32px rgba(17,17,16,0.45)",
+        "purpose": "Lifts the hero visual slightly off the page."
+      },
+      {
+        "name": "float-panel",
+        "value": "0 24px 70px -38px rgba(0,0,0,0.65)",
+        "purpose": "Under dark instrument panels."
+      }
     ],
     "motion": [
-      { "name": "ease-out-expo", "value": "cubic-bezier(0.16, 1, 0.3, 1)", "purpose": "All UI transitions and reveals." },
-      { "name": "reveal", "value": "opacity + translateY(18px), 800ms ease-out-expo", "purpose": "Section entrance via <Reveal>." }
+      {
+        "name": "ease-out-expo",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "All UI transitions and reveals."
+      },
+      {
+        "name": "reveal",
+        "value": "opacity + translateY(18px), 800ms ease-out-expo",
+        "purpose": "Section entrance via <Reveal>."
+      }
     ],
     "breakpoints": [
-      { "name": "xs", "value": "460px" },
-      { "name": "sm", "value": "640px" },
-      { "name": "md", "value": "768px" },
-      { "name": "lg", "value": "1024px" }
+      {
+        "name": "xs",
+        "value": "460px"
+      },
+      {
+        "name": "sm",
+        "value": "640px"
+      },
+      {
+        "name": "md",
+        "value": "768px"
+      },
+      {
+        "name": "lg",
+        "value": "1024px"
+      }
     ]
   },
   "components": [
@@ -104,11 +287,31 @@
       "Flat surfaces separated by hairlines; shadows are rare and soft."
     ],
     "rules": [
-      { "name": "The One Signal Rule", "body": "Kiln Orange appears on a small fraction of any screen. If two orange things compete in one viewport, one of them is wrong.", "section": "colors" },
-      { "name": "The Small-Accent Rule", "body": "Accent text under 18px uses Fired Clay (accent-deep), never Kiln Orange. White text on Kiln Orange is 4.1:1 and fails AA for body sizes: use ink text or Fired Clay as the fill.", "section": "colors" },
-      { "name": "The One Italic Rule", "body": "A headline gets at most one Instrument Serif italic word, in accent. It is emphasis, never a second display face.", "section": "typography" },
-      { "name": "The Readable Floor Rule", "body": "Functional text stays at 11px or above. The current 10–10.5px mono labels are a known debt to fix, not a pattern to copy.", "section": "typography" },
-      { "name": "The Hairline-First Rule", "body": "Separate with a 1px Hairline before reaching for a shadow or a fill.", "section": "elevation" }
+      {
+        "name": "The One Signal Rule",
+        "body": "Kiln Orange appears on a small fraction of any screen. If two orange things compete in one viewport, one of them is wrong.",
+        "section": "colors"
+      },
+      {
+        "name": "The Small-Accent Rule",
+        "body": "Accent text under 18px uses Fired Clay (accent-deep), never Kiln Orange. White text on Kiln Orange is 4.1:1 and fails AA for body sizes: use ink text or Fired Clay as the fill.",
+        "section": "colors"
+      },
+      {
+        "name": "The One Italic Rule",
+        "body": "A headline gets at most one Instrument Serif italic word, in accent. It is emphasis, never a second display face.",
+        "section": "typography"
+      },
+      {
+        "name": "The Readable Floor Rule",
+        "body": "Functional text (read times, captions, stat labels, CTA hints) stays at 11px or above. Nothing ships below 11px.",
+        "section": "typography"
+      },
+      {
+        "name": "The Hairline-First Rule",
+        "body": "Separate with a 1px Hairline before reaching for a shadow or a fill.",
+        "section": "elevation"
+      }
     ],
     "dos": [
       "Do use the @theme tokens (ink, paper, line, panel, accent families) for every color.",

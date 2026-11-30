@@ -27,7 +27,7 @@ function Metric({
         <span className="text-2xl font-medium text-accent sm:text-3xl">{suffix}</span>
       </div>
       <p className="label mt-2 text-white/70">{label}</p>
-      <p className="mt-3 text-[13.5px] leading-relaxed text-white/60">{meaning}</p>
+      <p className="mt-3 text-ui leading-relaxed text-white/60">{meaning}</p>
     </div>
   )
 }
@@ -68,7 +68,7 @@ export default function CaseStudy() {
           </Reveal>
 
           <Reveal delay={140}>
-            <p className="mt-8 max-w-3xl text-[15px] leading-relaxed text-white/60">
+            <p className="mt-8 max-w-3xl text-body leading-relaxed text-white/60">
               One React application serving many insurance organizations their products, branding,
               permissions and rules without forking the codebase. The scale numbers below are only
               interesting because of what they force architecturally: every one of them changes how
@@ -116,16 +116,16 @@ export default function CaseStudy() {
                         }`}
                       />
                       <span className="flex-1">
-                        <span className="block text-[15px] font-medium tracking-tight text-white sm:text-base">
+                        <span className="block text-body font-medium tracking-tight text-white sm:text-base">
                           {item.title}
                         </span>
                       </span>
-                      <span className="font-mono text-[11px] uppercase tracking-label text-white/55">
+                      <span className="label text-white/55">
                         {item.meta}
                       </span>
                       <span
                         aria-hidden
-                        className={`font-mono text-[11px] transition-colors duration-300 ${
+                        className={`font-mono text-label transition-colors duration-300 ${
                           isActive ? 'text-accent' : 'text-white/55'
                         }`}
                       >
@@ -167,7 +167,7 @@ export default function CaseStudy() {
                     {layer.title}
                   </h3>
                   <div className="mt-4 h-px w-10 bg-accent" aria-hidden />
-                  <p className="mt-5 text-[15px] leading-relaxed text-white/60 sm:text-base">
+                  <p className="mt-5 text-body leading-relaxed text-white/60 sm:text-base">
                     {layer.detail}
                   </p>
                 </div>
@@ -179,7 +179,7 @@ export default function CaseStudy() {
                     (chip) => (
                       <span
                         key={chip}
-                        className="rounded-md border border-line-dark px-2.5 py-1 font-mono text-[11px] text-white/60"
+                        className="rounded-md border border-line-dark px-2.5 py-1 font-mono text-label text-white/60"
                       >
                         {chip}
                       </span>
@@ -206,10 +206,10 @@ export default function CaseStudy() {
                       {String(i + 1).padStart(2, '0')}
                     </span>
                     <div>
-                      <h3 className="text-[17px] font-medium tracking-tight text-white">
+                      <h3 className="text-lead font-medium tracking-tight text-white">
                         {item.title}
                       </h3>
-                      <p className="mt-2.5 text-[14.5px] leading-relaxed text-white/60">
+                      <p className="mt-2.5 text-small leading-relaxed text-white/60">
                         {item.body}
                       </p>
                     </div>

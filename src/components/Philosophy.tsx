@@ -83,7 +83,7 @@ export default function Philosophy() {
                 ].map(([term, detail]) => (
                   <div key={term}>
                     <dt className="label">{term}</dt>
-                    <dd className="mt-1.5 text-[15px] text-ink">{detail}</dd>
+                    <dd className="mt-1.5 text-body text-ink">{detail}</dd>
                   </div>
                 ))}
               </dl>
@@ -99,10 +99,10 @@ export default function Philosophy() {
                       {String(i + 1).padStart(2, '0')}
                     </span>
                     <div>
-                      <h3 className="text-[17px] font-medium tracking-tight sm:text-lg">
+                      <h3 className="text-lead font-medium tracking-tight sm:text-lg">
                         {principle.title}
                       </h3>
-                      <p className="mt-2 max-w-2xl text-[15px] leading-relaxed text-ink-muted">
+                      <p className="mt-2 max-w-2xl text-body leading-relaxed text-ink-muted">
                         {principle.body}
                       </p>
                     </div>

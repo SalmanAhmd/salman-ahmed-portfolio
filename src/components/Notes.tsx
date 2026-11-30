@@ -26,13 +26,13 @@ export default function Notes() {
                     <span className="label">Blog</span>
                     <span className="flex items-center gap-2">
                       <span aria-hidden className="h-1.5 w-1.5 rounded-full bg-accent animate-pulse-dot" />
-                      <span className="font-mono text-[11px] uppercase tracking-label text-accent-deep">
+                      <span className="label text-accent-deep">
                         {POSTS.length > 0 ? 'Published' : 'Drafting'}
                       </span>
                     </span>
                   </div>
                   <p className="mt-5 text-xl font-medium tracking-tightest">Read the notes</p>
-                  <p className="mt-3 text-[15px] leading-relaxed text-ink-muted">
+                  <p className="mt-3 text-body leading-relaxed text-ink-muted">
                     {POSTS.length > 0
                       ? `${POSTS.length} ${POSTS.length === 1 ? 'note' : 'notes'} on architecture, performance and building frontend systems that last.`
                       : 'The first notes will appear here.'}
@@ -66,7 +66,7 @@ export default function Notes() {
                     <p className="label">Latest notes</p>
                     <Link
                       to="/blog"
-                      className="link-underline inline-flex items-center gap-1 py-0.5 font-mono text-[11px] uppercase tracking-label text-ink-muted hover:text-ink"
+                      className="link-underline inline-flex items-center gap-1 py-0.5 label text-ink-muted hover:text-ink"
                     >
                       View all <span aria-hidden>→</span>
                     </Link>
@@ -81,11 +81,11 @@ export default function Notes() {
                         >
                           <div>
                             <p className="label">{formatPostDate(post.date)}</p>
-                            <p className="mt-2 line-clamp-2 text-[14.5px] font-medium leading-snug tracking-tight">
+                            <p className="mt-2 line-clamp-2 text-small font-medium leading-snug tracking-tight">
                               {post.title}
                             </p>
                           </div>
-                          <span className="inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-label text-ink-faint transition-colors group-hover:text-accent-deep">
+                          <span className="inline-flex items-center gap-1.5 label text-ink-faint transition-colors group-hover:text-accent-deep">
                             {post.readingTime}
                             <span
                               aria-hidden

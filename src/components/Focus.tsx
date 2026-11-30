@@ -30,22 +30,22 @@ export default function Focus() {
 
                 <div className="rounded-xl border border-line bg-paper-raised p-5 sm:p-7">
                   <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
-                    <h3 className="font-mono text-[11px] uppercase tracking-label text-accent-deep">
+                    <h3 className="label text-accent-deep">
                       {group.horizon}
                     </h3>
                     <span className="label">Horizon {String(i + 1).padStart(2, '0')}</span>
                   </div>
-                  <p className="mt-3 text-[17px] font-medium tracking-tight sm:text-lg">
+                  <p className="mt-3 text-lead font-medium tracking-tight sm:text-lg">
                     {group.caption}
                   </p>
 
                   <dl className="mt-6 grid gap-x-8 gap-y-5 border-t border-line pt-6 sm:grid-cols-2">
                     {group.items.map((item) => (
                       <div key={item.area} className="group/item">
-                        <dt className="text-[15px] font-medium text-ink transition-colors group-hover/item:text-accent-deep">
+                        <dt className="text-body font-medium text-ink transition-colors group-hover/item:text-accent-deep">
                           {item.area}
                         </dt>
-                        <dd className="mt-1 text-[14px] leading-relaxed text-ink-muted">
+                        <dd className="mt-1 text-sm leading-relaxed text-ink-muted">
                           {item.note}
                         </dd>
                       </div>

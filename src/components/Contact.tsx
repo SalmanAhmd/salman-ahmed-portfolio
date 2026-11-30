@@ -73,7 +73,7 @@ export default function Contact() {
         </Reveal>
 
         <Reveal delay={300}>
-          <p className="mt-10 font-mono text-[12px] tracking-wide text-white/55">
+          <p className="mt-10 font-mono text-xs tracking-wide text-white/55">
             {PROFILE.email}
             <span className="mx-3 text-white/45">·</span>
             {PROFILE.location}

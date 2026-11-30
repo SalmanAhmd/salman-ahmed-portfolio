@@ -28,7 +28,7 @@ export default function Experience() {
                 <div className="rounded-xl border border-line bg-paper-raised p-6 sm:p-7">
                   <p className="label">Current</p>
                   <p className="mt-3 text-xl font-medium tracking-tight">{PROFILE.company}</p>
-                  <p className="mt-1 text-[15px] text-ink-muted">{PROFILE.role}</p>
+                  <p className="mt-1 text-body text-ink-muted">{PROFILE.role}</p>
 
                   <dl className="mt-6 space-y-4 border-t border-line pt-5">
                     <div className="flex items-baseline justify-between gap-4">
@@ -78,7 +78,7 @@ export default function Experience() {
                       aria-hidden
                       className="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-line-strong transition-colors duration-300 group-hover:bg-accent"
                     />
-                    <p className="text-[15.5px] leading-relaxed text-ink-muted transition-colors duration-300 group-hover:text-ink">
+                    <p className="text-body leading-relaxed text-ink-muted transition-colors duration-300 group-hover:text-ink">
                       {point}
                     </p>
                   </div>
@@ -93,7 +93,7 @@ export default function Experience() {
                   {TRAJECTORY.map((step, i) => (
                     <li key={step} className="flex items-center gap-2.5">
                       <span
-                        className={`text-[13.5px] ${
+                        className={`text-ui ${
                           i === TRAJECTORY.length - 1 ? 'font-medium text-accent-deep' : 'text-ink-muted'
                         }`}
                       >

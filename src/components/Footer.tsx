@@ -6,7 +6,7 @@ export default function Footer() {
     <footer className="border-t border-line bg-paper py-10">
       <div className="container-page flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <p className="text-[15px] font-medium tracking-tight">{PROFILE.name}</p>
+          <p className="text-body font-medium tracking-tight">{PROFILE.name}</p>
           <p className="label mt-1.5">
             {PROFILE.role} · {PROFILE.location}
           </p>
@@ -17,7 +17,7 @@ export default function Footer() {
             href={PROFILE.github}
             target="_blank"
             rel="noreferrer"
-            className="link-underline inline-flex min-h-8 items-center py-1.5 font-mono text-xs uppercase tracking-label text-ink-muted hover:text-ink"
+            className="link-underline link-mono"
           >
             GitHub
           </a>
@@ -25,19 +25,19 @@ export default function Footer() {
             href={PROFILE.linkedin}
             target="_blank"
             rel="noreferrer"
-            className="link-underline inline-flex min-h-8 items-center py-1.5 font-mono text-xs uppercase tracking-label text-ink-muted hover:text-ink"
+            className="link-underline link-mono"
           >
             LinkedIn
           </a>
           <a
             href={`mailto:${PROFILE.email}`}
-            className="link-underline inline-flex min-h-8 items-center py-1.5 font-mono text-xs uppercase tracking-label text-ink-muted hover:text-ink"
+            className="link-underline link-mono"
           >
             Email
           </a>
           <Link
             to="/#top"
-            className="link-underline inline-flex min-h-8 items-center py-1.5 font-mono text-xs uppercase tracking-label text-ink-muted hover:text-ink"
+            className="link-underline link-mono"
           >
             Back to top ↑
           </Link>

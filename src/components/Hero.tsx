@@ -19,7 +19,7 @@ export default function Hero() {
             <Reveal>
               <p className="inline-flex items-center gap-2.5 rounded-full border border-line bg-paper-raised px-3.5 py-1.5">
                 <span aria-hidden className="h-1.5 w-1.5 rounded-full bg-accent animate-pulse-dot" />
-                <span className="font-mono text-[11px] uppercase tracking-label text-ink-muted">
+                <span className="label text-ink-muted">
                   {PROFILE.experience}
                 </span>
               </p>
@@ -73,7 +73,7 @@ export default function Hero() {
                     <a
                       href={item.href}
                       {...(item.external ? { target: '_blank', rel: 'noreferrer' } : {})}
-                      className="group inline-flex min-h-10 items-center gap-1.5 py-2 font-mono text-[12px] uppercase tracking-label text-ink-muted transition-colors hover:text-ink"
+                      className="group inline-flex min-h-10 items-center gap-1.5 py-2 font-mono text-xs uppercase tracking-label text-ink-muted transition-colors hover:text-ink"
                     >
                       {item.label}
                       <span aria-hidden className="text-ink-faint transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:text-accent">

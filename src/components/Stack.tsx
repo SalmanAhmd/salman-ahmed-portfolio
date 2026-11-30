@@ -24,7 +24,7 @@ export default function Stack() {
             aria-live="polite"
           >
             <span aria-hidden className="h-1.5 w-1.5 shrink-0 rounded-full bg-accent" />
-            <p className="text-[14.5px] text-ink-muted">{readout}</p>
+            <p className="text-small text-ink-muted">{readout}</p>
           </div>
         </Reveal>
 
@@ -41,7 +41,7 @@ export default function Stack() {
                 className={`${span} rounded-xl border border-line bg-paper-raised p-5 sm:p-6`}
               >
                 <div className="flex items-baseline justify-between gap-3">
-                  <h3 className="text-[15px] font-medium tracking-tight">{group.group}</h3>
+                  <h3 className="text-body font-medium tracking-tight">{group.group}</h3>
                   <span className="label tabular">{String(gi + 1).padStart(2, '0')}</span>
                 </div>
                 <p className="label mt-1.5 normal-case tracking-normal text-ink-faint">

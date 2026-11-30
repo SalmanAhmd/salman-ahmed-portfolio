@@ -74,11 +74,11 @@ export default function Journey() {
                     {item.year && (
                       <span className="label tabular text-accent-deep">{item.year}</span>
                     )}
-                    <h3 className="text-[17px] font-medium tracking-tight sm:text-lg">
+                    <h3 className="text-lead font-medium tracking-tight sm:text-lg">
                       {item.title}
                     </h3>
                   </div>
-                  <p className="mt-1.5 text-[14.5px] text-ink-muted">{item.note}</p>
+                  <p className="mt-1.5 text-small text-ink-muted">{item.note}</p>
                 </div>
               </Reveal>
             ))}

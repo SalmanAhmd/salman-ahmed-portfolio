@@ -41,10 +41,10 @@ export default function Method() {
                       </span>
                     ) : null}
                   </span>
-                  <h3 className="mt-3 text-[17px] font-medium leading-snug tracking-tight">
+                  <h3 className="mt-3 text-lead font-medium leading-snug tracking-tight">
                     {step.step}
                   </h3>
-                  <p className="mt-2 text-[14.5px] leading-relaxed text-ink-muted">{step.body}</p>
+                  <p className="mt-2 text-small leading-relaxed text-ink-muted">{step.body}</p>
                 </div>
               </Reveal>
             ))}

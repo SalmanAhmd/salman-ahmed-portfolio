@@ -18,6 +18,15 @@ colors:
   accent-soft: "#e8703c"
   accent-deep: "#a63c12"
   accent-tint: "#fbede6"
+  panel-wire: "#2c2c33"
+  panel-node: "#4a4a55"
+  panel-caption: "#82828c"
+  terminal: "oklch(76.5% 0.177 163.223)"
+  terminal-bright: "oklch(84.5% 0.143 164.978)"
+  terminal-pale: "oklch(90.5% 0.093 164.15)"
+  terminal-dim: "oklch(69.6% 0.17 162.48)"
+  terminal-bg: "#101113"
+  alert: "oklch(71.2% 0.194 13.428)"
 typography:
   display:
     fontFamily: "Inter Variable, Inter, ui-sans-serif, system-ui, sans-serif"
@@ -31,9 +40,31 @@ typography:
     fontWeight: 500
     lineHeight: 1.06
     letterSpacing: "-0.045em"
+  display-mobile:
+    fontFamily: "Inter Variable, Inter, ui-sans-serif, system-ui, sans-serif"
+    fontSize: "2.6rem"
+    fontWeight: 500
+    lineHeight: 1.02
+    letterSpacing: "-0.045em"
+  headline-mobile:
+    fontFamily: "Inter Variable, Inter, ui-sans-serif, system-ui, sans-serif"
+    fontSize: "2rem"
+    fontWeight: 500
+    lineHeight: 1.06
+    letterSpacing: "-0.045em"
   accent-italic:
     fontFamily: "Instrument Serif, ui-serif, Georgia, serif"
     fontWeight: 400
+  quote:
+    fontFamily: "Instrument Serif, ui-serif, Georgia, serif"
+    fontSize: "26px"
+    fontWeight: 400
+    lineHeight: 1.375
+  lead:
+    fontFamily: "Inter Variable, Inter, ui-sans-serif, system-ui, sans-serif"
+    fontSize: "17px"
+    fontWeight: 400
+    lineHeight: 1.625
   body-lg:
     fontFamily: "Inter Variable, Inter, ui-sans-serif, system-ui, sans-serif"
     fontSize: "1.125rem"
@@ -44,15 +75,32 @@ typography:
     fontSize: "15px"
     fontWeight: 400
     lineHeight: 1.6
+  small:
+    fontFamily: "Inter Variable, Inter, ui-sans-serif, system-ui, sans-serif"
+    fontSize: "14.5px"
+    fontWeight: 400
+    lineHeight: 1.6
+  ui:
+    fontFamily: "Inter Variable, Inter, ui-sans-serif, system-ui, sans-serif"
+    fontSize: "13.5px"
+    fontWeight: 400
+  mono-link:
+    fontFamily: "JetBrains Mono, ui-monospace, SFMono-Regular, monospace"
+    fontSize: "12px"
+    fontWeight: 400
+    letterSpacing: "0.14em"
   label:
     fontFamily: "JetBrains Mono, ui-monospace, SFMono-Regular, monospace"
     fontSize: "11px"
     fontWeight: 400
     letterSpacing: "0.14em"
 rounded:
-  sm: "6px"
-  md: "12px"
-  lg: "16px"
+  xs: "2px"
+  sm: "4px"
+  md: "6px"
+  lg: "8px"
+  xl: "12px"
+  2xl: "16px"
   full: "9999px"
 spacing:
   page-x-mobile: "20px"
@@ -79,17 +127,17 @@ components:
     height: "44px"
   card:
     backgroundColor: "{colors.paper-raised}"
-    rounded: "{rounded.md}"
+    rounded: "{rounded.xl}"
   code-chip:
     backgroundColor: "{colors.paper-sunk}"
     textColor: "{colors.ink-muted}"
     typography: "{typography.label}"
-    rounded: "{rounded.sm}"
+    rounded: "{rounded.md}"
     padding: "4px 8px"
   panel:
     backgroundColor: "{colors.panel}"
     textColor: "{colors.paper}"
-    rounded: "{rounded.lg}"
+    rounded: "{rounded.2xl}"
 ---
 
 # Design System: Salman Ahmed Ansari — Portfolio
@@ -129,6 +177,14 @@ Warm neutrals do almost all the work; one burnt orange marks what matters.
 - **Pressed Paper** (paper-sunk): code chips and recessed wells.
 - **Hairline** (line) and **Rule** (line-strong): dividers, card borders, ghost-button outlines.
 - **Instrument Black** (panel), **Instrument Raised** (panel-raised), **Panel Rule** (line-dark): dark diagram and terminal surfaces.
+- **Wire** (panel-wire), **Node** (panel-node), **Caption Grey** (panel-caption): the hero architecture diagram's connectors, inactive markers and meta text. Caption Grey is the lightest of the three so diagram text clears 4.5:1 on the panel.
+
+### Tertiary: the Terminal world
+Used only on `/play` and its teaser card, where the site steps into a retro terminal. Never on the main evaluation path.
+- **Phosphor** (terminal): status text, live dot, focus ring.
+- **Bright Phosphor** (terminal-bright), **Pale Phosphor** (terminal-pale), **Dim Phosphor** (terminal-dim): snake head, button text, snake body.
+- **CRT Black** (terminal-bg): the board and teaser surface.
+- **Fault Red** (alert): the game-over dot. Snake food uses Ember (accent-soft) so the brand accent survives inside the game.
 
 ### Named Rules
 **The One Signal Rule.** Kiln Orange appears on a small fraction of any screen. If two orange things compete in one viewport, one of them is wrong.
@@ -148,12 +204,19 @@ Warm neutrals do almost all the work; one burnt orange marks what matters.
 - **Headline** (500, 2rem → 3.4rem, 1.06): section titles, max ~48rem wide, balanced wrap.
 - **Body Large** (400, 17px → 18px, relaxed): section intros in Graphite, max ~42rem.
 - **Body** (400, 14.5–15.5px): cards, lists, timeline entries.
-- **Label** (400, 11px, 0.14em tracking, uppercase, mono): section eyebrows, metadata, figure captions.
+- **Display mobile / Headline mobile** (2.6rem / 2rem): the same roles below `sm`.
+- **Quote** (Instrument Serif 400, 22px → 26px, snug): the single pull quote in Philosophy.
+- **Lead** (400, 17px): standalone intro paragraphs (`text-lead`).
+- **Small** (400, 14.5px) and **UI** (400, 13.5px): secondary card copy and nav/button text (`text-small`, `text-ui`).
+- **Label** (400, 11px, 0.14em tracking, uppercase, mono): section eyebrows, metadata, figure captions. Use the `.label` class and override only its color.
+- **Mono link** (400, 12px, 0.14em tracking, uppercase, mono): back links and footer links. Use `.link-underline .link-mono`.
+
+All body-scale sizes are `@theme` tokens (`text-label`, `text-ui`, `text-small`, `text-body`, `text-lead`). Don't write arbitrary `text-[Npx]` values.
 
 ### Named Rules
 **The One Italic Rule.** A headline gets at most one Instrument Serif italic word, in accent. It is emphasis, never a second display face.
 
-**The Readable Floor Rule.** Functional text (read times, captions, stat labels, CTA hints) stays at 11px or above. The current 10–10.5px mono labels are a known debt to fix, not a pattern to copy.
+**The Readable Floor Rule.** Functional text (read times, captions, stat labels, CTA hints) stays at 11px or above. Nothing ships below 11px.
 
 ## Layout
 
@@ -168,7 +231,7 @@ Flat by default. Depth comes from tone (paper → paper-raised → panel) and ha
 
 ## Shapes
 
-Soft geometry: pill buttons (full radius), 12px cards, 16px dark panels, 6px chips. The nav logo mark is a 16px square with 5px corners that rotates 90° on hover. Lines are always 1px.
+Soft geometry on the Tailwind radius scale: pill buttons (`rounded-full`), 12px cards (`rounded-xl`), 16px dark panels (`rounded-2xl`), 6px chips (`rounded-md`). Pixel-scale marks (heatmap cells, snake segments, the nav logo square, which rotates 90° on hover) use `rounded-xs` (2px) or `rounded-sm` (4px). Lines are always 1px.
 
 ## Components
 

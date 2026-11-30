@@ -131,7 +131,7 @@ function ProjectRow({ project, defaultOpen, index }: { project: Project; default
                 {project.title}
               </span>
               {project.subtitle ? (
-                <span className="text-[15px] text-ink-muted">- {project.subtitle}</span>
+                <span className="text-body text-ink-muted">- {project.subtitle}</span>
               ) : null}
             </span>
             <span className="label mt-2 block">
@@ -144,7 +144,7 @@ function ProjectRow({ project, defaultOpen, index }: { project: Project; default
               <span className="label mt-2 block">Built from scratch</span>
             ) : null}
             {!open && project.problem ? (
-              <span className="mt-3 block max-w-2xl text-[15px] leading-relaxed text-ink-muted sm:hidden">
+              <span className="mt-3 block max-w-2xl text-body leading-relaxed text-ink-muted sm:hidden">
                 {project.problem}
               </span>
             ) : null}
@@ -175,7 +175,7 @@ function ProjectRow({ project, defaultOpen, index }: { project: Project; default
                 {fields.map((field) => (
                   <div key={field.term} className="grid gap-1.5 sm:grid-cols-[150px_1fr] sm:gap-6">
                     <dt className="label pt-1">{field.term}</dt>
-                    <dd className="text-[15.5px] leading-relaxed text-ink-muted">{field.value}</dd>
+                    <dd className="text-body leading-relaxed text-ink-muted">{field.value}</dd>
                   </div>
                 ))}
               </dl>

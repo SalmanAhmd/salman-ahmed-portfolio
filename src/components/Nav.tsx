@@ -69,11 +69,11 @@ export default function Nav() {
         >
           <Link
             to="/#top"
-            className="group flex min-h-10 items-center gap-2.5 py-2 text-[15px] font-medium tracking-tight"
+            className="group flex min-h-10 items-center gap-2.5 py-2 text-body font-medium tracking-tight"
           >
             <span
               aria-hidden
-              className="h-4 w-4 rounded-[5px] bg-ink transition-transform duration-500 ease-out-expo group-hover:rotate-90"
+              className="h-4 w-4 rounded-sm bg-ink transition-transform duration-500 ease-out-expo group-hover:rotate-90"
             />
             {PROFILE.name}
           </Link>
@@ -86,7 +86,7 @@ export default function Nav() {
                   <Link
                     to={`/#${link.id}`}
                     aria-current={isActive ? 'true' : undefined}
-                    className={`relative block px-3.5 py-2 text-[13.5px] transition-colors duration-200 ${
+                    className={`relative block px-3.5 py-2 text-ui transition-colors duration-200 ${
                       isActive ? 'text-ink' : 'text-ink-muted hover:text-ink'
                     }`}
                   >
@@ -104,13 +104,13 @@ export default function Nav() {
           </ul>
 
           <div className="flex items-center gap-2">
-            <a href={PROFILE.resume} download className="btn-ghost group hidden h-9 px-4 text-[13.5px] sm:inline-flex" target="_blank" rel="noreferrer">
+            <a href={PROFILE.resume} download className="btn-ghost group hidden h-9 px-4 text-ui sm:inline-flex" target="_blank" rel="noreferrer">
               Resume
               <span aria-hidden className="transition-transform duration-300 group-hover:-translate-y-0.5">
                 ↓
               </span>
             </a>
-            <Link to="/#contact" className="btn-ghost group hidden h-9 px-4 text-[13.5px] sm:inline-flex">
+            <Link to="/#contact" className="btn-ghost group hidden h-9 px-4 text-ui sm:inline-flex">
               Let’s talk
               <span aria-hidden className="transition-transform duration-300 group-hover:translate-x-0.5">
                 →

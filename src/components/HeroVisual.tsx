@@ -55,12 +55,12 @@ export default function HeroVisual() {
       />
 
       <div className="relative mb-5 flex items-center justify-between">
-        <span className="font-mono text-[11px] uppercase tracking-label text-white/55">
+        <span className="label text-white/55">
           fig. 01 — application topology
         </span>
         <span className="flex items-center gap-1.5" aria-hidden>
           <span className="h-1.5 w-1.5 rounded-full bg-accent animate-pulse-dot" />
-          <span className="font-mono text-[11px] uppercase tracking-label text-white/55">live</span>
+          <span className="label text-white/55">live</span>
         </span>
       </div>
 
@@ -80,7 +80,7 @@ export default function HeroVisual() {
         >
           <defs>
             <marker id="arrow" viewBox="0 0 8 8" refX="4" refY="4" markerWidth="6" markerHeight="6" orient="auto">
-              <path d="M1 1 L6 4 L1 7" fill="none" stroke="#4A4A55" strokeWidth="1.4" strokeLinecap="round" />
+              <path d="M1 1 L6 4 L1 7" fill="none" className="stroke-panel-node" strokeWidth="1.4" strokeLinecap="round" />
             </marker>
           </defs>
 
@@ -94,7 +94,7 @@ export default function HeroVisual() {
                   y1={y1}
                   x2={SPINE_X}
                   y2={y2 - 6}
-                  stroke="#2C2C33"
+                  className="stroke-panel-wire"
                   strokeWidth="1.5"
                   markerEnd="url(#arrow)"
                 />
@@ -103,10 +103,9 @@ export default function HeroVisual() {
                   y1={y1}
                   x2={SPINE_X}
                   y2={y2 - 6}
-                  stroke="#D4541E"
-                  strokeWidth="1.5"
+                                    strokeWidth="1.5"
                   strokeDasharray="5 11"
-                  className="animate-line-flow"
+                  className="animate-line-flow stroke-accent"
                   style={{ animationDelay: `${i * 0.35}s`, opacity: hovering ? 0.9 : 0.45 }}
                 />
               </g>
@@ -131,7 +130,7 @@ export default function HeroVisual() {
                   height={LAYER_H}
                   rx="9"
                   fill={active ? '#17171B' : '#121215'}
-                  stroke={active ? 'rgba(212,84,30,0.65)' : '#26262B'}
+                  className={active ? 'stroke-accent/65' : 'stroke-line-dark'}
                   strokeWidth="1"
                   style={{ transition: 'all 350ms cubic-bezier(0.16,1,0.3,1)' }}
                 />
@@ -140,14 +139,14 @@ export default function HeroVisual() {
                   y={y}
                   width={active ? 3 : 0}
                   height={LAYER_H}
-                  fill="#D4541E"
+                  className="fill-accent"
                   style={{ transition: 'all 350ms cubic-bezier(0.16,1,0.3,1)' }}
                 />
                 <circle
                   cx={SPINE_X}
                   cy={y + LAYER_H / 2}
                   r={active ? 4 : 3}
-                  fill={active ? '#D4541E' : '#4A4A55'}
+                  className={active ? 'fill-accent' : 'fill-panel-node'}
                   style={{ transition: 'all 350ms cubic-bezier(0.16,1,0.3,1)' }}
                 />
                 <text
@@ -156,26 +155,26 @@ export default function HeroVisual() {
                   fill={active ? '#FFFFFF' : '#E4E4DE'}
                   fontSize="14.5"
                   fontWeight="500"
-                  style={{ fontFamily: 'Inter, sans-serif', transition: 'fill 350ms ease' }}
+                  className="font-sans"
+                  style={{ transition: 'fill 350ms ease' }}
                 >
                   {layer.label}
                 </text>
                 <text
                   x={SPINE_X + 24}
                   y={y + LAYER_H / 2 + 15}
-                  fill={active ? 'rgba(212,84,30,0.9)' : '#6C6C78'}
+                  className={`font-mono ${active ? 'fill-accent/90' : 'fill-panel-caption'}`}
                   fontSize="10"
-                  style={{ fontFamily: '"JetBrains Mono", monospace', transition: 'fill 350ms ease' }}
+                  style={{ transition: 'fill 350ms ease' }}
                 >
                   {layer.meta}
                 </text>
                 <text
                   x={RECT_X + RECT_W - 16}
                   y={y + LAYER_H / 2 + 4}
-                  fill="#3E3E48"
+                  className="fill-panel-node font-mono"
                   fontSize="10"
                   textAnchor="end"
-                  style={{ fontFamily: '"JetBrains Mono", monospace' }}
                 >
                   {`0${i + 1}`}
                 </text>
@@ -185,7 +184,7 @@ export default function HeroVisual() {
         </svg>
       </div>
 
-      <p className="relative mt-5 font-mono text-[11px] uppercase tracking-label text-white/55">
+      <p className="relative mt-5 label text-white/55">
         hover to inspect layers
       </p>
     </div>
