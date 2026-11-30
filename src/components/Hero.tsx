@@ -46,12 +46,12 @@ export default function Hero() {
                     ↓
                   </span>
                 </Magnetic>
-                <a href={PROFILE.resume} download className="btn-ghost group">
-                  {HERO.resumeCta}
-                  <span aria-hidden className="transition-transform duration-300 group-hover:translate-y-0.5">
-                    ↓
+                <Magnetic to="/#contact" className="btn-ghost group" strength={0.1}>
+                  {HERO.contactCta}
+                  <span aria-hidden className="transition-transform duration-300 group-hover:translate-x-0.5">
+                    →
                   </span>
-                </a>
+                </Magnetic>
               </div>
             </Reveal>
 

@@ -116,10 +116,10 @@ export default function Nav() {
           </ul>
 
           <div className="flex items-center gap-2">
-            <a href={PROFILE.resume} download className="btn-ghost group hidden h-9 px-3 text-ui min-[375px]:inline-flex sm:px-4">
+            <a href={PROFILE.resume} target="_blank" rel="noreferrer" className="btn-ghost group hidden h-9 px-3 text-ui min-[375px]:inline-flex sm:px-4">
               Resume
-              <span aria-hidden className="transition-transform duration-300 group-hover:-translate-y-0.5">
-                ↓
+              <span aria-hidden className="transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5">
+                ↗
               </span>
             </a>
             <Link to="/#contact" className="btn-ghost group hidden h-9 px-4 text-ui sm:inline-flex">
@@ -193,12 +193,13 @@ export default function Nav() {
             >
               <a
                 href={PROFILE.resume}
-                download
+                target="_blank"
+                rel="noreferrer"
                 onClick={() => setOpen(false)}
                 className="flex items-baseline justify-between border-b border-line py-5 text-3xl font-medium tracking-tightest"
               >
                 Resume
-                <span aria-hidden>↓</span>
+                <span aria-hidden>↗</span>
               </a>
             </li>
             <li

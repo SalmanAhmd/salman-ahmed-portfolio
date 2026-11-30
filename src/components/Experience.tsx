@@ -1,6 +1,13 @@
 import Reveal from './Reveal'
 import SectionHeading from './SectionHeading'
-import { EXPERIENCE_POINTS, JOURNEY, PROFILE, SECTION_COPY, SECTION_NUMBERS } from '../data/content'
+import { CAREER_LADDER, EXPERIENCE_POINTS, JOURNEY, PROFILE, SECTION_COPY, SECTION_NUMBERS } from '../data/content'
+
+/** Group milestones under the last stated year, so undated rows sit with their period instead of showing a blank year. */
+const TIMELINE = JOURNEY.reduce<{ year: string; items: (typeof JOURNEY)[number][] }[]>((groups, item) => {
+  if (item.year || groups.length === 0) groups.push({ year: item.year, items: [item] })
+  else groups[groups.length - 1].items.push(item)
+  return groups
+}, [])
 
 export default function Experience() {
   return (
@@ -22,20 +29,28 @@ export default function Experience() {
                   <p className="mt-3 text-xl font-medium tracking-tight">{PROFILE.company}</p>
                   <p className="mt-1 text-body text-ink-muted">{PROFILE.role}</p>
 
-                  <dl className="mt-6 space-y-4 border-t border-line pt-5">
-                    <div className="flex items-baseline justify-between gap-4">
-                      <dt className="label">Location</dt>
-                      <dd className="text-sm">{PROFILE.location}</dd>
-                    </div>
-                    <div className="flex items-baseline justify-between gap-4">
-                      <dt className="label">Started</dt>
-                      <dd className="text-sm">{PROFILE.since}</dd>
-                    </div>
-                    <div className="flex items-baseline justify-between gap-4">
-                      <dt className="label">Focus</dt>
-                      <dd className="text-right text-sm">React · React Native</dd>
-                    </div>
-                  </dl>
+                  <ol className="mt-6 border-t border-line pt-5" aria-label="Role progression">
+                    {CAREER_LADDER.map((step, i) => (
+                      <li key={step.role} className="relative grid grid-cols-[3rem_1fr] gap-3 pb-5 last:pb-0">
+                        {i < CAREER_LADDER.length - 1 ? (
+                          <span aria-hidden className="absolute bottom-0 left-[1.1rem] top-6 w-px bg-line" />
+                        ) : null}
+                        <span className="label tabular pt-0.5 text-accent-deep">{step.year}</span>
+                        <span>
+                          <span
+                            className={`block text-ui font-medium ${
+                              i === CAREER_LADDER.length - 1 ? 'text-ink' : 'text-ink-muted'
+                            }`}
+                          >
+                            {step.role}
+                          </span>
+                          <span className="mt-0.5 block text-small text-ink-faint">{step.note}</span>
+                        </span>
+                      </li>
+                    ))}
+                  </ol>
+
+                  <p className="mt-5 border-t border-line pt-5 text-sm text-ink-muted">{PROFILE.location}</p>
 
                   <a
                     href={PROFILE.linkedin}
@@ -93,16 +108,20 @@ export default function Experience() {
                   </span>
                 </summary>
                 <ol className="border-t border-line px-6 pb-2 sm:px-7">
-                  {JOURNEY.map((item) => (
+                  {TIMELINE.map((group) => (
                     <li
-                      key={item.title}
+                      key={group.year + group.items[0].title}
                       className="grid grid-cols-[3.5rem_1fr] gap-4 border-b border-line py-4 last:border-b-0"
                     >
-                      <span className="label tabular pt-1 text-accent-deep">{item.year ?? ''}</span>
-                      <div>
-                        <h3 className="text-body font-medium text-ink">{item.title}</h3>
-                        <p className="mt-1 text-small text-ink-muted">{item.note}</p>
-                      </div>
+                      <span className="label tabular pt-1 text-accent-deep">{group.year}</span>
+                      <ul className="space-y-3">
+                        {group.items.map((item) => (
+                          <li key={item.title}>
+                            <h3 className="text-body font-medium text-ink">{item.title}</h3>
+                            <p className="mt-1 text-small text-ink-muted">{item.note}</p>
+                          </li>
+                        ))}
+                      </ul>
                     </li>
                   ))}
                 </ol>

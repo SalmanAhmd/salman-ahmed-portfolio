@@ -81,10 +81,10 @@ export default function Contact() {
                 →
               </span>
             </Magnetic>
-            <a href={PROFILE.resume} download className={ghost}>
+            <a href={PROFILE.resume} target="_blank" rel="noreferrer" className={ghost}>
               {CONTACT.resumeCta}
-              <span aria-hidden className="transition-transform duration-300 group-hover:translate-y-0.5">
-                ↓
+              <span aria-hidden className="transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5">
+                ↗
               </span>
             </a>
             <Magnetic href={PROFILE.linkedin} external strength={0.1} className={ghost}>

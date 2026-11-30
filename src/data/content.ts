@@ -57,7 +57,7 @@ export const HERO = {
   intro:
     'a senior lead frontend engineer in Mumbai, focused on React, React Native, JavaScript and frontend architecture.',
   primaryCta: 'View the case study',
-  resumeCta: 'Download resume',
+  contactCta: 'Get in touch',
   focusLine: 'React · React Native · Architecture',
 } as const
 
@@ -80,7 +80,7 @@ export const SECTION_COPY = {
       'Work that shows how I operate: production mobile applications and personal products I designed and shipped on my own.',
   },
   about: {
-    label: 'Engineering philosophy',
+    label: 'About',
     title: 'I enjoy the part of frontend where the problem is',
     emphasis: 'structural',
   },
@@ -146,11 +146,11 @@ export const ABOUT = {
 
 export const CONTACT = {
   label: 'Contact',
-  title: 'Have a complex frontend problem?',
+  title: 'Hiring for a senior frontend lead?',
   intro:
-    'Let’s talk about architecture, performance, product engineering or building frontend systems that can scale.',
+    'I’m actively looking for senior and lead frontend engineering roles, remote or in Mumbai. If you’re building a product where frontend architecture matters, I’d like to hear about it.',
   emailCta: 'Email me',
-  resumeCta: 'Download resume',
+  resumeCta: 'View resume',
   copyEmail: 'Copy',
   copiedEmail: 'Copied',
 } as const
@@ -284,6 +284,13 @@ export const CASE_CHALLENGES = [
     title: 'Leading a frontend team of nine',
     body: 'Owning architecture, technical design, sprint planning, code quality and release management, with code review, CI checks and automated tests protecting critical workflows.',
   },
+] as const
+
+/** Role progression at FynTune, shown on the Experience card. Facts mirror JOURNEY. */
+export const CAREER_LADDER = [
+  { year: '2020', role: 'Founding frontend engineer', note: 'One of three engineers' },
+  { year: '2023', role: 'Senior ReactJS Developer', note: 'Promoted' },
+  { year: '2026', role: 'Sr. Lead Engineer, Frontend', note: 'Promoted, leads a team of nine' },
 ] as const
 
 /* ------------------------------------------------------------------ */
