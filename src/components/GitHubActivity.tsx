@@ -234,12 +234,12 @@ function Stat({
     <div>
       <p
         className={`tabular text-2xl font-medium tracking-tight sm:text-3xl ${
-          active ? 'text-white' : 'text-white/35'
+          active ? 'text-white' : 'text-white/45'
         }`}
       >
         {value}
       </p>
-      <p className="mt-2 text-[10.5px] uppercase tracking-label text-white/40">{label}</p>
+      <p className="mt-2 text-[11px] uppercase tracking-label text-white/55">{label}</p>
     </div>
   )
 }
@@ -383,10 +383,10 @@ export default function GitHubActivity() {
         <Reveal delay={220} className="mt-10 sm:mt-14">
           <figure className="rounded-2xl border border-line-dark bg-panel-raised p-5 sm:p-7 lg:p-9">
             <div className="flex flex-wrap items-center justify-between gap-3">
-              <p className="font-mono text-[10px] uppercase tracking-label text-white/40">
+              <p className="font-mono text-[11px] uppercase tracking-label text-white/55">
                 fig. {SECTION_NUMBERS.github} — github.com/{GITHUB_ACTIVITY.username}
               </p>
-              <span className="flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-label text-white/40">
+              <span className="flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-label text-white/55">
                 <span
                   aria-hidden
                   className={`h-1.5 w-1.5 rounded-full ${
@@ -458,14 +458,14 @@ export default function GitHubActivity() {
                   />
                 </div>
                 <div className="mt-3 flex flex-wrap items-center justify-between gap-3">
-                  <p className="font-mono text-[10px] text-white/40">
+                  <p className="font-mono text-[11px] text-white/55">
                     Static snapshot · scroll to explore
                   </p>
                   <a
                     href={imageSrc}
                     target="_blank"
                     rel="noreferrer"
-                    className="font-mono text-[10px] uppercase tracking-label text-white/50 transition-colors hover:text-white"
+                    className="font-mono text-[11px] uppercase tracking-label text-white/55 transition-colors hover:text-white"
                   >
                     Open full image ↗
                   </a>
@@ -490,7 +490,7 @@ export default function GitHubActivity() {
                       className={`shrink-0 rounded-md border px-2.5 py-1 font-mono text-[11px] tabular transition-colors duration-200 ${
                         value === year
                           ? 'border-accent/60 bg-accent/15 text-white'
-                          : 'border-line-dark text-white/45 hover:border-white/30 hover:text-white'
+                          : 'border-line-dark text-white/55 hover:border-white/30 hover:text-white'
                       }`}
                     >
                       {value}
@@ -502,7 +502,7 @@ export default function GitHubActivity() {
                   <div className="flex gap-2.5 [--cell:clamp(10px,0.95vw,14px)] [--gap:3px]">
                     <div
                       aria-hidden
-                      className="mt-5 grid shrink-0 text-right font-mono text-[9px] leading-none text-white/35"
+                      className="mt-5 grid shrink-0 text-right font-mono text-[11px] leading-none text-white/55"
                       style={{
                         gridTemplateRows: 'repeat(7, var(--cell))',
                         gap: 'var(--gap)',
@@ -518,7 +518,7 @@ export default function GitHubActivity() {
                     <div className="min-w-0 flex-1 overflow-x-auto pb-1 scrollbar-none">
                       <div className="min-w-max">
                         <div
-                          className="mb-1.5 grid h-3.5 font-mono text-[9px] uppercase tracking-wide text-white/35"
+                          className="mb-1.5 grid h-3.5 font-mono text-[11px] uppercase tracking-wide text-white/55"
                           style={{
                             gridTemplateColumns: `repeat(${weeks.length}, calc(var(--cell) + var(--gap)))`,
                           }}
@@ -587,7 +587,7 @@ export default function GitHubActivity() {
                   </div>
 
                   <div className="mt-4 flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
-                    <div className="flex items-center gap-1.5 font-mono text-[10px] text-white/40">
+                    <div className="flex items-center gap-1.5 font-mono text-[11px] text-white/55">
                       <span>Less</span>
                       {[0, 1, 2, 3, 4].map((level) => (
                         <span
@@ -598,7 +598,7 @@ export default function GitHubActivity() {
                       ))}
                       <span>More</span>
                     </div>
-                    <p role="status" className="font-mono text-[10px] text-white/55">
+                    <p role="status" className="font-mono text-[11px] text-white/55">
                       {hovered
                         ? `${hovered.count} contribution${
                             hovered.count === 1 ? '' : 's'
@@ -611,7 +611,7 @@ export default function GitHubActivity() {
             )}
 
             <div className="mt-7 flex flex-wrap items-center justify-between gap-3 border-t border-line-dark pt-5">
-              <p className="font-mono text-[10px] text-white/35">
+              <p className="font-mono text-xs text-white/55">
                 {status === 'fallback'
                   ? GITHUB_ACTIVITY.fallbackNote
                   : status === 'snapshot'
@@ -624,7 +624,7 @@ export default function GitHubActivity() {
                 href={GITHUB_ACTIVITY.profileUrl}
                 target="_blank"
                 rel="noreferrer"
-                className="group inline-flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-label text-white/60 transition-colors hover:text-white"
+                className="group inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-label text-white/60 transition-colors hover:text-white"
               >
                 View profile on GitHub
                 <span

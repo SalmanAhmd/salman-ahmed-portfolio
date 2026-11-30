@@ -185,7 +185,7 @@ export default function SnakeGame() {
             <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-emerald-400">
               <span className="mr-2 text-white/30">[01]</span>SNAKE.EXE
             </p>
-            <p className="mt-2 font-mono text-xs text-white/45">A tiny game. A quick break.</p>
+            <p className="mt-2 font-mono text-xs text-white/55">A tiny game. A quick break.</p>
           </div>
           <div className="flex items-center gap-2 rounded-full border border-white/10 px-3 py-1.5">
             <span
@@ -195,7 +195,7 @@ export default function SnakeGame() {
                   game.status === 'GAME OVER' ? 'bg-rose-400' : 'bg-white/35'
               }`}
             />
-            <span aria-live="polite" aria-atomic="true" className="font-mono text-[10px] uppercase tracking-[0.16em] text-white/70">
+            <span aria-live="polite" aria-atomic="true" className="font-mono text-[11px] uppercase tracking-[0.16em] text-white/70">
               {game.status}
             </span>
           </div>
@@ -203,15 +203,15 @@ export default function SnakeGame() {
 
         <div className="mt-5 grid grid-cols-2 gap-3 sm:flex sm:gap-8">
           <div>
-            <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-white/40">Score</p>
+            <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-white/55">Score</p>
             <p aria-live="polite" className="mt-1 font-mono text-xl tabular-nums text-white">{game.score}</p>
           </div>
           <div>
-            <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-white/40">Best</p>
+            <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-white/55">Best</p>
             <p className="mt-1 font-mono text-xl tabular-nums text-emerald-300">{bestScore}</p>
           </div>
           <div className="col-span-2 flex items-center sm:ml-auto">
-            <p className="font-mono text-[10px] text-white/40" aria-live="polite">{statusMessage}</p>
+            <p className="font-mono text-[11px] text-white/55" aria-live="polite">{statusMessage}</p>
           </div>
         </div>
       </div>
@@ -252,7 +252,7 @@ export default function SnakeGame() {
             {game.status !== 'RUNNING' ? (
               <div className="absolute inset-0 flex items-center justify-center bg-[#101113]/75 p-5 text-center backdrop-blur-[2px]">
                 <div className="max-w-[260px]">
-                  <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-emerald-300">
+                  <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-emerald-300">
                     {game.status === 'GAME OVER' ? 'Process terminated' :
                       game.status === 'PAUSED' ? 'System paused' : 'Ready when you are'}
                   </p>
@@ -281,7 +281,7 @@ export default function SnakeGame() {
           </div>
 
           <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
-            <p className="font-mono text-[10px] text-white/35">
+            <p className="font-mono text-[11px] text-white/55">
               {game.status === 'GAME OVER' ? 'RUN COMPLETE' : '20 × 20 GRID'}
               {game.score >= 50 ? <span className="ml-2 text-emerald-300">· SPEED +</span> : null}
             </p>
@@ -289,7 +289,7 @@ export default function SnakeGame() {
               <button
                 type="button"
                 onClick={startGame}
-                className="min-h-10 rounded-md border border-emerald-400/30 bg-emerald-400/10 px-3 font-mono text-[10px] uppercase tracking-[0.12em] text-emerald-200 transition-colors hover:bg-emerald-400/20 focus-visible:outline focus-visible:outline-2 focus-visible:outline-emerald-300"
+                className="min-h-10 rounded-md border border-emerald-400/30 bg-emerald-400/10 px-3 font-mono text-[11px] uppercase tracking-[0.12em] text-emerald-200 transition-colors hover:bg-emerald-400/20 focus-visible:outline focus-visible:outline-2 focus-visible:outline-emerald-300"
               >
                 {game.status === 'READY' ? 'Start game' : game.status === 'GAME OVER' ? 'Play again' : 'Restart'}
               </button>
@@ -297,7 +297,7 @@ export default function SnakeGame() {
                 type="button"
                 onClick={togglePause}
                 disabled={game.status === 'READY' || game.status === 'GAME OVER'}
-                className="min-h-10 rounded-md border border-white/10 px-3 font-mono text-[10px] uppercase tracking-[0.12em] text-white/70 transition-colors hover:border-white/25 hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-emerald-300 disabled:cursor-not-allowed disabled:opacity-35"
+                className="min-h-10 rounded-md border border-white/10 px-3 font-mono text-[11px] uppercase tracking-[0.12em] text-white/70 transition-colors hover:border-white/25 hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-emerald-300 disabled:cursor-not-allowed disabled:opacity-35"
               >
                 {game.status === 'PAUSED' ? 'Resume' : 'Pause'}
               </button>
@@ -306,7 +306,7 @@ export default function SnakeGame() {
 
           <div className="mt-5 flex flex-col gap-5 border-t border-white/10 pt-5 sm:flex-row sm:items-end sm:justify-between">
             <div>
-              <p className="font-mono text-[10px] leading-relaxed text-white/40">
+              <p className="font-mono text-[11px] leading-relaxed text-white/55">
                 <span className="text-white/65">KEYS</span> &nbsp;↑ ↓ ← → / W A S D
                 <span className="mx-2 text-white/20">·</span>
                 <span className="text-white/65">SPACE</span> pause
@@ -314,7 +314,7 @@ export default function SnakeGame() {
                 <span className="text-white/65">ENTER</span> start
                 <span className="mt-1 block">FOCUS THE BOARD TO USE KEYS</span>
               </p>
-              <p className="mt-2 font-mono text-[9px] text-white/25">while (snack) {'{'} keepGoing() {'}'}</p>
+              <p className="mt-2 font-mono text-[11px] text-white/40">while (snack) {'{'} keepGoing() {'}'}</p>
             </div>
 
             <div className="grid w-fit touch-none grid-cols-3 gap-1 self-center sm:self-auto" aria-label="Touch controls">

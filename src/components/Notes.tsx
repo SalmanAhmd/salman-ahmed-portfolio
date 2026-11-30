@@ -38,7 +38,7 @@ export default function Notes() {
                       : 'The first notes will appear here.'}
                   </p>
                 </div>
-                <span className="mt-8 inline-flex items-center gap-2 font-mono text-[11.5px] uppercase tracking-label text-ink transition-colors group-hover:text-accent-deep">
+                <span className="mt-8 inline-flex items-center gap-2 font-mono text-xs uppercase tracking-label text-ink transition-colors group-hover:text-accent-deep">
                   Visit the blog
                   <span aria-hidden className="transition-transform duration-300 group-hover:translate-x-1">
                     →
@@ -53,7 +53,7 @@ export default function Notes() {
                 {NOTE_TOPICS.map((topic) => (
                   <li
                     key={topic}
-                    className="rounded-md border border-line bg-paper-sunk px-3 py-1.5 font-mono text-[11.5px] text-ink-muted"
+                    className="rounded-md border border-line bg-paper-sunk px-3 py-1.5 font-mono text-xs text-ink-muted"
                   >
                     {topic}
                   </li>
@@ -85,7 +85,7 @@ export default function Notes() {
                               {post.title}
                             </p>
                           </div>
-                          <span className="inline-flex items-center gap-1.5 font-mono text-[10.5px] uppercase tracking-label text-ink-faint transition-colors group-hover:text-accent-deep">
+                          <span className="inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-label text-ink-faint transition-colors group-hover:text-accent-deep">
                             {post.readingTime}
                             <span
                               aria-hidden

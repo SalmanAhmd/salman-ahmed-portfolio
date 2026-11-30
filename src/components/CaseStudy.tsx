@@ -120,7 +120,7 @@ export default function CaseStudy() {
                           {item.title}
                         </span>
                       </span>
-                      <span className="font-mono text-[10px] uppercase tracking-label text-white/55">
+                      <span className="font-mono text-[11px] uppercase tracking-label text-white/55">
                         {item.meta}
                       </span>
                       <span

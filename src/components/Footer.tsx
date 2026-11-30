@@ -17,7 +17,7 @@ export default function Footer() {
             href={PROFILE.github}
             target="_blank"
             rel="noreferrer"
-            className="link-underline inline-flex min-h-8 items-center py-1.5 font-mono text-[11.5px] uppercase tracking-label text-ink-muted hover:text-ink"
+            className="link-underline inline-flex min-h-8 items-center py-1.5 font-mono text-xs uppercase tracking-label text-ink-muted hover:text-ink"
           >
             GitHub
           </a>
@@ -25,19 +25,19 @@ export default function Footer() {
             href={PROFILE.linkedin}
             target="_blank"
             rel="noreferrer"
-            className="link-underline inline-flex min-h-8 items-center py-1.5 font-mono text-[11.5px] uppercase tracking-label text-ink-muted hover:text-ink"
+            className="link-underline inline-flex min-h-8 items-center py-1.5 font-mono text-xs uppercase tracking-label text-ink-muted hover:text-ink"
           >
             LinkedIn
           </a>
           <a
             href={`mailto:${PROFILE.email}`}
-            className="link-underline inline-flex min-h-8 items-center py-1.5 font-mono text-[11.5px] uppercase tracking-label text-ink-muted hover:text-ink"
+            className="link-underline inline-flex min-h-8 items-center py-1.5 font-mono text-xs uppercase tracking-label text-ink-muted hover:text-ink"
           >
             Email
           </a>
           <Link
             to="/#top"
-            className="link-underline inline-flex min-h-8 items-center py-1.5 font-mono text-[11.5px] uppercase tracking-label text-ink-muted hover:text-ink"
+            className="link-underline inline-flex min-h-8 items-center py-1.5 font-mono text-xs uppercase tracking-label text-ink-muted hover:text-ink"
           >
             Back to top ↑
           </Link>

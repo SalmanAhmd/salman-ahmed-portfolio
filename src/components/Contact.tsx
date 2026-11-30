@@ -59,7 +59,7 @@ export default function Contact() {
                 strength={i === 0 ? 0.14 : 0.1}
                 className={
                   link.kind === 'solid'
-                    ? 'group inline-flex h-12 items-center justify-center gap-2 rounded-full bg-white px-7 text-sm font-medium text-panel transition-colors duration-300 hover:bg-accent hover:text-white'
+                    ? 'group inline-flex h-12 items-center justify-center gap-2 rounded-full bg-white px-7 text-sm font-medium text-panel transition-colors duration-300 hover:bg-accent-deep hover:text-white'
                     : 'group inline-flex h-12 items-center justify-center gap-2 rounded-full border border-white/20 px-7 text-sm font-medium text-white transition-all duration-300 ease-out-expo hover:border-white/70 hover:bg-white/5'
                 }
               >

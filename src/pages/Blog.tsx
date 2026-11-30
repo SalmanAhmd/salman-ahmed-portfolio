@@ -77,7 +77,7 @@ export default function Blog() {
         <Reveal delay={160}>
           <Link
             to="/"
-            className="link-underline mt-12 inline-flex min-h-8 items-center gap-1.5 py-1.5 font-mono text-[11.5px] uppercase tracking-label text-ink-muted hover:text-ink"
+            className="link-underline mt-12 inline-flex min-h-8 items-center gap-1.5 py-1.5 font-mono text-xs uppercase tracking-label text-ink-muted hover:text-ink"
           >
             <span aria-hidden>←</span> Back to portfolio
           </Link>

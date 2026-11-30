@@ -51,7 +51,7 @@ export default function Stack() {
                 <ul className="mt-5 flex flex-wrap gap-2">
                   {group.items.map((item: StackItem) => {
                     const interactive = Boolean(item.note)
-                    const cls = `inline-flex items-center gap-2 rounded-md border px-2.5 py-1.5 font-mono text-[11.5px] transition-all duration-200 ${
+                    const cls = `inline-flex items-center gap-2 rounded-md border px-2.5 py-1.5 font-mono text-xs transition-all duration-200 ${
                       item.state === 'learning'
                         ? 'border-dashed border-accent/60 bg-accent-tint text-accent-deep'
                         : interactive

@@ -55,12 +55,12 @@ export default function HeroVisual() {
       />
 
       <div className="relative mb-5 flex items-center justify-between">
-        <span className="font-mono text-[10px] uppercase tracking-label text-white/55">
+        <span className="font-mono text-[11px] uppercase tracking-label text-white/55">
           fig. 01 — application topology
         </span>
         <span className="flex items-center gap-1.5" aria-hidden>
           <span className="h-1.5 w-1.5 rounded-full bg-accent animate-pulse-dot" />
-          <span className="font-mono text-[10px] uppercase tracking-label text-white/55">live</span>
+          <span className="font-mono text-[11px] uppercase tracking-label text-white/55">live</span>
         </span>
       </div>
 
@@ -185,7 +185,7 @@ export default function HeroVisual() {
         </svg>
       </div>
 
-      <p className="relative mt-5 font-mono text-[10px] uppercase tracking-label text-white/55">
+      <p className="relative mt-5 font-mono text-[11px] uppercase tracking-label text-white/55">
         hover to inspect layers
       </p>
     </div>

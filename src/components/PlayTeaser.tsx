@@ -11,7 +11,7 @@ export default function PlayTeaser() {
             className="group flex flex-col justify-between gap-6 rounded-xl border border-line-dark bg-[#101113] p-6 text-white transition-colors hover:border-emerald-400/40 sm:flex-row sm:items-center sm:px-8"
           >
             <div>
-              <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-emerald-400">A tiny side quest</p>
+              <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-emerald-400">A tiny side quest</p>
               <h2 id="play-teaser-title" className="mt-3 text-2xl font-medium tracking-tightest sm:text-3xl">
                 Taking a break?
               </h2>
