@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom'
 import Reveal from './Reveal'
 import SectionHeading from './SectionHeading'
-import { NOTE_TOPICS, POSTS, SECTION_COPY, SECTION_NUMBERS, formatPostDate } from '../data/content'
+import { POSTS, SECTION_COPY, SECTION_NUMBERS, formatPostDate } from '../data/content'
 
 export default function Notes() {
   return (
@@ -42,13 +42,8 @@ export default function Notes() {
             </div>
 
             <div className="sm:col-span-7">
-              <p className="label mb-3">Topics in progress</p>
-              <p className="measure text-small leading-relaxed text-ink-muted">
-                {NOTE_TOPICS.join(' · ')}
-              </p>
-
               {POSTS.length > 0 ? (
-                <div className="mt-8">
+                <div>
                   <div className="flex items-baseline justify-between gap-4">
                     <p className="label">Latest notes</p>
                     <Link

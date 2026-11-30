@@ -369,17 +369,13 @@ export const JOURNEY = [
 /* Experience                                                          */
 /* ------------------------------------------------------------------ */
 
+/** Role, scope, leadership and delivery breadth. Architecture work is told once, in CASE_CHALLENGES. */
 export const EXPERIENCE_POINTS = [
   'Lead frontend engineering for a multi-tenant InsurTech platform serving 9M+ users across brokers, insurers, employers and employees.',
   'Own frontend architecture, technical strategy, engineering standards and delivery for 300+ business modules and 500+ routes spanning 12 insurance organizations.',
   'Manage and mentor a team of 9 React engineers (sprint planning, technical design, code quality, release management) and interview and hire frontend engineers.',
   'Partner with product leaders and enterprise clients (CEOs, CTOs and department heads) to turn complex insurance workflows into configurable solutions, owning delivery, production support and incident resolution.',
-  'Separated broker and insurer applications into independent repositories along defined architectural boundaries, opening a path to onboard insurers directly.',
-  'Evolved the configuration-driven multi-tenant architecture so new brokers and insurers onboard with minimal custom development.',
-  'Led modernization: React 16 → 18, CRA → Vite, Vite 6 → 8 (about 10-second builds, initial output 16MB → 6MB), and React Hook Form v5 → v7 behind an adapter.',
-  'Ran a repo-wide dead-code, duplication and dependency audit with jscpd, unimported and knip (OpenCode-assisted), removing ~513 files and 83.6k lines.',
   'Delivered 180+ business modules across RFQ and plan management, E-Cashless claims, TPA portals, aviation insurance and flexible enrollment, integrating payment gateways, wellness platforms and TPAs.',
-  'As a founding engineer, built the first 80+ modules and onboarded the first enterprise client; launched React Native apps on the App Store and Google Play, and led a team of three to ship Travel Insurance in three months.',
 ] as const
 
 /* ------------------------------------------------------------------ */
@@ -680,22 +676,6 @@ export const PROJECTS: Project[] = [
     doc: 'https://docs.google.com/document/d/1SH3liTO59viYvGi6V7J5R95MmqyycTOOl1jeo8YNKNY/edit?tab=t.0',
   },
 ]
-
-/* ------------------------------------------------------------------ */
-/* Notes                                                               */
-/* ------------------------------------------------------------------ */
-
-export const NOTE_TOPICS = [
-  'Frontend architecture',
-  'React',
-  'Performance',
-  'JavaScript',
-  'Engineering leadership',
-  'AI-assisted development',
-  'Lessons from large frontend systems',
-  'Code quality',
-  'Build tooling',
-] as const
 
 /* ------------------------------------------------------------------ */
 /* Blog                                                                */

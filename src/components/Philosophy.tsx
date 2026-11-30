@@ -1,6 +1,6 @@
 import Reveal from './Reveal'
 import SectionHeading from './SectionHeading'
-import { ABOUT, PROFILE, SECTION_COPY, SECTION_NUMBERS } from '../data/content'
+import { ABOUT, SECTION_COPY, SECTION_NUMBERS } from '../data/content'
 
 export default function Philosophy() {
   return (
@@ -20,11 +20,8 @@ export default function Philosophy() {
         <div className="grid gap-12 lg:grid-cols-12 lg:gap-16">
           <div className="lg:col-span-5">
             <Reveal>
-              <p className="body-lg text-ink">
-                I’m a frontend engineer based in {PROFILE.location}, with {PROFILE.experience}.
-              </p>
-              {ABOUT.bio.map((paragraph) => (
-                <p key={paragraph.slice(0, 24)} className="body-lg mt-5">
+              {ABOUT.bio.map((paragraph, i) => (
+                <p key={paragraph.slice(0, 24)} className={i === 0 ? 'body-lg text-ink' : 'body-lg mt-5'}>
                   {paragraph}
                 </p>
               ))}
@@ -41,11 +38,7 @@ export default function Philosophy() {
 
             <Reveal delay={160}>
               <dl className="mt-8 grid grid-cols-2 gap-y-5 border-t border-line pt-6">
-                {[
-                  ['Based in', PROFILE.location],
-                  ['Experience', PROFILE.experience],
-                  ...ABOUT.facts,
-                ].map(([term, detail]) => (
+                {ABOUT.facts.map(([term, detail]) => (
                   <div key={term}>
                     <dt className="label">{term}</dt>
                     <dd className="mt-1.5 text-body text-ink">{detail}</dd>
