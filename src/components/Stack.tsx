@@ -1,13 +1,8 @@
-import { useState } from 'react'
 import Reveal from './Reveal'
 import SectionHeading from './SectionHeading'
 import { SECTION_COPY, SECTION_NUMBERS, STACK, type StackItem } from '../data/content'
 
-const DEFAULT_READOUT = 'Hover or focus a technology to see where I actually stand with it.'
-
 export default function Stack() {
-  const [readout, setReadout] = useState(DEFAULT_READOUT)
-
   return (
     <section id="engineering" className="section-compact border-t border-line" aria-labelledby="stack-title">
       <div className="container-page">
@@ -17,16 +12,6 @@ export default function Stack() {
           title={<span id="stack-title">{SECTION_COPY.engineering.title}</span>}
           intro={SECTION_COPY.engineering.intro}
         />
-
-        <Reveal>
-          <div
-            className="mb-8 flex min-h-[52px] items-center gap-3 rounded-lg border border-line bg-paper-raised px-4 py-3 sm:mb-10"
-            aria-live="polite"
-          >
-            <span aria-hidden className="h-1.5 w-1.5 shrink-0 rounded-full bg-accent" />
-            <p className="text-small text-ink-muted">{readout}</p>
-          </div>
-        </Reveal>
 
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-6">
           {STACK.map((group, gi) => {
@@ -49,40 +34,28 @@ export default function Stack() {
                 </p>
 
                 <ul className="mt-5 flex flex-wrap gap-2">
-                  {group.items.map((item: StackItem) => {
-                    const interactive = Boolean(item.note)
-                    const cls = `inline-flex items-center gap-2 rounded-md border px-2.5 py-1.5 font-mono text-xs transition-all duration-200 ${
-                      interactive
-                        ? 'border-line bg-paper-sunk text-ink-muted hover:border-ink hover:text-ink'
-                        : 'border-line bg-transparent text-ink-faint'
-                    }`
-
-                    const body = item.name
-
-                    if (!interactive) {
-                      return (
-                        <li key={item.name}>
-                          <span className={cls}>{body}</span>
-                        </li>
-                      )
-                    }
-
-                    return (
-                      <li key={item.name}>
-                        <button
-                          type="button"
-                          className={cls}
-                          onMouseEnter={() => setReadout(`${item.name} — ${item.note}`)}
-                          onFocus={() => setReadout(`${item.name} — ${item.note}`)}
-                          onMouseLeave={() => setReadout(DEFAULT_READOUT)}
-                          onBlur={() => setReadout(DEFAULT_READOUT)}
-                        >
-                          {body}
-                        </button>
-                      </li>
-                    )
-                  })}
+                  {group.items.map((item: StackItem) => (
+                    <li
+                      key={item.name}
+                      className="rounded-md border border-line bg-paper-sunk px-2.5 py-1.5 font-mono text-xs text-ink-muted"
+                    >
+                      {item.name}
+                    </li>
+                  ))}
                 </ul>
+
+                {group.items.some((item) => item.note) ? (
+                  <dl className="mt-5 space-y-2 border-t border-line pt-4">
+                    {group.items
+                      .filter((item) => item.note)
+                      .map((item) => (
+                        <div key={item.name} className="flex flex-wrap gap-x-2 text-small">
+                          <dt className="font-medium text-ink">{item.name}</dt>
+                          <dd className="text-ink-muted">{item.note}</dd>
+                        </div>
+                      ))}
+                  </dl>
+                ) : null}
               </Reveal>
             )
           })}

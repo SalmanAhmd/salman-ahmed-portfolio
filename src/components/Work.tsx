@@ -133,7 +133,7 @@ function ProjectRow({ project, defaultOpen, index }: { project: Project; default
               <span className="label mt-2 block">Built from scratch</span>
             ) : null}
             {!open && project.problem ? (
-              <span className="mt-3 block max-w-2xl text-body leading-relaxed text-ink-muted sm:hidden">
+              <span className="measure mt-3 block text-body leading-relaxed text-ink-muted">
                 {project.problem}
               </span>
             ) : null}

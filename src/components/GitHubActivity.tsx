@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import Reveal from './Reveal'
 import { BUILD_DATE, GITHUB_ACTIVITY, GITHUB_SECTION, SECTION_NUMBERS } from '../data/content'
 
@@ -250,6 +250,8 @@ export default function GitHubActivity() {
   const [selectedYear, setYear] = useState(CURRENT_YEAR)
   const [snapshotDate, setSnapshotDate] = useState<string | null>(null)
   const [hovered, setHovered] = useState<{ date: string; count: number } | null>(null)
+  const yearsRef = useRef<HTMLDivElement>(null)
+  const calendarRef = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
     const controller = new AbortController()
@@ -263,6 +265,17 @@ export default function GitHubActivity() {
         setStatus('ready')
         return
       }
+
+      // Show the snapshot that ships with the site right away; the live feed
+      // replaces it if it arrives.
+      let live = false
+      const snapshotRequest = loadSnapshot()
+      void snapshotRequest.then((snapshot) => {
+        if (!active || live || !snapshot) return
+        setData(snapshot.data)
+        setSnapshotDate(snapshot.fetchedAt)
+        setStatus('snapshot')
+      })
 
       try {
         if (typeof navigator !== 'undefined' && !navigator.onLine) throw new Error('Offline')
@@ -279,12 +292,14 @@ export default function GitHubActivity() {
 
         if (!active) return
 
+        live = true
         writeCache(parsed)
         setData(parsed)
+        setSnapshotDate(null)
         setStatus('ready')
       } catch {
         if (!active) return
-        const snapshot = await loadSnapshot()
+        const snapshot = await snapshotRequest
         if (!active) return
         if (snapshot) {
           setData(snapshot.data)
@@ -334,6 +349,20 @@ export default function GitHubActivity() {
     [data, year],
   )
   const monthLabels = useMemo(() => buildMonthLabels(weeks), [weeks])
+
+  // Narrow screens clip the calendar and year strip; start them at the most
+  // recent end instead of January / the oldest year.
+  useEffect(() => {
+    const calendar = calendarRef.current
+    if (calendar && weeks.length > 0) calendar.scrollLeft = calendar.scrollWidth
+  }, [weeks])
+
+  // The year strip renders once data arrives; scroll it then, not on every year change.
+  const loadedYearCount = data ? years.length : 0
+  useEffect(() => {
+    const yearStrip = yearsRef.current
+    if (yearStrip && loadedYearCount > 0) yearStrip.scrollLeft = yearStrip.scrollWidth
+  }, [loadedYearCount])
   const activeDays = useMemo(
     () =>
       data
@@ -474,6 +503,7 @@ export default function GitHubActivity() {
             ) : (
               <div className="mt-7">
                 <div
+                  ref={yearsRef}
                   className="flex items-center gap-1.5 overflow-x-auto pb-1 scrollbar-none"
                   role="group"
                   aria-label="Contribution year"
@@ -515,7 +545,10 @@ export default function GitHubActivity() {
                       ))}
                     </div>
 
-                    <div className="min-w-0 flex-1 overflow-x-auto pb-1 scrollbar-none">
+                    <div
+                      ref={calendarRef}
+                      className="min-w-0 flex-1 overflow-x-auto pb-1 scrollbar-none [mask-image:linear-gradient(to_right,transparent,#000_20px)]"
+                    >
                       <div className="min-w-max">
                         <div
                           className="mb-1.5 grid h-3.5 font-mono text-label uppercase tracking-wide text-white/55"
