@@ -148,7 +148,7 @@ components:
 
 The site reads like a well-made technical monograph: a warm off-white page, near-black ink, hairline rules, and figures labelled the way an engineer labels a diagram ("fig. 01 — application topology"). Architecture is shown, not just described: layered diagrams, numbered sections and dark instrument panels carry the case study. Craft shows in restraint: tight display tracking, one serif italic word per headline, and motion that settles in rather than performs.
 
-Density is editorial: generous section spacing, a 1180px column, long measures held to roughly 65ch. Color is almost absent; the burnt-orange accent is a signal used for the one thing on a screen that should catch the eye (an active nav underline, the italic word, a section number).
+Density is editorial: generous section spacing, a 1180px column, running prose held to `.measure` (60ch, about 75–80 Inter characters). Color is almost absent; the burnt-orange accent is a signal used for the one thing on a screen that should catch the eye (an active nav underline, the italic word, a section number).
 
 **Key Characteristics:**
 - Paper-and-ink neutrals with a single warm accent.
@@ -220,7 +220,7 @@ All body-scale sizes are `@theme` tokens (`text-label`, `text-ui`, `text-small`,
 
 ## Layout
 
-A single centered column (`container-page`): 1180px max, 20 / 32 / 48px side padding at mobile / tablet / desktop. Sections breathe: 80 / 112 / 144px vertical padding. Section heads are left-aligned: mono index + label + hairline rule, then the headline, then an optional intro. Grids inside sections are 2–3 columns on desktop and collapse to one below `sm`; an extra `xs` breakpoint (460px) handles small phones. The fixed nav is 68px; anchor scrolling offsets by nav height + 24px.
+A single centered column (`container-page`): 1180px max, 20 / 32 / 48px side padding at mobile / tablet / desktop. Sections come in two beats: lead sections (`.section`: case study, experience, work, GitHub, contact) breathe at 80 / 112 / 144px vertical padding, and supporting sections (`.section-compact`: about, engineering, notes) at 64 / 80 / 96px. Lead sections with the most weight (case study, experience) use the Display headline size via `SectionHeading size="xl"`. Section heads are left-aligned: mono index + label + hairline rule, then the headline, then an optional intro. Grids inside sections are 2–3 columns on desktop and collapse to one below `sm`; an extra `xs` breakpoint (460px) handles small phones. The fixed nav is 68px; anchor scrolling offsets by nav height + 24px.
 
 ## Elevation & Depth
 

@@ -164,7 +164,7 @@ function ProjectRow({ project, defaultOpen, index }: { project: Project; default
                 {fields.map((field) => (
                   <div key={field.term} className="grid gap-1.5 sm:grid-cols-[150px_1fr] sm:gap-6">
                     <dt className="label pt-1">{field.term}</dt>
-                    <dd className="text-body leading-relaxed text-ink-muted">{field.value}</dd>
+                    <dd className="measure text-body leading-relaxed text-ink-muted">{field.value}</dd>
                   </div>
                 ))}
               </dl>

@@ -68,7 +68,7 @@ export default function CaseStudy() {
           </Reveal>
 
           <Reveal delay={140}>
-            <p className="mt-8 max-w-3xl text-body leading-relaxed text-white/60">
+            <p className="measure mt-8 text-body leading-relaxed text-white/60">
               One React application serving many insurance organizations their products, branding,
               permissions and rules without forking the codebase. The scale numbers below are only
               interesting because of what they force architecturally: every one of them changes how

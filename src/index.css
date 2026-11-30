@@ -199,6 +199,11 @@
     @apply relative py-20 sm:py-28 lg:py-36;
   }
 
+  /* Supporting sections: same structure, a shorter beat than the lead sections. */
+  .section-compact {
+    @apply relative py-16 sm:py-20 lg:py-24;
+  }
+
   .section-head {
     @apply mb-12 sm:mb-16;
   }
@@ -319,6 +324,11 @@
 
   .text-balance {
     text-wrap: balance;
+  }
+
+  /* Comfortable reading measure for running prose. */
+  .measure {
+    max-width: 60ch; /* ~75–80 Inter characters */
   }
 
   .tabular {

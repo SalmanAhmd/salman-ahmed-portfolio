@@ -9,6 +9,7 @@ export default function Experience() {
         <SectionHeading
           index={SECTION_NUMBERS.experience}
           label="Experience"
+          size="xl"
           title={<span id="experience-title">Where the depth was built.</span>}
         />
 
@@ -69,7 +70,7 @@ export default function Experience() {
                       aria-hidden
                       className="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-line-strong transition-colors duration-300 group-hover:bg-accent"
                     />
-                    <p className="text-body leading-relaxed text-ink-muted transition-colors duration-300 group-hover:text-ink">
+                    <p className="measure text-body leading-relaxed text-ink-muted transition-colors duration-300 group-hover:text-ink">
                       {point}
                     </p>
                   </div>

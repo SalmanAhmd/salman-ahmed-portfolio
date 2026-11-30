@@ -31,7 +31,7 @@ const PRINCIPLES = [
 
 export default function Philosophy() {
   return (
-    <section id="about" className="section border-t border-line" aria-labelledby="about-title">
+    <section id="about" className="section-compact border-t border-line" aria-labelledby="about-title">
       <div className="container-page">
         <SectionHeading
           index={SECTION_NUMBERS.about}
@@ -102,7 +102,7 @@ export default function Philosophy() {
                       <h3 className="text-lead font-medium tracking-tight sm:text-lg">
                         {principle.title}
                       </h3>
-                      <p className="mt-2 max-w-2xl text-body leading-relaxed text-ink-muted">
+                      <p className="measure mt-2 text-body leading-relaxed text-ink-muted">
                         {principle.body}
                       </p>
                     </div>

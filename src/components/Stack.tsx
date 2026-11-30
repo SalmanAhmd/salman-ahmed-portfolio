@@ -9,13 +9,13 @@ export default function Stack() {
   const [readout, setReadout] = useState(DEFAULT_READOUT)
 
   return (
-    <section id="engineering" className="section border-t border-line" aria-labelledby="stack-title">
+    <section id="engineering" className="section-compact border-t border-line" aria-labelledby="stack-title">
       <div className="container-page">
         <SectionHeading
           index={SECTION_NUMBERS.engineering}
           label="Engineering stack"
           title={<span id="stack-title">The instruments, honestly labelled.</span>}
-          intro="No bars, no percentages. Just the tools I work with daily, and a clear note where something is still becoming a strength rather than one already."
+          intro="No bars, no percentages. Just the tools I work with daily, with a note on where each one earns its place."
         />
 
         <Reveal>

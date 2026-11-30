@@ -5,7 +5,7 @@ import { NOTE_TOPICS, POSTS, SECTION_NUMBERS, formatPostDate } from '../data/con
 
 export default function Notes() {
   return (
-    <section id="notes" className="section border-t border-line" aria-labelledby="notes-title">
+    <section id="notes" className="section-compact border-t border-line" aria-labelledby="notes-title">
       <div className="container-page">
         <SectionHeading
           index={SECTION_NUMBERS.notes}
@@ -19,7 +19,7 @@ export default function Notes() {
             <div className="sm:col-span-5">
               <Link
                 to="/blog"
-                className="group flex h-full flex-col justify-between rounded-xl border border-line bg-paper-raised p-6 transition-all duration-300 ease-out-expo hover:border-line-strong hover:shadow-[0_18px_50px_-32px_rgba(17,17,16,0.45)]"
+                className="group block rounded-xl border border-line bg-paper-raised p-6 transition-all duration-300 ease-out-expo hover:border-line-strong hover:shadow-[0_18px_50px_-32px_rgba(17,17,16,0.45)]"
               >
                 <div>
                   <div className="flex items-center justify-between">
@@ -38,7 +38,7 @@ export default function Notes() {
                       : 'The first notes will appear here.'}
                   </p>
                 </div>
-                <span className="mt-8 inline-flex items-center gap-2 font-mono text-xs uppercase tracking-label text-ink transition-colors group-hover:text-accent-deep">
+                <span className="mt-6 inline-flex items-center gap-2 font-mono text-xs uppercase tracking-label text-ink transition-colors group-hover:text-accent-deep">
                   Visit the blog
                   <span aria-hidden className="transition-transform duration-300 group-hover:translate-x-1">
                     →
@@ -48,17 +48,10 @@ export default function Notes() {
             </div>
 
             <div className="sm:col-span-7">
-              <p className="label mb-4">Topics in progress</p>
-              <ul className="flex flex-wrap gap-2">
-                {NOTE_TOPICS.map((topic) => (
-                  <li
-                    key={topic}
-                    className="rounded-md border border-line bg-paper-sunk px-3 py-1.5 font-mono text-xs text-ink-muted"
-                  >
-                    {topic}
-                  </li>
-                ))}
-              </ul>
+              <p className="label mb-3">Topics in progress</p>
+              <p className="measure text-small leading-relaxed text-ink-muted">
+                {NOTE_TOPICS.join(' · ')}
+              </p>
 
               {POSTS.length > 0 ? (
                 <div className="mt-8">
