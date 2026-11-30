@@ -48,6 +48,114 @@ export const NAV_LINKS = [
 ] as const satisfies readonly { id: string; label: string; section: keyof typeof SECTION_NUMBERS }[]
 
 /* ------------------------------------------------------------------ */
+/* Hero                                                                */
+/* ------------------------------------------------------------------ */
+
+export const HERO = {
+  headline: 'Building frontend systems that',
+  emphasis: 'scale',
+  intro:
+    'a senior lead frontend engineer in Mumbai, focused on React, React Native, JavaScript and frontend architecture.',
+  primaryCta: 'View the case study',
+  resumeCta: 'Download resume',
+  focusLine: 'React · React Native · Architecture',
+} as const
+
+/* ------------------------------------------------------------------ */
+/* Section headings                                                    */
+/* ------------------------------------------------------------------ */
+
+/** Eyebrow label, headline and optional intro for each light Home section. */
+export const SECTION_COPY = {
+  experience: {
+    label: 'Experience',
+    title: 'Where the depth was built.',
+    intro:
+      'At FynTune I’ve worked on the same hard problem for years: a benefits platform that keeps growing in tenants, rules and surface area. The work naturally moved from writing features to deciding how features get written.',
+  },
+  work: {
+    label: 'Selected work',
+    title: 'Things I have actually built and shipped.',
+    intro:
+      'Work that shows how I operate: production mobile applications and personal products I designed and shipped on my own.',
+  },
+  about: {
+    label: 'Engineering philosophy',
+    title: 'I enjoy the part of frontend where the problem is',
+    emphasis: 'structural',
+  },
+  engineering: {
+    label: 'Engineering stack',
+    title: 'The instruments, honestly labeled.',
+    intro:
+      'No bars, no percentages. Just the tools I work with daily, with a note on where each one earns its place.',
+  },
+  notes: {
+    label: 'Notes',
+    title: 'Writing, when it’s worth writing.',
+    intro:
+      'Short pieces on the things I keep re-explaining to teams: architecture decisions, performance trade-offs and lessons from a codebase that got big.',
+  },
+} as const
+
+/* ------------------------------------------------------------------ */
+/* About                                                               */
+/* ------------------------------------------------------------------ */
+
+export const ABOUT = {
+  bio: [
+    `I joined ${PROFILE.company} in 2020 as a founding frontend engineer and helped build a digital employee-benefits and insurance platform from the ground up. Over the years, I’ve worked across product delivery, frontend architecture, mobile engineering, and engineering leadership for enterprise InsurTech products.`,
+    'My focus is on building large-scale, multi-tenant platforms that remain maintainable as team size, product scope, and business rules grow. I care about architecture, product clarity, performance, and creating systems that teams can extend without creating accidental complexity.',
+  ],
+  quote: '“Complexity should live in the architecture, not in the developer’s head.”',
+  facts: [
+    ['Focus', 'React · React Native'],
+    ['Domain', 'InsurTech platforms'],
+  ],
+  principles: [
+    {
+      title: 'Complexity belongs in the architecture',
+      body: 'Not in the developer’s head, not in a wiki page, not in a Slack thread. If a system only works when the right person is in the room, the design is unfinished.',
+    },
+    {
+      title: 'Performance is a product decision',
+      body: 'Bundle size, render cost and route weight shape whether people trust the product. They are engineering work with product consequences.',
+    },
+    {
+      title: 'Reuse has to be earned',
+      body: 'Shared components and modules exist to remove real duplication. Abstraction that doesn’t pay for itself is just indirection.',
+    },
+    {
+      title: 'Constraints come first',
+      body: 'Team shape, data shape, deadlines and the existing system decide what “good” looks like. Architecture is choosing where complexity is allowed to live.',
+    },
+    {
+      title: 'Accessibility is part of done',
+      body: 'Keyboard paths, focus, semantics and contrast are not a final pass. They are how the interface is built in the first place.',
+    },
+    {
+      title: 'Product thinking, not ticket thinking',
+      body: 'The best frontend work happens with backend, product and design in the same conversation, before the implementation, not after it.',
+    },
+  ],
+} as const
+
+/* ------------------------------------------------------------------ */
+/* Contact                                                             */
+/* ------------------------------------------------------------------ */
+
+export const CONTACT = {
+  label: 'Contact',
+  title: 'Have a complex frontend problem?',
+  intro:
+    'Let’s talk about architecture, performance, product engineering or building frontend systems that can scale.',
+  emailCta: 'Email me',
+  resumeCta: 'Download resume',
+  copyEmail: 'Copy',
+  copiedEmail: 'Copied',
+} as const
+
+/* ------------------------------------------------------------------ */
 /* Hero architecture visual                                            */
 /* ------------------------------------------------------------------ */
 

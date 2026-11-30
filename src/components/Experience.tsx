@@ -1,6 +1,6 @@
 import Reveal from './Reveal'
 import SectionHeading from './SectionHeading'
-import { EXPERIENCE_POINTS, JOURNEY, PROFILE, SECTION_NUMBERS } from '../data/content'
+import { EXPERIENCE_POINTS, JOURNEY, PROFILE, SECTION_COPY, SECTION_NUMBERS } from '../data/content'
 
 export default function Experience() {
   return (
@@ -8,9 +8,9 @@ export default function Experience() {
       <div className="container-page">
         <SectionHeading
           index={SECTION_NUMBERS.experience}
-          label="Experience"
+          label={SECTION_COPY.experience.label}
           size="xl"
-          title={<span id="experience-title">Where the depth was built.</span>}
+          title={<span id="experience-title">{SECTION_COPY.experience.title}</span>}
         />
 
         <div className="grid gap-10 lg:grid-cols-12 lg:gap-16">
@@ -56,9 +56,7 @@ export default function Experience() {
           <div className="lg:col-span-8">
             <Reveal>
               <p className="body-lg max-w-2xl">
-                At FynTune I’ve worked on the same hard problem for years, a benefits platform that
-                keeps growing in tenants, rules and surface area, which means the work naturally
-                moved from writing features to deciding how features get written.
+                {SECTION_COPY.experience.intro}
               </p>
             </Reveal>
 

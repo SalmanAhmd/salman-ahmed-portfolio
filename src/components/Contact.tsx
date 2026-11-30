@@ -1,12 +1,37 @@
+import { useEffect, useState } from 'react'
 import Magnetic from './Magnetic'
 import Reveal from './Reveal'
-import { PROFILE, SECTION_NUMBERS } from '../data/content'
+import { CONTACT, PROFILE, SECTION_NUMBERS } from '../data/content'
 
-const LINKS: { label: string; href: string; kind: 'solid' | 'ghost'; external?: boolean }[] = [
-  { label: 'Email me', href: `mailto:${PROFILE.email}`, kind: 'solid' },
-  { label: 'LinkedIn', href: PROFILE.linkedin, kind: 'ghost', external: true },
-  { label: 'GitHub', href: PROFILE.github, kind: 'ghost', external: true },
-]
+const solid =
+  'group inline-flex h-12 items-center justify-center gap-2 rounded-full bg-white px-7 text-sm font-medium text-panel transition-colors duration-300 hover:bg-accent-deep hover:text-white'
+const ghost =
+  'group inline-flex h-12 items-center justify-center gap-2 rounded-full border border-white/20 px-7 text-sm font-medium text-white transition-all duration-300 ease-out-expo hover:border-white/70 hover:bg-white/5'
+
+function CopyEmail() {
+  const [copied, setCopied] = useState(false)
+
+  useEffect(() => {
+    if (!copied) return
+    const timer = window.setTimeout(() => setCopied(false), 2000)
+    return () => window.clearTimeout(timer)
+  }, [copied])
+
+  return (
+    <button
+      type="button"
+      onClick={() => {
+        navigator.clipboard?.writeText(PROFILE.email).then(
+          () => setCopied(true),
+          () => undefined,
+        )
+      }}
+      className="inline-flex min-h-8 items-center rounded-md border border-white/15 px-2.5 text-white/70 transition-colors hover:border-white/40 hover:text-white"
+    >
+      <span aria-live="polite">{copied ? CONTACT.copiedEmail : CONTACT.copyEmail}</span>
+    </button>
+  )
+}
 
 export default function Contact() {
   return (
@@ -33,49 +58,54 @@ export default function Contact() {
       <div className="container-page relative">
         <Reveal className="section-index">
           <span className="tabular text-accent">{SECTION_NUMBERS.contact}</span>
-          <span className="text-white/50">Contact</span>
+          <span className="text-white/55">{CONTACT.label}</span>
         </Reveal>
 
         <Reveal delay={80}>
           <h2 id="contact-title" className="headline-lg mt-6 max-w-[18ch]">
-            Have a complex frontend problem?
+            {CONTACT.title}
           </h2>
         </Reveal>
 
         <Reveal delay={150}>
           <p className="mt-6 max-w-2xl text-lg leading-relaxed text-white/60">
-            Let’s talk about architecture, performance, product engineering, or building frontend
-            systems that can scale.
+            {CONTACT.intro}
           </p>
         </Reveal>
 
         <Reveal delay={220}>
           <div className="mt-10 flex flex-wrap items-center gap-3">
-            {LINKS.map((link, i) => (
-              <Magnetic
-                key={link.label}
-                href={link.href}
-                external={link.external ?? false}
-                strength={i === 0 ? 0.14 : 0.1}
-                className={
-                  link.kind === 'solid'
-                    ? 'group inline-flex h-12 items-center justify-center gap-2 rounded-full bg-white px-7 text-sm font-medium text-panel transition-colors duration-300 hover:bg-accent-deep hover:text-white'
-                    : 'group inline-flex h-12 items-center justify-center gap-2 rounded-full border border-white/20 px-7 text-sm font-medium text-white transition-all duration-300 ease-out-expo hover:border-white/70 hover:bg-white/5'
-                }
-              >
-                {link.label}
-                <span aria-hidden className="transition-transform duration-300 group-hover:translate-x-0.5">
-                  {link.external ? '↗' : '→'}
-                </span>
-              </Magnetic>
-            ))}
+            <Magnetic href={`mailto:${PROFILE.email}`} strength={0.14} className={solid}>
+              {CONTACT.emailCta}
+              <span aria-hidden className="transition-transform duration-300 group-hover:translate-x-0.5">
+                →
+              </span>
+            </Magnetic>
+            <a href={PROFILE.resume} download className={ghost}>
+              {CONTACT.resumeCta}
+              <span aria-hidden className="transition-transform duration-300 group-hover:translate-y-0.5">
+                ↓
+              </span>
+            </a>
+            <Magnetic href={PROFILE.linkedin} external strength={0.1} className={ghost}>
+              LinkedIn
+              <span aria-hidden className="transition-transform duration-300 group-hover:translate-x-0.5">
+                ↗
+              </span>
+            </Magnetic>
           </div>
         </Reveal>
 
         <Reveal delay={300}>
-          <p className="mt-10 font-mono text-xs tracking-wide text-white/55">
-            {PROFILE.email}
-            <span className="mx-3 text-white/45">·</span>
+          <p className="mt-10 flex flex-wrap items-center gap-x-3 gap-y-2 font-mono text-xs tracking-wide text-white/55">
+            <a
+              href={`mailto:${PROFILE.email}`}
+              className="link-underline inline-flex min-h-8 items-center text-white/80 hover:text-white"
+            >
+              {PROFILE.email}
+            </a>
+            <CopyEmail />
+            <span aria-hidden className="text-white/45">·</span>
             {PROFILE.location}
           </p>
         </Reveal>

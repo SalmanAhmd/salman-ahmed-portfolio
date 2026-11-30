@@ -1,33 +1,6 @@
 import Reveal from './Reveal'
 import SectionHeading from './SectionHeading'
-import { PROFILE, SECTION_NUMBERS } from '../data/content'
-
-const PRINCIPLES = [
-  {
-    title: 'Complexity belongs in the architecture',
-    body: 'Not in the developer’s head, not in a wiki page, not in a Slack thread. If a system only works when the right person is in the room, the design is unfinished.',
-  },
-  {
-    title: 'Performance is a product decision',
-    body: 'Bundle size, render cost and route weight shape whether people trust the product. They are engineering work with product consequences.',
-  },
-  {
-    title: 'Reuse has to be earned',
-    body: 'Shared components and modules exist to remove real duplication, abstraction that doesn’t pay for itself is just indirection.',
-  },
-  {
-    title: 'Constraints come first',
-    body: 'Team shape, data shape, deadlines and the existing system decide what “good” looks like. Architecture is choosing where complexity is allowed to live.',
-  },
-  {
-    title: 'Accessibility is part of done',
-    body: 'Keyboard paths, focus, semantics and contrast are not a final pass. They are how the interface is built in the first place.',
-  },
-  {
-    title: 'Product thinking, not ticket thinking',
-    body: 'The best frontend work happens with backend, product and design in the same conversation, before the implementation, not after it.',
-  },
-]
+import { ABOUT, PROFILE, SECTION_COPY, SECTION_NUMBERS } from '../data/content'
 
 export default function Philosophy() {
   return (
@@ -35,11 +8,11 @@ export default function Philosophy() {
       <div className="container-page">
         <SectionHeading
           index={SECTION_NUMBERS.about}
-          label="Engineering Philosophy"
+          label={SECTION_COPY.about.label}
           title={
             <span id="about-title">
-              I enjoy the part of frontend where the problem is{' '}
-              <em className="font-serif italic text-accent">structural</em>.
+              {SECTION_COPY.about.title}{' '}
+              <em className="font-serif italic text-accent">{SECTION_COPY.about.emphasis}</em>.
             </span>
           }
         />
@@ -50,24 +23,17 @@ export default function Philosophy() {
               <p className="body-lg text-ink">
                 I’m a frontend engineer based in {PROFILE.location}, with {PROFILE.experience}.
               </p>
-              <p className="body-lg mt-5">
-                I joined {PROFILE.company} in 2020 as a founding frontend engineer and helped build a
-                digital employee-benefits and insurance platform from the ground up. Over the years,
-                I’ve worked across product delivery, frontend architecture, mobile engineering, and
-                engineering leadership for enterprise InsurTech products.
-              </p>
-              <p className="body-lg mt-5">
-                My focus is on building large-scale, multi-tenant platforms that remain maintainable as
-                team size, product scope, and business rules grow. I care about architecture, product
-                clarity, performance, and creating systems that teams can extend without creating
-                accidental complexity.
-              </p>
+              {ABOUT.bio.map((paragraph) => (
+                <p key={paragraph.slice(0, 24)} className="body-lg mt-5">
+                  {paragraph}
+                </p>
+              ))}
             </Reveal>
 
             <Reveal delay={100}>
               <figure className="mt-8 rounded-xl border border-line bg-paper-raised p-6">
                 <blockquote className="font-serif text-[22px] leading-snug text-ink sm:text-[26px]">
-                  “Complexity should live in the architecture, not in the developer’s head.”
+                  {ABOUT.quote}
                 </blockquote>
                 <figcaption className="label mt-4">Working principle</figcaption>
               </figure>
@@ -78,8 +44,7 @@ export default function Philosophy() {
                 {[
                   ['Based in', PROFILE.location],
                   ['Experience', PROFILE.experience],
-                  ['Focus', 'React · React Native'],
-                  ['Domain', 'InsurTech platforms'],
+                  ...ABOUT.facts,
                 ].map(([term, detail]) => (
                   <div key={term}>
                     <dt className="label">{term}</dt>
@@ -92,7 +57,7 @@ export default function Philosophy() {
 
           <div className="lg:col-span-7">
             <ul className="border-t border-line">
-              {PRINCIPLES.map((principle, i) => (
+              {ABOUT.principles.map((principle, i) => (
                 <Reveal as="li" key={principle.title} delay={i * 60} className="group">
                   <div className="grid grid-cols-[auto_1fr] gap-4 border-b border-line py-5 transition-colors duration-300 hover:bg-paper-raised sm:gap-6 sm:py-6">
                     <span className="label tabular pt-1 text-ink-faint transition-colors group-hover:text-accent-deep">

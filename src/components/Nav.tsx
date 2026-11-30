@@ -116,7 +116,7 @@ export default function Nav() {
           </ul>
 
           <div className="flex items-center gap-2">
-            <a href={PROFILE.resume} download className="btn-ghost group hidden h-9 px-3 text-ui min-[375px]:inline-flex sm:px-4" target="_blank" rel="noreferrer">
+            <a href={PROFILE.resume} download className="btn-ghost group hidden h-9 px-3 text-ui min-[375px]:inline-flex sm:px-4">
               Resume
               <span aria-hidden className="transition-transform duration-300 group-hover:-translate-y-0.5">
                 ↓
@@ -195,9 +195,7 @@ export default function Nav() {
                 href={PROFILE.resume}
                 download
                 onClick={() => setOpen(false)}
-                className="flex items-baseline justify-between border-b border-line py-5 text-3xl font-medium tracking-tightest text-accent"
-                target="_blank"
-                rel="noreferrer"
+                className="flex items-baseline justify-between border-b border-line py-5 text-3xl font-medium tracking-tightest"
               >
                 Resume
                 <span aria-hidden>↓</span>
@@ -219,9 +217,6 @@ export default function Nav() {
           </ul>
 
           <div className="flex flex-wrap gap-3">
-            <a href={PROFILE.resume} className="code-chip hover:border-ink" download target="_blank" rel="noreferrer">
-              Resume ↓
-            </a>
             <a href={PROFILE.github} className="code-chip hover:border-ink" target="_blank" rel="noreferrer">
               GitHub ↗
             </a>

@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom'
 import Reveal from './Reveal'
 import SectionHeading from './SectionHeading'
-import { NOTE_TOPICS, POSTS, SECTION_NUMBERS, formatPostDate } from '../data/content'
+import { NOTE_TOPICS, POSTS, SECTION_COPY, SECTION_NUMBERS, formatPostDate } from '../data/content'
 
 export default function Notes() {
   return (
@@ -9,9 +9,9 @@ export default function Notes() {
       <div className="container-page">
         <SectionHeading
           index={SECTION_NUMBERS.notes}
-          label="Notes"
-          title={<span id="notes-title">Writing, when it’s worth writing.</span>}
-          intro="Short pieces on the things I keep re-explaining to teams, architecture decisions, performance trade-offs and lessons from a codebase that got big."
+          label={SECTION_COPY.notes.label}
+          title={<span id="notes-title">{SECTION_COPY.notes.title}</span>}
+          intro={SECTION_COPY.notes.intro}
         />
 
         <Reveal>

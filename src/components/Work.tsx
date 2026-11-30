@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import Reveal from './Reveal'
 import SectionHeading from './SectionHeading'
-import { PROJECTS, SECTION_NUMBERS, type Project } from '../data/content'
+import { PROJECTS, SECTION_COPY, SECTION_NUMBERS, type Project } from '../data/content'
 
 const linkClass =
   'group/link inline-flex min-h-8 items-center gap-1.5 py-1.5 text-sm font-medium text-accent-deep'
@@ -214,9 +214,9 @@ export default function Work() {
       <div className="container-page">
         <SectionHeading
           index={SECTION_NUMBERS.work}
-          label="Selected work"
-          title={<span id="work-title">Things I have actually built and shipped.</span>}
-          intro="Some work that represent how I operate, a platform at scale, production mobile applications, and personal products I designed and shipped on my own."
+          label={SECTION_COPY.work.label}
+          title={<span id="work-title">{SECTION_COPY.work.title}</span>}
+          intro={SECTION_COPY.work.intro}
         />
 
         <ul className={rest.length ? '' : 'border-b border-line'}>
