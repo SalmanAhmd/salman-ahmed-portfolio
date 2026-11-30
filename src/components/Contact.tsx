@@ -68,7 +68,7 @@ export default function Contact() {
         </Reveal>
 
         <Reveal delay={150}>
-          <p className="mt-6 max-w-2xl text-lg leading-relaxed text-white/60">
+          <p className="measure mt-6 text-lead leading-relaxed text-white/60 sm:text-lg">
             {CONTACT.intro}
           </p>
         </Reveal>

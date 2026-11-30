@@ -41,6 +41,8 @@
   --text-small: 14.5px;
   --text-body: 15px;
   --text-lead: 17px;
+  --text-quote: clamp(1.375rem, 1.15rem + 0.6vw, 1.625rem);
+  --text-quote--line-height: 1.375;
 
   --font-sans: 'Inter Variable', 'Inter', ui-sans-serif, system-ui, sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, 'SFMono-Regular', monospace;
@@ -159,6 +161,10 @@
 
   p {
     text-wrap: pretty;
+  }
+
+  blockquote {
+    text-wrap: balance;
   }
 
   button:not(:disabled),

@@ -18,12 +18,6 @@
         "value": "instrument serif",
         "createdAt": "2026-11-30T17:52:23.067Z",
         "reason": "Used only for one italic emphasis word and the pull quote"
-      },
-      {
-        "rule": "design-system-font-size",
-        "value": "22px",
-        "createdAt": "2026-11-30T17:53:06.058Z",
-        "reason": "Mobile size of the Quote role (26px from sm)"
       }
     ]
   }

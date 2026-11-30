@@ -29,7 +29,7 @@ export default function Philosophy() {
 
             <Reveal delay={100}>
               <figure className="mt-8 rounded-xl border border-line bg-paper-raised p-6">
-                <blockquote className="font-serif text-[22px] leading-snug text-ink sm:text-[26px]">
+                <blockquote className="font-serif text-quote text-ink">
                   {ABOUT.quote}
                 </blockquote>
                 <figcaption className="label mt-4">Working principle</figcaption>

@@ -57,7 +57,7 @@ typography:
     fontWeight: 400
   quote:
     fontFamily: "Instrument Serif, ui-serif, Georgia, serif"
-    fontSize: "26px"
+    fontSize: "clamp(1.375rem, 1.15rem + 0.6vw, 1.625rem)"
     fontWeight: 400
     lineHeight: 1.375
   lead:
@@ -205,7 +205,7 @@ Used only on `/play` and its teaser card, where the site steps into a retro term
 - **Body Large** (400, 17px → 18px, relaxed): section intros in Graphite, max ~42rem.
 - **Body** (400, 14.5–15.5px): cards, lists, timeline entries.
 - **Display mobile / Headline mobile** (2.6rem / 2rem): the same roles below `sm`.
-- **Quote** (Instrument Serif 400, 22px → 26px, snug): the single pull quote in Philosophy.
+- **Quote** (Instrument Serif 400, fluid 22px → 26px via `text-quote`, balanced wrap): the single pull quote in About.
 - **Lead** (400, 17px): standalone intro paragraphs (`text-lead`).
 - **Small** (400, 14.5px) and **UI** (400, 13.5px): secondary card copy and nav/button text (`text-small`, `text-ui`).
 - **Label** (400, 11px, 0.14em tracking, uppercase, mono): section eyebrows, metadata, figure captions. Use the `.label` class and override only its color.
