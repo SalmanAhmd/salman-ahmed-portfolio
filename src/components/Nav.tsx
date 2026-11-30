@@ -3,6 +3,9 @@ import { Link, useLocation } from 'react-router-dom'
 import { NAV_LINKS, PROFILE } from '../data/content'
 import { useActiveSection, useScrollProgress } from '../hooks'
 
+/** Matches Tailwind's lg breakpoint, where the inline nav replaces the menu. */
+const DESKTOP_MIN = 1024
+
 const NAV_IDS: string[] = [...NAV_LINKS.map((link) => link.id), 'github', 'contact']
 
 export default function Nav() {
@@ -35,10 +38,19 @@ export default function Nav() {
     return () => window.removeEventListener('keydown', onKey)
   }, [])
 
+  // The menu only exists below lg; close it if the viewport grows past that so
+  // the body scroll lock doesn't outlive a hidden dialog.
+  useEffect(() => {
+    const desktop = window.matchMedia(`(min-width: ${DESKTOP_MIN}px)`)
+    const onChange = () => desktop.matches && setOpen(false)
+    desktop.addEventListener('change', onChange)
+    return () => desktop.removeEventListener('change', onChange)
+  }, [])
+
   useEffect(() => {
     if (open) {
       menuRef.current?.querySelector('a')?.focus()
-    } else if (wasOpen.current && window.innerWidth < 768) {
+    } else if (wasOpen.current && window.innerWidth < DESKTOP_MIN) {
       toggleRef.current?.focus()
     }
     wasOpen.current = open
@@ -69,7 +81,7 @@ export default function Nav() {
         >
           <Link
             to="/#top"
-            className="group flex min-h-10 items-center gap-2.5 py-2 text-body font-medium tracking-tight"
+            className="group flex min-h-10 items-center gap-2.5 whitespace-nowrap py-2 text-body font-medium tracking-tight"
           >
             <span
               aria-hidden
@@ -104,7 +116,7 @@ export default function Nav() {
           </ul>
 
           <div className="flex items-center gap-2">
-            <a href={PROFILE.resume} download className="btn-ghost group hidden h-9 px-4 text-ui sm:inline-flex" target="_blank" rel="noreferrer">
+            <a href={PROFILE.resume} download className="btn-ghost group hidden h-9 px-3 text-ui min-[375px]:inline-flex sm:px-4" target="_blank" rel="noreferrer">
               Resume
               <span aria-hidden className="transition-transform duration-300 group-hover:-translate-y-0.5">
                 ↓
@@ -123,7 +135,7 @@ export default function Nav() {
               aria-expanded={open}
               aria-controls="mobile-menu"
               aria-label={open ? 'Close menu' : 'Open menu'}
-              className="flex h-10 w-10 items-center justify-center rounded-full border border-line md:hidden"
+              className="flex h-10 w-10 items-center justify-center rounded-full border border-line lg:hidden"
             >
               <span className="relative block h-3 w-4">
                 <span
@@ -155,7 +167,7 @@ export default function Nav() {
           role="dialog"
           aria-modal="true"
           aria-label="Menu"
-          className="fixed inset-0 z-40 flex flex-col overflow-y-auto bg-paper pt-[var(--nav-h)] md:hidden"
+          className="fixed inset-0 z-40 flex flex-col overflow-y-auto bg-paper pt-[var(--nav-h)] lg:hidden"
         >
         <div className="container-page flex flex-1 flex-col justify-between pb-10 pt-8">
           <ul className="flex flex-col">
