@@ -4,3 +4,6 @@ dist
 *.local
 tsconfig.tsbuildinfo
 dist-ssr
+
+# Impeccable (runtime dirs ignore themselves)
+.impeccable/config.local.json

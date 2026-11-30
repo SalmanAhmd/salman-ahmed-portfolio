@@ -35,3 +35,9 @@ All site content (bio, journey, experience, projects, blog posts, stack) lives i
 - Styling is Tailwind CSS v4 via `@tailwindcss/vite`. There is no `tailwind.config.js` or PostCSS config — theme tokens, keyframes and animations are defined in the `@theme` block of `src/index.css`.
 - Typography: Inter Variable (sans), Instrument Serif (serif), JetBrains Mono (mono), self-hosted via `@fontsource` imports in `src/main.tsx`.
 - Reveal animations: wrap sections in `<Reveal>` from `./components/Reveal`. Hidden-before-reveal styles are scoped to `.js` (set by an inline script in `index.html`), so prerendered content stays visible without JS.
+
+## Design work
+
+- Design context lives in `PRODUCT.md` (audience, positioning, constraints) and `DESIGN.md` (visual system; sidecar in `.impeccable/design.json`). Read them before UI changes.
+- The Impeccable skill is installed in `.claude/skills/impeccable`; use `/impeccable <command>` (`audit`, `critique`, `polish`, `typeset`, `layout`, …) for design work.
+- Full detector scan: `npm run build && npx impeccable detect dist/` (scanning `src/` only runs the regex rules).
