@@ -3,7 +3,7 @@ import githubTotals from './github-totals.json'
 /** Build date, injected by Vite (`define` in vite.config.ts) so prerendered HTML and the browser agree. */
 export const BUILD_DATE = new Date(__BUILD_DATE__)
 
-const CAREER_START = new Date(2020, 5, 1) // June 2020, joined FynTune
+const CAREER_START = new Date(2020, 4, 1) // June 2020, joined FynTune
 
 /** Completed half-years between two dates, e.g. June 2020 → December 2026 is 6.5. */
 function halfYearsSince(start: Date, now: Date): number {
