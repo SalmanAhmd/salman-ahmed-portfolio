@@ -16,7 +16,7 @@ export default function Hero() {
       <div className="container-page relative">
         <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-14">
           <div className="lg:col-span-7">
-            <Reveal>
+            <Reveal immediate>
               <p className="inline-flex items-center gap-2.5 rounded-full border border-line bg-paper-raised px-3.5 py-1.5">
                 <span aria-hidden className="h-1.5 w-1.5 rounded-full bg-accent animate-pulse-dot" />
                 <span className="label text-ink-muted">
@@ -25,21 +25,21 @@ export default function Hero() {
               </p>
             </Reveal>
 
-            <Reveal delay={90}>
+            <Reveal immediate delay={90}>
               <h1 className="headline-xl mt-7 max-w-[16ch]">
                 Building frontend systems that{' '}
                 <em className="font-serif italic text-accent">scale</em>.
               </h1>
             </Reveal>
 
-            <Reveal delay={170}>
+            <Reveal immediate delay={170}>
               <p className="body-lg mt-7 max-w-xl">
                 I’m <span className="text-ink">Salman Ahmed Ansari</span> a Senior Lead Frontend Developer
                 from Mumbai, focused on React, React Native, JavaScript, and frontend architecture.
               </p>
             </Reveal>
 
-            <Reveal delay={240}>
+            <Reveal immediate delay={240}>
               <div className="mt-9 flex flex-wrap items-center gap-3">
                 <Magnetic to="/#work" className="btn-solid group">
                   View my work
@@ -62,7 +62,7 @@ export default function Hero() {
               </div>
             </Reveal>
 
-            <Reveal delay={320}>
+            <Reveal immediate delay={320}>
               <ul className="mt-10 flex flex-wrap items-center gap-x-6 gap-y-3">
                 {[
                   { label: 'GitHub', href: PROFILE.github, external: true },
@@ -87,13 +87,13 @@ export default function Hero() {
           </div>
 
           <div className="lg:col-span-5">
-            <Reveal delay={200}>
+            <Reveal immediate delay={200}>
               <HeroVisual />
             </Reveal>
           </div>
         </div>
 
-        <Reveal delay={400}>
+        <Reveal immediate delay={400}>
           <div className="mt-14 flex flex-wrap items-center gap-x-6 gap-y-2 border-t border-line pt-5 sm:mt-20">
             <span className="label">{PROFILE.location}</span>
             <span aria-hidden className="hidden h-3 w-px bg-line-strong sm:block" />

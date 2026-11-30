@@ -40,7 +40,15 @@
 
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <script>
+      // Hide-before-reveal styles apply only under .js. If the app has not started
+      // within 2.5s (slow network, blocked or failed bundle), drop them so the
+      // prerendered content stays readable.
       document.documentElement.classList.add('js')
+      setTimeout(function () {
+        if (!document.documentElement.hasAttribute('data-app')) {
+          document.documentElement.classList.remove('js')
+        }
+      }, 2500)
     </script>
 
     <script type="application/ld+json">

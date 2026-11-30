@@ -31,6 +31,7 @@ if (legacy && legacy.pathname !== window.location.pathname) {
 
   // Hydrate only when the prerendered HTML belongs to this URL. 404.html is
   // served for every unknown path, so it gets rendered from scratch instead.
+  document.documentElement.setAttribute('data-app', '')
   const prerendered = root.dataset.route
   const path = window.location.pathname.replace(/\/+$/, '') || '/'
   if (prerendered && prerendered === path) {

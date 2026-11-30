@@ -6,9 +6,11 @@ type RevealProps = {
   delay?: number
   as?: 'div' | 'li' | 'section' | 'header' | 'article'
   className?: string
+  /** Animate on first paint with CSS only, for above-the-fold content that must not wait for JS. */
+  immediate?: boolean
 }
 
-export default function Reveal({ children, delay = 0, as = 'div', className = '' }: RevealProps) {
+export default function Reveal({ children, delay = 0, as = 'div', className = '', immediate = false }: RevealProps) {
   const ref = useRef<HTMLElement>(null)
   const [inView, setInView] = useState(false)
   const reduced = usePrefersReducedMotion()
@@ -16,7 +18,7 @@ export default function Reveal({ children, delay = 0, as = 'div', className = ''
 
   useEffect(() => {
     const el = ref.current
-    if (!el || reduced) return
+    if (!el || reduced || immediate) return
     const observer = new IntersectionObserver(
       ([entry]) => {
         if (entry.isIntersecting) {
@@ -28,9 +30,17 @@ export default function Reveal({ children, delay = 0, as = 'div', className = ''
     )
     observer.observe(el)
     return () => observer.disconnect()
-  }, [reduced])
+  }, [reduced, immediate])
 
   const Tag = as as 'div'
+
+  if (immediate) {
+    return (
+      <Tag className={`animate-fade-up ${className}`} style={{ animationDelay: `${delay}ms` }}>
+        {children}
+      </Tag>
+    )
+  }
 
   return (
     <Tag
