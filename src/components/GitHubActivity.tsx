@@ -383,15 +383,7 @@ export default function GitHubActivity() {
       className="section relative overflow-hidden bg-panel text-white"
       aria-labelledby="github-title"
     >
-      <div
-        aria-hidden
-        className="pointer-events-none absolute inset-0 opacity-60"
-        style={{
-          backgroundImage:
-            'linear-gradient(to right, rgba(255,255,255,0.03) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,0.03) 1px, transparent 1px)',
-          backgroundSize: '72px 72px',
-        }}
-      />
+      <div aria-hidden className="grid-bg-dark pointer-events-none absolute inset-0 opacity-60" />
 
       <div className="container-page relative">
         <Reveal className="section-index">

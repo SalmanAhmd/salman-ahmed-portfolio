@@ -9,26 +9,32 @@ const ghost =
   'group inline-flex h-12 items-center justify-center gap-2 rounded-full border border-white/20 px-7 text-sm font-medium text-white transition-all duration-300 ease-out-expo hover:border-white/70 hover:bg-white/5'
 
 function CopyEmail() {
-  const [copied, setCopied] = useState(false)
+  const [result, setResult] = useState<'idle' | 'copied' | 'failed'>('idle')
 
   useEffect(() => {
-    if (!copied) return
-    const timer = window.setTimeout(() => setCopied(false), 2000)
+    if (result === 'idle') return
+    const timer = window.setTimeout(() => setResult('idle'), 2500)
     return () => window.clearTimeout(timer)
-  }, [copied])
+  }, [result])
 
   return (
     <button
       type="button"
       onClick={() => {
-        navigator.clipboard?.writeText(PROFILE.email).then(
-          () => setCopied(true),
-          () => undefined,
+        if (!navigator.clipboard) {
+          setResult('failed')
+          return
+        }
+        navigator.clipboard.writeText(PROFILE.email).then(
+          () => setResult('copied'),
+          () => setResult('failed'),
         )
       }}
       className="inline-flex min-h-8 items-center rounded-md border border-white/15 px-2.5 text-white/70 transition-colors hover:border-white/40 hover:text-white"
     >
-      <span aria-live="polite">{copied ? CONTACT.copiedEmail : CONTACT.copyEmail}</span>
+      <span aria-live="polite">
+        {result === 'copied' ? CONTACT.copiedEmail : result === 'failed' ? CONTACT.copyFailed : CONTACT.copyEmail}
+      </span>
     </button>
   )
 }
@@ -40,20 +46,7 @@ export default function Contact() {
       className="section relative overflow-hidden bg-panel text-white"
       aria-labelledby="contact-title"
     >
-      <div
-        aria-hidden
-        className="pointer-events-none absolute inset-0 opacity-60"
-        style={{
-          backgroundImage:
-            'linear-gradient(to right, rgba(255,255,255,0.03) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,0.03) 1px, transparent 1px)',
-          backgroundSize: '72px 72px',
-        }}
-      />
-      <div
-        aria-hidden
-        className="pointer-events-none absolute -bottom-32 left-1/2 h-[380px] w-[560px] -translate-x-1/2 rounded-full opacity-[0.12] blur-3xl"
-        style={{ background: 'radial-gradient(circle, var(--color-accent) 0%, transparent 70%)' }}
-      />
+      <div aria-hidden className="grid-bg-dark pointer-events-none absolute inset-0 opacity-60" />
 
       <div className="container-page relative">
         <Reveal className="section-index">

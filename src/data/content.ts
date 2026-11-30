@@ -154,6 +154,7 @@ export const CONTACT = {
   resumeCta: 'View resume',
   copyEmail: 'Copy',
   copiedEmail: 'Copied',
+  copyFailed: 'Copy failed: select the address',
 } as const
 
 /* ------------------------------------------------------------------ */
@@ -169,6 +170,15 @@ export const HERO_FIGURE = {
 /* ------------------------------------------------------------------ */
 /* Case study                                                          */
 /* ------------------------------------------------------------------ */
+
+export const CASE_STUDY = {
+  label: 'Signature case study',
+  title: 'Employee Benefit Platform',
+  lead: 'Designing and scaling a multi-tenant employee benefits platform at FynTune.',
+  intro:
+    'One React application serving many insurance organizations their products, branding, permissions and rules without forking the codebase. The scale numbers below are only interesting because of what they force architecturally: every one of them changes how you load, split and structure a frontend.',
+  stack: ['Multi-tenant', 'React', 'Vite', 'Lazy loading', 'Code review', 'Testing'],
+} as const
 
 export const CASE_METRICS = [
   {

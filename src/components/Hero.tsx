@@ -7,11 +7,6 @@ export default function Hero() {
   return (
     <section id="top" className="relative overflow-hidden pt-[calc(var(--nav-h)+56px)] pb-16 sm:pb-24 lg:pt-[calc(var(--nav-h)+96px)]">
       <div aria-hidden className="grid-bg mask-fade-b pointer-events-none absolute inset-0 opacity-70" />
-      <div
-        aria-hidden
-        className="pointer-events-none absolute -top-24 right-[-10%] h-[420px] w-[420px] rounded-full opacity-[0.07] blur-3xl"
-        style={{ background: 'radial-gradient(circle, var(--color-accent) 0%, transparent 70%)' }}
-      />
 
       <div className="container-page relative">
         <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-14">
@@ -25,7 +20,7 @@ export default function Hero() {
               </p>
             </Reveal>
 
-            <Reveal immediate delay={90}>
+            <Reveal immediate delay={60}>
               <h1 className="headline-xl mt-7">
                 {HERO.headlineLines.map((line, i) =>
                   i < HERO.headlineLines.length - 1 ? (
@@ -41,13 +36,13 @@ export default function Hero() {
               </h1>
             </Reveal>
 
-            <Reveal immediate delay={170}>
+            <Reveal immediate delay={110}>
               <p className="body-lg mt-7 max-w-xl">
                 I’m <span className="text-ink">{PROFILE.name}</span>: {HERO.intro}
               </p>
             </Reveal>
 
-            <Reveal immediate delay={240}>
+            <Reveal immediate delay={160}>
               <div className="mt-9 flex flex-wrap items-center gap-3">
                 <Magnetic to="/#case-study" className="btn-solid group">
                   {HERO.primaryCta}
@@ -67,13 +62,13 @@ export default function Hero() {
           </div>
 
           <div className="lg:col-span-5">
-            <Reveal immediate delay={200}>
+            <Reveal immediate delay={120}>
               <HeroVisual />
             </Reveal>
           </div>
         </div>
 
-        <Reveal immediate delay={400}>
+        <Reveal immediate delay={220}>
           <div className="mt-14 flex flex-wrap items-center gap-x-6 gap-y-2 border-t border-line pt-5 sm:mt-20">
             <span className="label">{PROFILE.location}</span>
             <span aria-hidden className="hidden h-3 w-px bg-line-strong sm:block" />

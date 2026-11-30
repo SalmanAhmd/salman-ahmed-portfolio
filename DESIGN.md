@@ -187,7 +187,7 @@ Used only on `/play` and its teaser card, where the site steps into a retro term
 - **Fault Red** (alert): the game-over dot. Snake food uses Ember (accent-soft) so the brand accent survives inside the game.
 
 ### Named Rules
-**The One Signal Rule.** Kiln Orange appears on a small fraction of any screen. If two orange things compete in one viewport, one of them is wrong.
+**The One Signal Rule.** Kiln Orange appears on a small fraction of any screen. If two orange things compete in one viewport, one of them is wrong. Metric suffixes (M+, +) stay neutral so the active layer or italic word is the signal.
 
 **The Small-Accent Rule.** Accent text under 18px uses Fired Clay (accent-deep), never Kiln Orange. White text on Kiln Orange is 4.1:1 and fails AA for body sizes: use ink text or Fired Clay as the fill.
 
@@ -224,7 +224,7 @@ A single centered column (`container-page`): 1180px max, 20 / 32 / 48px side pad
 
 ## Elevation & Depth
 
-Flat by default. Depth comes from tone (paper → paper-raised → panel) and hairline borders, not shadows. The few shadows that exist are long, soft and negative-spread (`0 18px 50px -32px` ink at 45%), used under the hero visual and dark panels to float them slightly. A subtle fractal-noise overlay and a 72px grid texture appear behind hero-scale surfaces only.
+Flat by default. Depth comes from tone (paper → paper-raised → panel) and hairline borders, not shadows. The few shadows that exist are long, soft and negative-spread (`0 18px 50px -32px` ink at 45%), used under the hero visual and dark panels to float them slightly. A 72px blueprint grid sits behind the hero (`.grid-bg`) and inside dark instrument panels (`.grid-bg-dark`); write it with those utilities, never inline. There are no decorative glows or halos: the only radial light is the hero figure's cursor spotlight, which follows the pointer and is off for reduced motion.
 
 ### Named Rules
 **The Hairline-First Rule.** Separate with a 1px Hairline before reaching for a shadow or a fill.

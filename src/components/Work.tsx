@@ -111,7 +111,7 @@ function ProjectRow({ project, defaultOpen, index }: { project: Project; default
           className="grid w-full grid-cols-[auto_1fr_auto] items-start gap-4 py-7 text-left transition-colors duration-300 hover:bg-paper-raised sm:gap-6 sm:py-8"
         >
           <span className="label tabular pt-1.5 text-ink-faint transition-colors group-hover:text-accent-deep">
-            {index + 1}
+            {String(index + 1).padStart(2, '0')}
           </span>
 
           <span className="min-w-0">
@@ -120,7 +120,7 @@ function ProjectRow({ project, defaultOpen, index }: { project: Project; default
                 {project.title}
               </span>
               {project.subtitle ? (
-                <span className="text-body text-ink-muted">- {project.subtitle}</span>
+                <span className="text-body text-ink-muted">{project.subtitle}</span>
               ) : null}
             </span>
             <span className="label mt-2 block">

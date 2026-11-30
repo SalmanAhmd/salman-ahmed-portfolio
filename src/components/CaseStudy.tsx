@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { useLocation } from 'react-router-dom'
 import Reveal from './Reveal'
-import { CASE_CHALLENGES, CASE_LAYERS, CASE_METRICS, SECTION_NUMBERS } from '../data/content'
+import { CASE_CHALLENGES, CASE_LAYERS, CASE_METRICS, CASE_STUDY, SECTION_NUMBERS } from '../data/content'
 import { useCounter, useInView } from '../hooks'
 
 function Metric({
@@ -25,7 +25,7 @@ function Metric({
         <span className="tabular text-4xl font-medium tracking-tightest text-white sm:text-5xl">
           {count}
         </span>
-        <span className="text-2xl font-medium text-accent sm:text-3xl">{suffix}</span>
+        <span className="text-2xl font-medium text-white/55 sm:text-3xl">{suffix}</span>
       </div>
       <p className="label mt-2 text-white/70">{label}</p>
       <p className="mt-3 text-ui leading-relaxed text-white/60">{meaning}</p>
@@ -64,39 +64,27 @@ export default function CaseStudy() {
 
   return (
     <section id="case-study" className="section relative bg-panel text-white" aria-labelledby="case-title">
-      <div
-        aria-hidden
-        className="pointer-events-none absolute inset-0 opacity-[0.35]"
-        style={{
-          backgroundImage:
-            'linear-gradient(to right, rgba(255,255,255,0.03) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,0.03) 1px, transparent 1px)',
-          backgroundSize: '84px 84px',
-        }}
-      />
+      <div aria-hidden className="grid-bg-dark pointer-events-none absolute inset-0 opacity-[0.35] [background-size:84px_84px]" />
 
       <div className="container-page relative">
         <header className="mb-14 sm:mb-20">
           <Reveal className="section-index">
             <span className="tabular text-accent-soft">{SECTION_NUMBERS.caseStudy}</span>
-            <span className="text-white/60">Signature case study</span>
+            <span className="text-white/60">{CASE_STUDY.label}</span>
           </Reveal>
 
           <Reveal delay={80}>
-            <p className="label mt-6 text-white/60">FynTune Solution Private Limited · InsurTech platform</p>
-            <h2 id="case-title" className="headline-xl mt-4 max-w-[14ch]">
-              Employee Benefit Platform
+            <h2 id="case-title" className="headline-xl mt-6 max-w-[14ch]">
+              {CASE_STUDY.title}
             </h2>
             <p className="mt-6 max-w-2xl text-lg leading-relaxed text-white/60 sm:text-xl">
-              Designing and scaling a multi-tenant employee benefits platform.
+              {CASE_STUDY.lead}
             </p>
           </Reveal>
 
           <Reveal delay={140}>
             <p className="measure mt-8 text-body leading-relaxed text-white/60">
-              One React application serving many insurance organizations their products, branding,
-              permissions and rules without forking the codebase. The scale numbers below are only
-              interesting because of what they force architecturally: every one of them changes how
-              you load, split and structure a frontend.
+              {CASE_STUDY.intro}
             </p>
           </Reveal>
         </header>
@@ -199,7 +187,7 @@ export default function CaseStudy() {
 
               <Reveal delay={180}>
                 <div className="mt-6 flex flex-wrap gap-2">
-                  {['Multi-tenant', 'React', 'Vite', 'Lazy loading', 'Code review', 'Testing'].map(
+                  {CASE_STUDY.stack.map(
                     (chip) => (
                       <span
                         key={chip}

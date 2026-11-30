@@ -122,7 +122,13 @@ export default function Nav() {
                 ↗
               </span>
             </a>
-            <Link to="/#contact" className="btn-ghost group hidden h-9 px-4 text-ui sm:inline-flex">
+            <Link
+              to="/#contact"
+              aria-current={active === 'contact' ? 'true' : undefined}
+              className={`btn-ghost group hidden h-9 px-4 text-ui sm:inline-flex ${
+                active === 'contact' ? 'border-ink' : ''
+              }`}
+            >
               Let’s talk
               <span aria-hidden className="transition-transform duration-300 group-hover:translate-x-0.5">
                 →
