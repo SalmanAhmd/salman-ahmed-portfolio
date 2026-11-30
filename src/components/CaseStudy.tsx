@@ -1,4 +1,5 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
+import { useLocation } from 'react-router-dom'
 import Reveal from './Reveal'
 import { CASE_CHALLENGES, CASE_LAYERS, CASE_METRICS, SECTION_NUMBERS } from '../data/content'
 import { useCounter, useInView } from '../hooks'
@@ -32,9 +33,32 @@ function Metric({
   )
 }
 
+function layerIndexFromHash(hash: string): number {
+  return CASE_LAYERS.findIndex((item) => `#layer-${item.id}` === hash)
+}
+
 export default function CaseStudy() {
   const [metricsRef, metricsInView] = useInView<HTMLDivElement>()
   const [activeLayer, setActiveLayer] = useState(1)
+  const { hash } = useLocation()
+  const [seenHash, setSeenHash] = useState(hash)
+
+  // Hero figure links arrive as /#layer-<id> and select that layer. In-page
+  // clicks change the hash after hydration and are handled during render.
+  if (hash !== seenHash) {
+    setSeenHash(hash)
+    const index = layerIndexFromHash(hash)
+    if (index >= 0) setActiveLayer(index)
+  }
+
+  // A full page load with a layer hash: select it after hydration so the
+  // prerendered markup still matches the first client render.
+  useEffect(() => {
+    const index = layerIndexFromHash(window.location.hash)
+    if (index < 0) return
+    const frame = requestAnimationFrame(() => setActiveLayer(index))
+    return () => cancelAnimationFrame(frame)
+  }, [])
 
   const layer = CASE_LAYERS[activeLayer]
 
@@ -89,14 +113,14 @@ export default function CaseStudy() {
         <div className="mt-20 grid gap-10 lg:mt-28 lg:grid-cols-12 lg:gap-14">
           <div className="lg:col-span-6">
             <Reveal>
-              <p className="label mb-6 text-white/60">Architecture · hover a layer</p>
+              <p className="label mb-6 text-white/60">Architecture · select a layer</p>
             </Reveal>
 
             <ul className="space-y-2">
               {CASE_LAYERS.map((item, i) => {
                 const isActive = i === activeLayer
                 return (
-                  <Reveal as="li" key={item.id} delay={i * 50}>
+                  <Reveal as="li" key={item.id} delay={i * 50} id={`layer-${item.id}`}>
                     <button
                       type="button"
                       onMouseEnter={() => setActiveLayer(i)}

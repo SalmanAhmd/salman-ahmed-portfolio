@@ -26,9 +26,18 @@ export default function Hero() {
             </Reveal>
 
             <Reveal immediate delay={90}>
-              <h1 className="headline-xl mt-7 max-w-[16ch]">
-                {HERO.headline}{' '}
-                <em className="font-serif italic text-accent">{HERO.emphasis}</em>.
+              <h1 className="headline-xl mt-7">
+                {HERO.headlineLines.map((line, i) =>
+                  i < HERO.headlineLines.length - 1 ? (
+                    <span key={line} className="block">
+                      {line}
+                    </span>
+                  ) : (
+                    <span key={line} className="block">
+                      {line} <em className="font-serif italic text-accent">{HERO.emphasis}</em>.
+                    </span>
+                  ),
+                )}
               </h1>
             </Reveal>
 

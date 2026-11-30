@@ -8,9 +8,10 @@ type RevealProps = {
   className?: string
   /** Animate on first paint with CSS only, for above-the-fold content that must not wait for JS. */
   immediate?: boolean
+  id?: string
 }
 
-export default function Reveal({ children, delay = 0, as = 'div', className = '', immediate = false }: RevealProps) {
+export default function Reveal({ children, delay = 0, as = 'div', className = '', immediate = false, id }: RevealProps) {
   const ref = useRef<HTMLElement>(null)
   const [inView, setInView] = useState(false)
   const reduced = usePrefersReducedMotion()
@@ -36,7 +37,7 @@ export default function Reveal({ children, delay = 0, as = 'div', className = ''
 
   if (immediate) {
     return (
-      <Tag className={`animate-fade-up ${className}`} style={{ animationDelay: `${delay}ms` }}>
+      <Tag id={id} className={`animate-fade-up ${className}`} style={{ animationDelay: `${delay}ms` }}>
         {children}
       </Tag>
     )
@@ -44,6 +45,7 @@ export default function Reveal({ children, delay = 0, as = 'div', className = ''
 
   return (
     <Tag
+      id={id}
       ref={ref as RefObject<HTMLDivElement>}
       className={`reveal ${visible ? 'is-visible' : ''} ${className}`}
       style={{ '--reveal-delay': `${delay}ms` } as CSSProperties}

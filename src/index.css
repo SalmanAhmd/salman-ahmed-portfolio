@@ -297,6 +297,14 @@
     transform: none;
   }
 
+  /* The same 72px blueprint grid, drawn in white for dark panels. */
+  .grid-bg-dark {
+    background-image:
+      linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+    background-size: 72px 72px;
+  }
+
   .grid-bg {
     background-image:
       linear-gradient(to right, rgba(17, 17, 16, 0.045) 1px, transparent 1px),

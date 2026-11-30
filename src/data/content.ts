@@ -52,8 +52,9 @@ export const NAV_LINKS = [
 /* ------------------------------------------------------------------ */
 
 export const HERO = {
-  headline: 'Building frontend systems that',
-  emphasis: 'scale',
+  /** Rendered one per line; the last line ends with the italic emphasis word. */
+  headlineLines: ['Twelve insurers.', '9M+ users.', 'One'],
+  emphasis: 'frontend',
   intro:
     'a senior lead frontend engineer in Mumbai, focused on React, React Native, JavaScript and frontend architecture.',
   primaryCta: 'View the case study',
@@ -156,16 +157,14 @@ export const CONTACT = {
 } as const
 
 /* ------------------------------------------------------------------ */
-/* Hero architecture visual                                            */
+/* Hero figure                                                         */
 /* ------------------------------------------------------------------ */
 
-export const HERO_LAYERS = [
-  { id: 'react', label: 'React', meta: 'runtime', depth: 0.9 },
-  { id: 'arch', label: 'Application Architecture', meta: 'structure', depth: 0.65 },
-  { id: 'modules', label: 'Modules', meta: '300+ feature units', depth: 0.42 },
-  { id: 'state', label: 'State / API / Permissions', meta: 'contract layer', depth: 0.22 },
-  { id: 'users', label: 'Users', meta: '9M+ users', depth: 0.08 },
-] as const
+/** The hero figure draws CASE_LAYERS; these are its caption and hint. */
+export const HERO_FIGURE = {
+  caption: 'fig. 01 — one platform, six layers',
+  hint: 'Select a layer to see how it works',
+} as const
 
 /* ------------------------------------------------------------------ */
 /* Case study                                                          */
