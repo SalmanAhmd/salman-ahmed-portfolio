@@ -58,10 +58,6 @@ export default function HeroVisual() {
         <span className="label text-white/55">
           fig. 01 — application topology
         </span>
-        <span className="flex items-center gap-1.5" aria-hidden>
-          <span className="h-1.5 w-1.5 rounded-full bg-accent animate-pulse-dot" />
-          <span className="label text-white/55">live</span>
-        </span>
       </div>
 
       <div
@@ -184,7 +180,7 @@ export default function HeroVisual() {
         </svg>
       </div>
 
-      <p className="relative mt-5 label text-white/55">
+      <p className="relative mt-5 hidden label text-white/55 pointer-fine:block">
         hover to inspect layers
       </p>
     </div>

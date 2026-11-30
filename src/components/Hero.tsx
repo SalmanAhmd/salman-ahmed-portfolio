@@ -10,7 +10,7 @@ export default function Hero() {
       <div
         aria-hidden
         className="pointer-events-none absolute -top-24 right-[-10%] h-[420px] w-[420px] rounded-full opacity-[0.07] blur-3xl"
-        style={{ background: 'radial-gradient(circle, #D4541E 0%, transparent 70%)' }}
+        style={{ background: 'radial-gradient(circle, var(--color-accent) 0%, transparent 70%)' }}
       />
 
       <div className="container-page relative">
@@ -18,7 +18,7 @@ export default function Hero() {
           <div className="lg:col-span-7">
             <Reveal immediate>
               <p className="inline-flex items-center gap-2.5 rounded-full border border-line bg-paper-raised px-3.5 py-1.5">
-                <span aria-hidden className="h-1.5 w-1.5 rounded-full bg-accent animate-pulse-dot" />
+                <span aria-hidden className="h-1.5 w-1.5 rounded-full bg-accent" />
                 <span className="label text-ink-muted">
                   {PROFILE.experience}
                 </span>

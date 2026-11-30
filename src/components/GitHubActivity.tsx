@@ -366,7 +366,7 @@ export default function GitHubActivity() {
 
       <div className="container-page relative">
         <Reveal className="section-index">
-          <span className="tabular text-accent">{SECTION_NUMBERS.github}</span>
+          <span className="tabular text-accent-soft">{SECTION_NUMBERS.github}</span>
           <span className="text-white/50">{GITHUB_SECTION.label}</span>
         </Reveal>
 

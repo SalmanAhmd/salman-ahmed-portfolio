@@ -127,7 +127,7 @@ function ProjectRow({ project, defaultOpen, index }: { project: Project; default
               {project.kind} · {project.status}
             </span>
             {project.aiAssisted ? (
-              <span className="label mt-2 block text-accent-deep">AI-assisted build</span>
+              <span className="label mt-2 block">AI-assisted build</span>
             ) : null}
             {project.fromScratch ? (
               <span className="label mt-2 block">Built from scratch</span>

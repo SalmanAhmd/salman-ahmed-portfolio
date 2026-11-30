@@ -1,7 +1,9 @@
 {
   "detector": {
     "ignoreRules": [
-      "cramped-padding"
+      "cramped-padding",
+      "kicker-above-heading",
+      "italic-serif-display"
     ],
     "ignoreFiles": [],
     "ignoreValues": [

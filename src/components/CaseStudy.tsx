@@ -53,7 +53,7 @@ export default function CaseStudy() {
       <div className="container-page relative">
         <header className="mb-14 sm:mb-20">
           <Reveal className="section-index">
-            <span className="tabular text-accent">{SECTION_NUMBERS.caseStudy}</span>
+            <span className="tabular text-accent-soft">{SECTION_NUMBERS.caseStudy}</span>
             <span className="text-white/60">Signature case study</span>
           </Reveal>
 
@@ -126,7 +126,7 @@ export default function CaseStudy() {
                       <span
                         aria-hidden
                         className={`font-mono text-label transition-colors duration-300 ${
-                          isActive ? 'text-accent' : 'text-white/55'
+                          isActive ? 'text-accent-soft' : 'text-white/55'
                         }`}
                       >
                         {`0${i + 1}`}
@@ -159,7 +159,7 @@ export default function CaseStudy() {
                 >
                   <div className="flex items-center justify-between">
                     <span className="label text-white/55">Layer detail</span>
-                    <span className="label tabular text-accent">
+                    <span className="label tabular text-accent-soft">
                       {`0${activeLayer + 1} / 0${CASE_LAYERS.length}`}
                     </span>
                   </div>
@@ -202,7 +202,7 @@ export default function CaseStudy() {
               <Reveal as="li" key={item.title} delay={(i % 2) * 70} className="group">
                 <div className="h-full border-t border-line-dark py-6 transition-colors duration-300 hover:border-accent/50">
                   <div className="flex items-start gap-4">
-                    <span className="label tabular pt-1 text-white/55 transition-colors group-hover:text-accent">
+                    <span className="label tabular pt-1 text-white/55 transition-colors group-hover:text-accent-soft">
                       {String(i + 1).padStart(2, '0')}
                     </span>
                     <div>

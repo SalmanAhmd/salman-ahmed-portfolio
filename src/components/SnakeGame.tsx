@@ -182,7 +182,7 @@ export default function SnakeGame() {
       <div className="border-b border-line-dark px-5 py-5 sm:px-7">
         <div className="flex flex-wrap items-start justify-between gap-5">
           <div>
-            <p className="font-mono text-label uppercase tracking-[0.18em] text-terminal">
+            <p className="font-mono text-label uppercase tracking-label text-terminal">
               <span className="mr-2 text-white/30">[01]</span>SNAKE.EXE
             </p>
             <p className="mt-2 font-mono text-xs text-white/55">A tiny game. A quick break.</p>
@@ -195,7 +195,7 @@ export default function SnakeGame() {
                   game.status === 'GAME OVER' ? 'bg-alert' : 'bg-white/35'
               }`}
             />
-            <span aria-live="polite" aria-atomic="true" className="font-mono text-label uppercase tracking-[0.16em] text-white/70">
+            <span aria-live="polite" aria-atomic="true" className="font-mono text-label uppercase tracking-label text-white/70">
               {game.status}
             </span>
           </div>
@@ -203,11 +203,11 @@ export default function SnakeGame() {
 
         <div className="mt-5 grid grid-cols-2 gap-3 sm:flex sm:gap-8">
           <div>
-            <p className="font-mono text-label uppercase tracking-[0.14em] text-white/55">Score</p>
+            <p className="font-mono text-label uppercase tracking-label text-white/55">Score</p>
             <p aria-live="polite" className="mt-1 font-mono text-xl tabular-nums text-white">{game.score}</p>
           </div>
           <div>
-            <p className="font-mono text-label uppercase tracking-[0.14em] text-white/55">Best</p>
+            <p className="font-mono text-label uppercase tracking-label text-white/55">Best</p>
             <p className="mt-1 font-mono text-xl tabular-nums text-terminal-bright">{bestScore}</p>
           </div>
           <div className="col-span-2 flex items-center sm:ml-auto">
@@ -252,7 +252,7 @@ export default function SnakeGame() {
             {game.status !== 'RUNNING' ? (
               <div className="absolute inset-0 flex items-center justify-center bg-terminal-bg/75 p-5 text-center backdrop-blur-[2px]">
                 <div className="max-w-[260px]">
-                  <p className="font-mono text-label uppercase tracking-[0.18em] text-terminal-bright">
+                  <p className="font-mono text-label uppercase tracking-label text-terminal-bright">
                     {game.status === 'GAME OVER' ? 'Process terminated' :
                       game.status === 'PAUSED' ? 'System paused' : 'Ready when you are'}
                   </p>
@@ -289,7 +289,7 @@ export default function SnakeGame() {
               <button
                 type="button"
                 onClick={startGame}
-                className="min-h-10 rounded-md border border-terminal/30 bg-terminal/10 px-3 font-mono text-label uppercase tracking-[0.12em] text-terminal-pale transition-colors hover:bg-terminal/20 focus-visible:outline focus-visible:outline-2 focus-visible:outline-terminal-bright"
+                className="min-h-10 rounded-md border border-terminal/30 bg-terminal/10 px-3 font-mono text-label uppercase tracking-label text-terminal-pale transition-colors hover:bg-terminal/20 focus-visible:outline focus-visible:outline-2 focus-visible:outline-terminal-bright"
               >
                 {game.status === 'READY' ? 'Start game' : game.status === 'GAME OVER' ? 'Play again' : 'Restart'}
               </button>
@@ -297,7 +297,7 @@ export default function SnakeGame() {
                 type="button"
                 onClick={togglePause}
                 disabled={game.status === 'READY' || game.status === 'GAME OVER'}
-                className="min-h-10 rounded-md border border-white/10 px-3 font-mono text-label uppercase tracking-[0.12em] text-white/70 transition-colors hover:border-white/25 hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-terminal-bright disabled:cursor-not-allowed disabled:opacity-35"
+                className="min-h-10 rounded-md border border-white/10 px-3 font-mono text-label uppercase tracking-label text-white/70 transition-colors hover:border-white/25 hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-terminal-bright disabled:cursor-not-allowed disabled:opacity-35"
               >
                 {game.status === 'PAUSED' ? 'Resume' : 'Pause'}
               </button>

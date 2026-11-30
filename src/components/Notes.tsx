@@ -24,12 +24,6 @@ export default function Notes() {
                 <div>
                   <div className="flex items-center justify-between">
                     <span className="label">Blog</span>
-                    <span className="flex items-center gap-2">
-                      <span aria-hidden className="h-1.5 w-1.5 rounded-full bg-accent animate-pulse-dot" />
-                      <span className="label text-accent-deep">
-                        {POSTS.length > 0 ? 'Published' : 'Drafting'}
-                      </span>
-                    </span>
                   </div>
                   <p className="mt-5 text-xl font-medium tracking-tightest">Read the notes</p>
                   <p className="mt-3 text-body leading-relaxed text-ink-muted">

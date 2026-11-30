@@ -52,12 +52,12 @@ export default function Contact() {
       <div
         aria-hidden
         className="pointer-events-none absolute -bottom-32 left-1/2 h-[380px] w-[560px] -translate-x-1/2 rounded-full opacity-[0.12] blur-3xl"
-        style={{ background: 'radial-gradient(circle, #D4541E 0%, transparent 70%)' }}
+        style={{ background: 'radial-gradient(circle, var(--color-accent) 0%, transparent 70%)' }}
       />
 
       <div className="container-page relative">
         <Reveal className="section-index">
-          <span className="tabular text-accent">{SECTION_NUMBERS.contact}</span>
+          <span className="tabular text-accent-soft">{SECTION_NUMBERS.contact}</span>
           <span className="text-white/55">{CONTACT.label}</span>
         </Reveal>
 
