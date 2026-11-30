@@ -1,8 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
-import { Link } from 'react-router-dom'
 import Reveal from './Reveal'
 import SectionHeading from './SectionHeading'
-import { PROJECTS, SECTION_NUMBERS, type Project } from '../data/content'
+import { PROJECTS, SECTION_COPY, SECTION_NUMBERS, type Project } from '../data/content'
 
 const linkClass =
   'group/link inline-flex min-h-8 items-center gap-1.5 py-1.5 text-sm font-medium text-accent-deep'
@@ -32,16 +31,6 @@ function ProjectLinks({ project }: { project: Project }) {
             ↗
           </span>
         </a>
-      ) : project.id === 'ebp' ? (
-        <Link
-          to="/#case-study"
-          className="group/link inline-flex min-h-8 items-center gap-1.5 py-1.5 text-sm font-medium text-ink"
-        >
-          Read the full case study
-          <span aria-hidden className="transition-transform duration-300 group-hover/link:translate-x-0.5">
-            ↑
-          </span>
-        </Link>
       ) : (
         <p className="text-sm text-ink-faint">In production.</p>
       )}
@@ -122,7 +111,7 @@ function ProjectRow({ project, defaultOpen, index }: { project: Project; default
           className="grid w-full grid-cols-[auto_1fr_auto] items-start gap-4 py-7 text-left transition-colors duration-300 hover:bg-paper-raised sm:gap-6 sm:py-8"
         >
           <span className="label tabular pt-1.5 text-ink-faint transition-colors group-hover:text-accent-deep">
-            {index + 1}
+            {String(index + 1).padStart(2, '0')}
           </span>
 
           <span className="min-w-0">
@@ -131,20 +120,20 @@ function ProjectRow({ project, defaultOpen, index }: { project: Project; default
                 {project.title}
               </span>
               {project.subtitle ? (
-                <span className="text-[15px] text-ink-muted">- {project.subtitle}</span>
+                <span className="text-body text-ink-muted">{project.subtitle}</span>
               ) : null}
             </span>
             <span className="label mt-2 block">
               {project.kind} · {project.status}
             </span>
             {project.aiAssisted ? (
-              <span className="label mt-2 block text-accent-deep">AI-assisted build</span>
+              <span className="label mt-2 block">AI-assisted build</span>
             ) : null}
             {project.fromScratch ? (
               <span className="label mt-2 block">Built from scratch</span>
             ) : null}
             {!open && project.problem ? (
-              <span className="mt-3 block max-w-2xl text-[15px] leading-relaxed text-ink-muted sm:hidden">
+              <span className="measure mt-3 block text-body leading-relaxed text-ink-muted">
                 {project.problem}
               </span>
             ) : null}
@@ -175,7 +164,7 @@ function ProjectRow({ project, defaultOpen, index }: { project: Project; default
                 {fields.map((field) => (
                   <div key={field.term} className="grid gap-1.5 sm:grid-cols-[150px_1fr] sm:gap-6">
                     <dt className="label pt-1">{field.term}</dt>
-                    <dd className="text-[15.5px] leading-relaxed text-ink-muted">{field.value}</dd>
+                    <dd className="measure text-body leading-relaxed text-ink-muted">{field.value}</dd>
                   </div>
                 ))}
               </dl>
@@ -210,22 +199,57 @@ function ProjectRow({ project, defaultOpen, index }: { project: Project; default
   )
 }
 
+/** The platform project is told in full by the case study section above, so it isn't repeated here. */
+const CASE_STUDY_PROJECT_ID = 'ebp'
+const INITIAL_COUNT = 4
+
 export default function Work() {
+  const [showAll, setShowAll] = useState(false)
+  const projects = PROJECTS.filter((project) => project.id !== CASE_STUDY_PROJECT_ID)
+  const first = projects.slice(0, INITIAL_COUNT)
+  const rest = projects.slice(INITIAL_COUNT)
+
   return (
     <section id="work" className="section border-t border-line" aria-labelledby="work-title">
       <div className="container-page">
         <SectionHeading
           index={SECTION_NUMBERS.work}
-          label="Selected work"
-          title={<span id="work-title">Things I have actually built and shipped.</span>}
-          intro="Some work that represent how I operate, a platform at scale, production mobile applications, and personal products I designed and shipped on my own."
+          label={SECTION_COPY.work.label}
+          title={<span id="work-title">{SECTION_COPY.work.title}</span>}
+          intro={SECTION_COPY.work.intro}
         />
 
-        <ul className="border-b border-line">
-          {PROJECTS.map((project, i) => (
-            <ProjectRow key={project.id} project={{ ...project }} index={i} defaultOpen={i === 0} />
+        <ul className={rest.length ? '' : 'border-b border-line'}>
+          {first.map((project, i) => (
+            <ProjectRow key={project.id} project={project} index={i} defaultOpen={false} />
           ))}
         </ul>
+
+        {rest.length ? (
+          <>
+            <ul id="more-projects" hidden={!showAll}>
+              {rest.map((project, i) => (
+                <ProjectRow
+                  key={project.id}
+                  project={project}
+                  index={INITIAL_COUNT + i}
+                  defaultOpen={false}
+                />
+              ))}
+            </ul>
+            <div className="border-t border-line pt-6">
+              <button
+                type="button"
+                onClick={() => setShowAll((v) => !v)}
+                aria-expanded={showAll}
+                aria-controls="more-projects"
+                className="btn-ghost"
+              >
+                {showAll ? 'Show fewer projects' : `Show ${rest.length} more projects`}
+              </button>
+            </div>
+          </>
+        ) : null}
       </div>
     </section>
   )

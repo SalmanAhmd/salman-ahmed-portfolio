@@ -1,7 +1,10 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link, useLocation } from 'react-router-dom'
-import { NAV_LINKS, PROFILE } from '../data/content'
+import { NAV_LINKS, PROFILE, SECTION_NUMBERS } from '../data/content'
 import { useActiveSection, useScrollProgress } from '../hooks'
+
+/** Matches Tailwind's lg breakpoint, where the inline nav replaces the menu. */
+const DESKTOP_MIN = 1024
 
 const NAV_IDS: string[] = [...NAV_LINKS.map((link) => link.id), 'github', 'contact']
 
@@ -35,10 +38,19 @@ export default function Nav() {
     return () => window.removeEventListener('keydown', onKey)
   }, [])
 
+  // The menu only exists below lg; close it if the viewport grows past that so
+  // the body scroll lock doesn't outlive a hidden dialog.
+  useEffect(() => {
+    const desktop = window.matchMedia(`(min-width: ${DESKTOP_MIN}px)`)
+    const onChange = () => desktop.matches && setOpen(false)
+    desktop.addEventListener('change', onChange)
+    return () => desktop.removeEventListener('change', onChange)
+  }, [])
+
   useEffect(() => {
     if (open) {
       menuRef.current?.querySelector('a')?.focus()
-    } else if (wasOpen.current && window.innerWidth < 768) {
+    } else if (wasOpen.current && window.innerWidth < DESKTOP_MIN) {
       toggleRef.current?.focus()
     }
     wasOpen.current = open
@@ -69,11 +81,11 @@ export default function Nav() {
         >
           <Link
             to="/#top"
-            className="group flex min-h-10 items-center gap-2.5 py-2 text-[15px] font-medium tracking-tight"
+            className="group flex min-h-10 items-center gap-2.5 whitespace-nowrap py-2 text-body font-medium tracking-tight"
           >
             <span
               aria-hidden
-              className="h-4 w-4 rounded-[5px] bg-ink transition-transform duration-500 ease-out-expo group-hover:rotate-90"
+              className="h-4 w-4 rounded-sm bg-ink transition-transform duration-500 ease-out-expo group-hover:rotate-90"
             />
             {PROFILE.name}
           </Link>
@@ -86,7 +98,7 @@ export default function Nav() {
                   <Link
                     to={`/#${link.id}`}
                     aria-current={isActive ? 'true' : undefined}
-                    className={`relative block px-3.5 py-2 text-[13.5px] transition-colors duration-200 ${
+                    className={`relative block px-3.5 py-2 text-ui transition-colors duration-200 ${
                       isActive ? 'text-ink' : 'text-ink-muted hover:text-ink'
                     }`}
                   >
@@ -104,13 +116,19 @@ export default function Nav() {
           </ul>
 
           <div className="flex items-center gap-2">
-            <a href={PROFILE.resume} download className="btn-ghost group hidden h-9 px-4 text-[13.5px] sm:inline-flex" target="_blank" rel="noreferrer">
+            <a href={PROFILE.resume} target="_blank" rel="noreferrer" className="btn-ghost group hidden h-9 px-3 text-ui min-[375px]:inline-flex sm:px-4">
               Resume
-              <span aria-hidden className="transition-transform duration-300 group-hover:-translate-y-0.5">
-                ↓
+              <span aria-hidden className="transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5">
+                ↗
               </span>
             </a>
-            <Link to="/#contact" className="btn-ghost group hidden h-9 px-4 text-[13.5px] sm:inline-flex">
+            <Link
+              to="/#contact"
+              aria-current={active === 'contact' ? 'true' : undefined}
+              className={`btn-ghost group hidden h-9 px-4 text-ui sm:inline-flex ${
+                active === 'contact' ? 'border-ink' : ''
+              }`}
+            >
               Let’s talk
               <span aria-hidden className="transition-transform duration-300 group-hover:translate-x-0.5">
                 →
@@ -123,7 +141,7 @@ export default function Nav() {
               aria-expanded={open}
               aria-controls="mobile-menu"
               aria-label={open ? 'Close menu' : 'Open menu'}
-              className="flex h-10 w-10 items-center justify-center rounded-full border border-line md:hidden"
+              className="flex h-10 w-10 items-center justify-center rounded-full border border-line lg:hidden"
             >
               <span className="relative block h-3 w-4">
                 <span
@@ -155,7 +173,7 @@ export default function Nav() {
           role="dialog"
           aria-modal="true"
           aria-label="Menu"
-          className="fixed inset-0 z-40 flex flex-col overflow-y-auto bg-paper pt-[var(--nav-h)] md:hidden"
+          className="fixed inset-0 z-40 flex flex-col overflow-y-auto bg-paper pt-[var(--nav-h)] lg:hidden"
         >
         <div className="container-page flex flex-1 flex-col justify-between pb-10 pt-8">
           <ul className="flex flex-col">
@@ -171,7 +189,7 @@ export default function Nav() {
                   className="flex items-baseline justify-between border-b border-line py-5 text-3xl font-medium tracking-tightest"
                 >
                   {link.label}
-                  <span className="label tabular">{String(i + 1).padStart(2, '0')}</span>
+                  <span className="label tabular">{SECTION_NUMBERS[link.section]}</span>
                 </Link>
               </li>
             ))}
@@ -181,14 +199,13 @@ export default function Nav() {
             >
               <a
                 href={PROFILE.resume}
-                download
-                onClick={() => setOpen(false)}
-                className="flex items-baseline justify-between border-b border-line py-5 text-3xl font-medium tracking-tightest text-accent"
                 target="_blank"
                 rel="noreferrer"
+                onClick={() => setOpen(false)}
+                className="flex items-baseline justify-between border-b border-line py-5 text-3xl font-medium tracking-tightest"
               >
                 Resume
-                <span aria-hidden>↓</span>
+                <span aria-hidden>↗</span>
               </a>
             </li>
             <li
@@ -207,9 +224,6 @@ export default function Nav() {
           </ul>
 
           <div className="flex flex-wrap gap-3">
-            <a href={PROFILE.resume} className="code-chip hover:border-ink" download target="_blank" rel="noreferrer">
-              Resume ↓
-            </a>
             <a href={PROFILE.github} className="code-chip hover:border-ink" target="_blank" rel="noreferrer">
               GitHub ↗
             </a>

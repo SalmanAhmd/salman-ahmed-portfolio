@@ -1,0 +1,330 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-30T12:00:00Z",
+  "title": "Design System: Salman Ahmed Ansari — Portfolio",
+  "extensions": {
+    "colorMeta": {
+      "accent": {
+        "role": "primary",
+        "displayName": "Kiln Orange",
+        "canonical": "#d4541e"
+      },
+      "accent-deep": {
+        "role": "primary",
+        "displayName": "Fired Clay",
+        "canonical": "#a63c12"
+      },
+      "accent-soft": {
+        "role": "primary",
+        "displayName": "Ember",
+        "canonical": "#e8703c"
+      },
+      "accent-tint": {
+        "role": "primary",
+        "displayName": "Clay Wash",
+        "canonical": "#fbede6"
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Press Ink",
+        "canonical": "#111110"
+      },
+      "ink-soft": {
+        "role": "neutral",
+        "displayName": "Soft Ink",
+        "canonical": "#1a1a18"
+      },
+      "ink-muted": {
+        "role": "neutral",
+        "displayName": "Graphite",
+        "canonical": "#55554f"
+      },
+      "ink-faint": {
+        "role": "neutral",
+        "displayName": "Pencil",
+        "canonical": "#6f6f67"
+      },
+      "paper": {
+        "role": "neutral",
+        "displayName": "Warm Paper",
+        "canonical": "#f7f7f4"
+      },
+      "paper-raised": {
+        "role": "neutral",
+        "displayName": "Bright Sheet",
+        "canonical": "#ffffff"
+      },
+      "paper-sunk": {
+        "role": "neutral",
+        "displayName": "Pressed Paper",
+        "canonical": "#efefea"
+      },
+      "line": {
+        "role": "neutral",
+        "displayName": "Hairline",
+        "canonical": "#e3e3dc"
+      },
+      "line-strong": {
+        "role": "neutral",
+        "displayName": "Rule",
+        "canonical": "#cfcfc6"
+      },
+      "line-dark": {
+        "role": "neutral",
+        "displayName": "Panel Rule",
+        "canonical": "#26262a"
+      },
+      "panel": {
+        "role": "neutral",
+        "displayName": "Instrument Black",
+        "canonical": "#0b0b0d"
+      },
+      "panel-raised": {
+        "role": "neutral",
+        "displayName": "Instrument Raised",
+        "canonical": "#131316"
+      },
+      "panel-wire": {
+        "role": "neutral",
+        "displayName": "Wire",
+        "canonical": "#2c2c33"
+      },
+      "panel-node": {
+        "role": "neutral",
+        "displayName": "Node",
+        "canonical": "#4a4a55"
+      },
+      "panel-caption": {
+        "role": "neutral",
+        "displayName": "Caption Grey",
+        "canonical": "#82828c"
+      },
+      "terminal": {
+        "role": "tertiary",
+        "displayName": "Phosphor",
+        "canonical": "oklch(76.5% 0.177 163.223)"
+      },
+      "terminal-bright": {
+        "role": "tertiary",
+        "displayName": "Bright Phosphor",
+        "canonical": "oklch(84.5% 0.143 164.978)"
+      },
+      "terminal-pale": {
+        "role": "tertiary",
+        "displayName": "Pale Phosphor",
+        "canonical": "oklch(90.5% 0.093 164.15)"
+      },
+      "terminal-dim": {
+        "role": "tertiary",
+        "displayName": "Dim Phosphor",
+        "canonical": "oklch(69.6% 0.17 162.48)"
+      },
+      "terminal-bg": {
+        "role": "tertiary",
+        "displayName": "CRT Black",
+        "canonical": "#101113"
+      },
+      "alert": {
+        "role": "tertiary",
+        "displayName": "Fault Red",
+        "canonical": "oklch(71.2% 0.194 13.428)"
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Hero headline only."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Section titles."
+      },
+      "accent-italic": {
+        "displayName": "Accent Italic",
+        "purpose": "One emphasized word per headline, in accent."
+      },
+      "body-lg": {
+        "displayName": "Body Large",
+        "purpose": "Section intros in Graphite."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Cards, lists, timeline entries."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Mono uppercase eyebrows, metadata, figure captions."
+      },
+      "display-mobile": {
+        "displayName": "Display (mobile)",
+        "purpose": "Hero headline below sm."
+      },
+      "headline-mobile": {
+        "displayName": "Headline (mobile)",
+        "purpose": "Section titles below sm."
+      },
+      "quote": {
+        "displayName": "Quote",
+        "purpose": "The single serif pull quote."
+      },
+      "lead": {
+        "displayName": "Lead",
+        "purpose": "Standalone intro paragraphs."
+      },
+      "small": {
+        "displayName": "Small",
+        "purpose": "Secondary card copy."
+      },
+      "ui": {
+        "displayName": "UI",
+        "purpose": "Nav links and compact buttons."
+      },
+      "mono-link": {
+        "displayName": "Mono link",
+        "purpose": "Back links and footer links (.link-mono)."
+      }
+    },
+    "shadows": [
+      {
+        "name": "float-soft",
+        "value": "0 18px 50px -32px rgba(17,17,16,0.45)",
+        "purpose": "Lifts the hero visual slightly off the page."
+      },
+      {
+        "name": "float-panel",
+        "value": "0 24px 70px -38px rgba(0,0,0,0.65)",
+        "purpose": "Under dark instrument panels."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-out-expo",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "All UI transitions and reveals."
+      },
+      {
+        "name": "reveal",
+        "value": "opacity + translateY(18px), 800ms ease-out-expo",
+        "purpose": "Section entrance via <Reveal>."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "xs",
+        "value": "460px"
+      },
+      {
+        "name": "sm",
+        "value": "640px"
+      },
+      {
+        "name": "md",
+        "value": "768px"
+      },
+      {
+        "name": "lg",
+        "value": "1024px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Solid Button",
+      "kind": "button",
+      "refersTo": "button-solid",
+      "description": "Primary action: ink pill.",
+      "html": "<a class=\"ds-btn-solid\" href=\"#\">Get in touch <span>→</span></a>",
+      "css": ".ds-btn-solid{display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 24px;border-radius:9999px;background:#111110;color:#f7f7f4;font:500 14px/1 'Inter Variable',Inter,sans-serif;text-decoration:none;transition:background .3s cubic-bezier(.16,1,.3,1)}.ds-btn-solid span{transition:transform .3s}.ds-btn-solid:hover{background:#1a1a18}.ds-btn-solid:hover span{transform:translateX(2px)}.ds-btn-solid:focus-visible{outline:2px solid #d4541e;outline-offset:3px}"
+    },
+    {
+      "name": "Ghost Button",
+      "kind": "button",
+      "refersTo": "button-ghost",
+      "description": "Secondary action: outlined pill.",
+      "html": "<a class=\"ds-btn-ghost\" href=\"#\">Resume <span>↓</span></a>",
+      "css": ".ds-btn-ghost{display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 24px;border-radius:9999px;border:1px solid #cfcfc6;background:transparent;color:#111110;font:500 14px/1 'Inter Variable',Inter,sans-serif;text-decoration:none;transition:all .3s cubic-bezier(.16,1,.3,1)}.ds-btn-ghost span{transition:transform .3s}.ds-btn-ghost:hover{border-color:#111110;background:rgba(17,17,16,.04)}.ds-btn-ghost:hover span{transform:translateY(-2px)}.ds-btn-ghost:focus-visible{outline:2px solid #d4541e;outline-offset:3px}"
+    },
+    {
+      "name": "Section Eyebrow",
+      "kind": "custom",
+      "description": "Numbered mono label with a hairline to the edge.",
+      "html": "<div class=\"ds-eyebrow\"><span class=\"ds-eyebrow-n\">03</span><span>Selected work</span></div>",
+      "css": ".ds-eyebrow{display:flex;align-items:center;gap:12px;font:400 11px/1 'JetBrains Mono',monospace;text-transform:uppercase;letter-spacing:.14em;color:#6f6f67}.ds-eyebrow::after{content:'';flex:1;height:1px;background:#e3e3dc}.ds-eyebrow-n{color:#a63c12;font-variant-numeric:tabular-nums}"
+    },
+    {
+      "name": "Card",
+      "kind": "card",
+      "refersTo": "card",
+      "description": "Raised sheet with hairline border.",
+      "html": "<div class=\"ds-card\"><div class=\"ds-card-label\">Project</div><div class=\"ds-card-title\">LinkCraft</div><p>QR code generator and URL shortener.</p></div>",
+      "css": ".ds-card{background:#fff;border:1px solid #e3e3dc;border-radius:12px;padding:24px;font:400 15px/1.6 'Inter Variable',Inter,sans-serif;color:#55554f;transition:border-color .3s}.ds-card:hover{border-color:#cfcfc6}.ds-card-label{font:400 11px/1 'JetBrains Mono',monospace;text-transform:uppercase;letter-spacing:.14em;color:#6f6f67;margin-bottom:12px}.ds-card-title{font-weight:500;font-size:20px;letter-spacing:-.02em;color:#111110}"
+    },
+    {
+      "name": "Code Chip",
+      "kind": "chip",
+      "refersTo": "code-chip",
+      "description": "Stack and tech tag.",
+      "html": "<span class=\"ds-chip\">TypeScript</span>",
+      "css": ".ds-chip{display:inline-block;background:#efefea;border:1px solid #e3e3dc;border-radius:6px;padding:4px 8px;font:400 11px/1.2 'JetBrains Mono',monospace;color:#55554f}"
+    },
+    {
+      "name": "Instrument Panel",
+      "kind": "custom",
+      "refersTo": "panel",
+      "description": "Dark diagram surface with a figure caption.",
+      "html": "<div class=\"ds-panel\"><div class=\"ds-panel-cap\"><i></i>fig. 01 — application topology</div><div class=\"ds-panel-row\">Application Shell <span>composition root</span></div></div>",
+      "css": ".ds-panel{background:#0b0b0d;border:1px solid #26262a;border-radius:16px;padding:20px;color:#f7f7f4;font:400 14px/1.5 'Inter Variable',Inter,sans-serif;box-shadow:0 24px 70px -38px rgba(0,0,0,.65)}.ds-panel-cap{display:flex;align-items:center;gap:8px;font:400 11px/1 'JetBrains Mono',monospace;text-transform:uppercase;letter-spacing:.14em;color:#8a8a82;margin-bottom:16px}.ds-panel-cap i{width:6px;height:6px;border-radius:50%;background:#e8703c}.ds-panel-row{display:flex;justify-content:space-between;padding:12px;border:1px solid #26262a;border-radius:8px;background:#131316}.ds-panel-row span{font:400 11px 'JetBrains Mono',monospace;color:#e8703c}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Annotated Blueprint",
+    "overview": "The site reads like a well-made technical monograph: a warm off-white page, near-black ink, hairline rules, and figures labelled the way an engineer labels a diagram. Architecture is shown, not just described. Craft shows in restraint: tight display tracking, one serif italic word per headline, and motion that settles in rather than performs.",
+    "keyCharacteristics": [
+      "Paper-and-ink neutrals with a single warm accent.",
+      "Inter for structure, Instrument Serif italic for a single emphasized word, JetBrains Mono for labels and metadata.",
+      "Numbered sections with a mono eyebrow and a hairline rule running to the edge.",
+      "Dark panel surfaces as instrument moments inside the light page.",
+      "Flat surfaces separated by hairlines; shadows are rare and soft."
+    ],
+    "rules": [
+      {
+        "name": "The One Signal Rule",
+        "body": "Kiln Orange appears on a small fraction of any screen. If two orange things compete in one viewport, one of them is wrong.",
+        "section": "colors"
+      },
+      {
+        "name": "The Small-Accent Rule",
+        "body": "Accent text under 18px uses Fired Clay (accent-deep), never Kiln Orange. White text on Kiln Orange is 4.1:1 and fails AA for body sizes: use ink text or Fired Clay as the fill.",
+        "section": "colors"
+      },
+      {
+        "name": "The One Italic Rule",
+        "body": "A headline gets at most one Instrument Serif italic word, in accent. It is emphasis, never a second display face.",
+        "section": "typography"
+      },
+      {
+        "name": "The Readable Floor Rule",
+        "body": "Functional text (read times, captions, stat labels, CTA hints) stays at 11px or above. Nothing ships below 11px.",
+        "section": "typography"
+      },
+      {
+        "name": "The Hairline-First Rule",
+        "body": "Separate with a 1px Hairline before reaching for a shadow or a fill.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do use the @theme tokens (ink, paper, line, panel, accent families) for every color.",
+      "Do wrap new sections in <Reveal> and lead them with the Section Eyebrow.",
+      "Do keep motion on the expo-out curve and respect prefers-reduced-motion.",
+      "Do caption diagrams like figures (fig. NN — description) in mono labels."
+    ],
+    "donts": [
+      "Don't add arbitrary hex values or new accent hues.",
+      "Don't put white text on Kiln Orange at body sizes, or use Kiln Orange for text under 18px.",
+      "Don't set functional text below 11px.",
+      "Don't use more than one serif italic word per headline.",
+      "Don't add resting shadows to cards; use a Hairline border."
+    ]
+  }
+}

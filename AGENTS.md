@@ -17,7 +17,7 @@ npm run lint       # oxlint src (config: .oxlintrc.json)
 
 ## Architecture
 
-React 19 + TypeScript + Tailwind app using `BrowserRouter`, prerendered to static HTML at build time. Routes in `src/App.tsx`: `/` (Home, eager), `/blog`, `/blog/:slug`, `/play`, and a `*` NotFound (all `React.lazy`). Home sections (`about`, `work`, `experience`, `engineering`, `notes`, `contact`) are reached with links like `<Link to="/#work">`; `ScrollManager` in `App.tsx` scrolls to the element whose `id` matches the hash.
+React 19 + TypeScript + Tailwind app using `BrowserRouter`, prerendered to static HTML at build time. Routes in `src/App.tsx`: `/` (Home, eager), `/blog`, `/blog/:slug`, `/play`, and a `*` NotFound (all `React.lazy`). Home sections (in page order: `case-study`, `experience`, `work`, `about`, `github`, `engineering`, `notes`, `contact`) are reached with links like `<Link to="/#work">`; `ScrollManager` in `App.tsx` scrolls to the element whose `id` matches the hash.
 
 Prerendering:
 - `src/entry-server.tsx` renders a route with `StaticRouter`; `scripts/prerender.mjs` writes `dist/<route>/index.html`, `dist/404.html` and `dist/sitemap.xml`.
@@ -35,3 +35,9 @@ All site content (bio, journey, experience, projects, blog posts, stack) lives i
 - Styling is Tailwind CSS v4 via `@tailwindcss/vite`. There is no `tailwind.config.js` or PostCSS config — theme tokens, keyframes and animations are defined in the `@theme` block of `src/index.css`.
 - Typography: Inter Variable (sans), Instrument Serif (serif), JetBrains Mono (mono), self-hosted via `@fontsource` imports in `src/main.tsx`.
 - Reveal animations: wrap sections in `<Reveal>` from `./components/Reveal`. Hidden-before-reveal styles are scoped to `.js` (set by an inline script in `index.html`), so prerendered content stays visible without JS.
+
+## Design work
+
+- Design context lives in `PRODUCT.md` (audience, positioning, constraints) and `DESIGN.md` (visual system; sidecar in `.impeccable/design.json`). Read them before UI changes.
+- The Impeccable skill is installed in `.claude/skills/impeccable`; use `/impeccable <command>` (`audit`, `critique`, `polish`, `typeset`, `layout`, …) for design work.
+- Full detector scan: `npm run build && npx impeccable detect dist/` (scanning `src/` only runs the regex rules).

@@ -1,6 +1,7 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
+import { useLocation } from 'react-router-dom'
 import Reveal from './Reveal'
-import { CASE_CHALLENGES, CASE_LAYERS, CASE_METRICS, SECTION_NUMBERS } from '../data/content'
+import { CASE_CHALLENGES, CASE_LAYERS, CASE_METRICS, CASE_STUDY, SECTION_NUMBERS } from '../data/content'
 import { useCounter, useInView } from '../hooks'
 
 function Metric({
@@ -24,55 +25,66 @@ function Metric({
         <span className="tabular text-4xl font-medium tracking-tightest text-white sm:text-5xl">
           {count}
         </span>
-        <span className="text-2xl font-medium text-accent sm:text-3xl">{suffix}</span>
+        <span className="text-2xl font-medium text-white/55 sm:text-3xl">{suffix}</span>
       </div>
       <p className="label mt-2 text-white/70">{label}</p>
-      <p className="mt-3 text-[13.5px] leading-relaxed text-white/60">{meaning}</p>
+      <p className="mt-3 text-ui leading-relaxed text-white/60">{meaning}</p>
     </div>
   )
+}
+
+function layerIndexFromHash(hash: string): number {
+  return CASE_LAYERS.findIndex((item) => `#layer-${item.id}` === hash)
 }
 
 export default function CaseStudy() {
   const [metricsRef, metricsInView] = useInView<HTMLDivElement>()
   const [activeLayer, setActiveLayer] = useState(1)
+  const { hash } = useLocation()
+  const [seenHash, setSeenHash] = useState(hash)
+
+  // Hero figure links arrive as /#layer-<id> and select that layer. In-page
+  // clicks change the hash after hydration and are handled during render.
+  if (hash !== seenHash) {
+    setSeenHash(hash)
+    const index = layerIndexFromHash(hash)
+    if (index >= 0) setActiveLayer(index)
+  }
+
+  // A full page load with a layer hash: select it after hydration so the
+  // prerendered markup still matches the first client render.
+  useEffect(() => {
+    const index = layerIndexFromHash(window.location.hash)
+    if (index < 0) return
+    const frame = requestAnimationFrame(() => setActiveLayer(index))
+    return () => cancelAnimationFrame(frame)
+  }, [])
 
   const layer = CASE_LAYERS[activeLayer]
 
   return (
     <section id="case-study" className="section relative bg-panel text-white" aria-labelledby="case-title">
-      <div
-        aria-hidden
-        className="pointer-events-none absolute inset-0 opacity-[0.35]"
-        style={{
-          backgroundImage:
-            'linear-gradient(to right, rgba(255,255,255,0.03) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,0.03) 1px, transparent 1px)',
-          backgroundSize: '84px 84px',
-        }}
-      />
+      <div aria-hidden className="grid-bg-dark pointer-events-none absolute inset-0 opacity-[0.35] [background-size:84px_84px]" />
 
       <div className="container-page relative">
         <header className="mb-14 sm:mb-20">
           <Reveal className="section-index">
-            <span className="tabular text-accent">{SECTION_NUMBERS.caseStudy}</span>
-            <span className="text-white/60">Signature case study</span>
+            <span className="tabular text-accent-soft">{SECTION_NUMBERS.caseStudy}</span>
+            <span className="text-white/60">{CASE_STUDY.label}</span>
           </Reveal>
 
           <Reveal delay={80}>
-            <p className="label mt-6 text-white/60">FynTune Solution Private Limited · InsurTech platform</p>
-            <h2 id="case-title" className="headline-xl mt-4 max-w-[14ch]">
-              Employee Benefit Platform
+            <h2 id="case-title" className="headline-xl mt-6 max-w-[14ch]">
+              {CASE_STUDY.title}
             </h2>
             <p className="mt-6 max-w-2xl text-lg leading-relaxed text-white/60 sm:text-xl">
-              Designing and scaling a multi-tenant employee benefits platform.
+              {CASE_STUDY.lead}
             </p>
           </Reveal>
 
           <Reveal delay={140}>
-            <p className="mt-8 max-w-3xl text-[15px] leading-relaxed text-white/60">
-              One React application serving many insurance organizations their products, branding,
-              permissions and rules without forking the codebase. The scale numbers below are only
-              interesting because of what they force architecturally: every one of them changes how
-              you load, split and structure a frontend.
+            <p className="measure mt-8 text-body leading-relaxed text-white/60">
+              {CASE_STUDY.intro}
             </p>
           </Reveal>
         </header>
@@ -89,14 +101,14 @@ export default function CaseStudy() {
         <div className="mt-20 grid gap-10 lg:mt-28 lg:grid-cols-12 lg:gap-14">
           <div className="lg:col-span-6">
             <Reveal>
-              <p className="label mb-6 text-white/60">Architecture · hover a layer</p>
+              <p className="label mb-6 text-white/60">Architecture · select a layer</p>
             </Reveal>
 
             <ul className="space-y-2">
               {CASE_LAYERS.map((item, i) => {
                 const isActive = i === activeLayer
                 return (
-                  <Reveal as="li" key={item.id} delay={i * 50}>
+                  <Reveal as="li" key={item.id} delay={i * 50} id={`layer-${item.id}`}>
                     <button
                       type="button"
                       onMouseEnter={() => setActiveLayer(i)}
@@ -116,17 +128,17 @@ export default function CaseStudy() {
                         }`}
                       />
                       <span className="flex-1">
-                        <span className="block text-[15px] font-medium tracking-tight text-white sm:text-base">
+                        <span className="block text-body font-medium tracking-tight text-white sm:text-base">
                           {item.title}
                         </span>
                       </span>
-                      <span className="font-mono text-[10px] uppercase tracking-label text-white/55">
+                      <span className="label text-white/55">
                         {item.meta}
                       </span>
                       <span
                         aria-hidden
-                        className={`font-mono text-[11px] transition-colors duration-300 ${
-                          isActive ? 'text-accent' : 'text-white/55'
+                        className={`font-mono text-label transition-colors duration-300 ${
+                          isActive ? 'text-accent-soft' : 'text-white/55'
                         }`}
                       >
                         {`0${i + 1}`}
@@ -159,7 +171,7 @@ export default function CaseStudy() {
                 >
                   <div className="flex items-center justify-between">
                     <span className="label text-white/55">Layer detail</span>
-                    <span className="label tabular text-accent">
+                    <span className="label tabular text-accent-soft">
                       {`0${activeLayer + 1} / 0${CASE_LAYERS.length}`}
                     </span>
                   </div>
@@ -167,7 +179,7 @@ export default function CaseStudy() {
                     {layer.title}
                   </h3>
                   <div className="mt-4 h-px w-10 bg-accent" aria-hidden />
-                  <p className="mt-5 text-[15px] leading-relaxed text-white/60 sm:text-base">
+                  <p className="mt-5 text-body leading-relaxed text-white/60 sm:text-base">
                     {layer.detail}
                   </p>
                 </div>
@@ -175,11 +187,11 @@ export default function CaseStudy() {
 
               <Reveal delay={180}>
                 <div className="mt-6 flex flex-wrap gap-2">
-                  {['Multi-tenant', 'React', 'Vite', 'Lazy loading', 'Code review', 'Testing'].map(
+                  {CASE_STUDY.stack.map(
                     (chip) => (
                       <span
                         key={chip}
-                        className="rounded-md border border-line-dark px-2.5 py-1 font-mono text-[11px] text-white/60"
+                        className="rounded-md border border-line-dark px-2.5 py-1 font-mono text-label text-white/60"
                       >
                         {chip}
                       </span>
@@ -202,14 +214,14 @@ export default function CaseStudy() {
               <Reveal as="li" key={item.title} delay={(i % 2) * 70} className="group">
                 <div className="h-full border-t border-line-dark py-6 transition-colors duration-300 hover:border-accent/50">
                   <div className="flex items-start gap-4">
-                    <span className="label tabular pt-1 text-white/55 transition-colors group-hover:text-accent">
+                    <span className="label tabular pt-1 text-white/55 transition-colors group-hover:text-accent-soft">
                       {String(i + 1).padStart(2, '0')}
                     </span>
                     <div>
-                      <h3 className="text-[17px] font-medium tracking-tight text-white">
+                      <h3 className="text-lead font-medium tracking-tight text-white">
                         {item.title}
                       </h3>
-                      <p className="mt-2.5 text-[14.5px] leading-relaxed text-white/60">
+                      <p className="mt-2.5 text-small leading-relaxed text-white/60">
                         {item.body}
                       </p>
                     </div>

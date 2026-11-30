@@ -1,0 +1,24 @@
+{
+  "detector": {
+    "ignoreRules": [
+      "cramped-padding",
+      "kicker-above-heading",
+      "italic-serif-display"
+    ],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "overused-font",
+        "value": "inter",
+        "createdAt": "2026-11-30T17:52:22.720Z",
+        "reason": "Incumbent sans; deliberate pairing with Instrument Serif and JetBrains Mono"
+      },
+      {
+        "rule": "overused-font",
+        "value": "instrument serif",
+        "createdAt": "2026-11-30T17:52:23.067Z",
+        "reason": "Used only for one italic emphasis word and the pull quote"
+      }
+    ]
+  }
+}

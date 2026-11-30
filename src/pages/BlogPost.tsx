@@ -30,7 +30,7 @@ export default function BlogPost() {
           <Reveal delay={240}>
             <Link
               to="/blog"
-              className="link-underline mt-10 inline-flex min-h-8 items-center gap-1.5 py-1.5 font-mono text-[11.5px] uppercase tracking-label text-ink-muted hover:text-ink"
+              className="link-underline link-mono mt-10"
             >
               <span aria-hidden>←</span> All notes
             </Link>
@@ -46,7 +46,7 @@ export default function BlogPost() {
         <Reveal>
           <Link
             to="/blog"
-            className="link-underline inline-flex min-h-8 items-center gap-1.5 py-1.5 font-mono text-[11.5px] uppercase tracking-label text-ink-muted hover:text-ink"
+            className="link-underline link-mono"
           >
             <span aria-hidden>←</span> All notes
           </Link>
@@ -79,7 +79,7 @@ export default function BlogPost() {
           <div className="max-w-2xl space-y-6">
             {post.body.map((paragraph, i) => (
               <Reveal key={i} delay={Math.min(i * 60, 240)}>
-                <p className="text-[17px] leading-relaxed text-ink-muted">{paragraph}</p>
+                <p className="text-lead leading-relaxed text-ink-muted">{paragraph}</p>
               </Reveal>
             ))}
           </div>
@@ -88,14 +88,14 @@ export default function BlogPost() {
         <div className="mt-14 flex flex-wrap items-center gap-x-6 gap-y-3 border-t border-line pt-8">
           <Link
             to="/blog"
-            className="link-underline inline-flex min-h-8 items-center gap-1.5 py-1.5 font-mono text-[11.5px] uppercase tracking-label text-ink-muted hover:text-ink"
+            className="link-underline link-mono"
           >
             <span aria-hidden>←</span> All notes
           </Link>
           <span aria-hidden className="hidden h-3 w-px bg-line-strong sm:block" />
           <Link
             to="/#contact"
-            className="link-underline inline-flex min-h-8 items-center gap-1.5 py-1.5 font-mono text-[11.5px] uppercase tracking-label text-ink-muted hover:text-ink"
+            className="link-underline link-mono"
           >
             Get in touch <span aria-hidden>→</span>
           </Link>

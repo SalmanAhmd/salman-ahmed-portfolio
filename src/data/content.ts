@@ -5,19 +5,23 @@ export const BUILD_DATE = new Date(__BUILD_DATE__)
 
 const CAREER_START = new Date(2020, 5, 1) // June 2020, joined FynTune
 
-function fullYearsSince(start: Date, now: Date): number {
-  const years = now.getFullYear() - start.getFullYear()
-  const beforeAnniversary =
-    now.getMonth() < start.getMonth() ||
-    (now.getMonth() === start.getMonth() && now.getDate() < start.getDate())
-  return beforeAnniversary ? years - 1 : years
+/** Completed half-years between two dates, e.g. June 2020 → December 2026 is 6.5. */
+function halfYearsSince(start: Date, now: Date): number {
+  const months =
+    (now.getFullYear() - start.getFullYear()) * 12 +
+    (now.getMonth() - start.getMonth()) -
+    (now.getDate() < start.getDate() ? 1 : 0)
+  return Math.floor(Math.max(0, months) / 6) / 2
 }
+
+/** Career length at build time, as shown on the site: "6.5", then "7" from June 2027. */
+export const CAREER_YEARS = halfYearsSince(CAREER_START, BUILD_DATE)
 
 export const PROFILE = {
   name: 'Salman Ahmed Ansari',
   role: 'Sr. Lead Engineer, Frontend',
   location: 'Mumbai, Maharashtra, India',
-  experience: `${fullYearsSince(CAREER_START, BUILD_DATE)}+ years building production software`,
+  experience: `${CAREER_YEARS}+ years building production software`,
   email: 'developer.salmanahmed@gmail.com',
   github: 'https://github.com/SalmanAhmd',
   linkedin: 'https://www.linkedin.com/in/ansari-salman',
@@ -28,42 +32,157 @@ export const PROFILE = {
 
 /** Section numbers shown in each section's eyebrow label, in page order. */
 export const SECTION_NUMBERS = {
-  about: '01',
-  caseStudy: '02',
+  caseStudy: '01',
+  experience: '02',
   work: '03',
-  journey: '04',
-  experience: '05',
-  github: '06',
-  engineering: '07',
-  method: '08',
-  focus: '09',
-  notes: '10',
-  contact: '11',
+  about: '04',
+  github: '05',
+  engineering: '06',
+  notes: '07',
+  contact: '08',
 } as const
 
+/** Primary nav, in page order. `section` keys into SECTION_NUMBERS for the mobile menu. */
 export const NAV_LINKS = [
-  { id: 'about', label: 'About' },
-  { id: 'work', label: 'Work' },
-  { id: 'experience', label: 'Experience' },
-  { id: 'engineering', label: 'Engineering' },
-  { id: 'notes', label: 'Notes' },
-] as const
+  { id: 'case-study', label: 'Case study', section: 'caseStudy' },
+  { id: 'experience', label: 'Experience', section: 'experience' },
+  { id: 'work', label: 'Work', section: 'work' },
+  { id: 'about', label: 'About', section: 'about' },
+  { id: 'notes', label: 'Notes', section: 'notes' },
+] as const satisfies readonly { id: string; label: string; section: keyof typeof SECTION_NUMBERS }[]
 
 /* ------------------------------------------------------------------ */
-/* Hero architecture visual                                            */
+/* Hero                                                                */
 /* ------------------------------------------------------------------ */
 
-export const HERO_LAYERS = [
-  { id: 'react', label: 'React', meta: 'runtime', depth: 0.9 },
-  { id: 'arch', label: 'Application Architecture', meta: 'structure', depth: 0.65 },
-  { id: 'modules', label: 'Modules', meta: '300+ feature units', depth: 0.42 },
-  { id: 'state', label: 'State / API / Permissions', meta: 'contract layer', depth: 0.22 },
-  { id: 'users', label: 'Users', meta: '9M+ users', depth: 0.08 },
-] as const
+export const HERO = {
+  /** Rendered one per line; the last line ends with the italic emphasis word. */
+  headlineLines: ['Twelve insurers.', '9M+ users.', 'One'],
+  emphasis: 'frontend',
+  intro:
+    'a senior lead frontend engineer in Mumbai, focused on React, React Native, JavaScript and frontend architecture.',
+  primaryCta: 'View the case study',
+  contactCta: 'Get in touch',
+  focusLine: 'React · React Native · Architecture',
+} as const
+
+/* ------------------------------------------------------------------ */
+/* Section headings                                                    */
+/* ------------------------------------------------------------------ */
+
+/** Eyebrow label, headline and optional intro for each light Home section. */
+export const SECTION_COPY = {
+  experience: {
+    label: 'Experience',
+    title: 'Where the depth was built.',
+    intro:
+      'At FynTune I’ve worked on the same hard problem for years: a benefits platform that keeps growing in tenants, rules and surface area. The work naturally moved from writing features to deciding how features get written.',
+  },
+  work: {
+    label: 'Selected work',
+    title: 'Things I have actually built and shipped.',
+    intro:
+      'Work that shows how I operate: production mobile applications and personal products I designed and shipped on my own.',
+  },
+  about: {
+    label: 'About',
+    title: 'I enjoy the part of frontend where the problem is',
+    emphasis: 'structural',
+  },
+  engineering: {
+    label: 'Engineering stack',
+    title: 'The instruments, honestly labeled.',
+    intro:
+      'No bars, no percentages. Just the tools I work with daily, with a note on where each one earns its place.',
+  },
+  notes: {
+    label: 'Notes',
+    title: 'Writing, when it’s worth writing.',
+    intro:
+      'Short pieces on the things I keep re-explaining to teams: architecture decisions, performance trade-offs and lessons from a codebase that got big.',
+  },
+} as const
+
+/* ------------------------------------------------------------------ */
+/* About                                                               */
+/* ------------------------------------------------------------------ */
+
+export const ABOUT = {
+  bio: [
+    `I joined ${PROFILE.company} in 2020 as a founding frontend engineer and helped build a digital employee-benefits and insurance platform from the ground up. Over the years, I’ve worked across product delivery, frontend architecture, mobile engineering, and engineering leadership for enterprise InsurTech products.`,
+    'My focus is on building large-scale, multi-tenant platforms that remain maintainable as team size, product scope, and business rules grow. I care about architecture, product clarity, performance, and creating systems that teams can extend without creating accidental complexity.',
+  ],
+  quote: '“Complexity should live in the architecture, not in the developer’s head.”',
+  facts: [
+    ['Focus', 'React · React Native'],
+    ['Domain', 'InsurTech platforms'],
+  ],
+  principles: [
+    {
+      title: 'Complexity belongs in the architecture',
+      body: 'Not in the developer’s head, not in a wiki page, not in a Slack thread. If a system only works when the right person is in the room, the design is unfinished.',
+    },
+    {
+      title: 'Performance is a product decision',
+      body: 'Bundle size, render cost and route weight shape whether people trust the product. They are engineering work with product consequences.',
+    },
+    {
+      title: 'Reuse has to be earned',
+      body: 'Shared components and modules exist to remove real duplication. Abstraction that doesn’t pay for itself is just indirection.',
+    },
+    {
+      title: 'Constraints come first',
+      body: 'Team shape, data shape, deadlines and the existing system decide what “good” looks like. Architecture is choosing where complexity is allowed to live.',
+    },
+    {
+      title: 'Accessibility is part of done',
+      body: 'Keyboard paths, focus, semantics and contrast are not a final pass. They are how the interface is built in the first place.',
+    },
+    {
+      title: 'Product thinking, not ticket thinking',
+      body: 'The best frontend work happens with backend, product and design in the same conversation, before the implementation, not after it.',
+    },
+  ],
+} as const
+
+/* ------------------------------------------------------------------ */
+/* Contact                                                             */
+/* ------------------------------------------------------------------ */
+
+export const CONTACT = {
+  label: 'Contact',
+  title: 'Hiring for a senior frontend lead?',
+  intro:
+    'I’m actively looking for senior and lead frontend engineering roles, remote or in Mumbai. If you’re building a product where frontend architecture matters, I’d like to hear about it.',
+  emailCta: 'Email me',
+  resumeCta: 'View resume',
+  copyEmail: 'Copy',
+  copiedEmail: 'Copied',
+  copyFailed: 'Copy failed: select the address',
+} as const
+
+/* ------------------------------------------------------------------ */
+/* Hero figure                                                         */
+/* ------------------------------------------------------------------ */
+
+/** The hero figure draws CASE_LAYERS; these are its caption and hint. */
+export const HERO_FIGURE = {
+  caption: 'fig. 01 — one platform, six layers',
+  hint: 'Select a layer to see how it works',
+} as const
 
 /* ------------------------------------------------------------------ */
 /* Case study                                                          */
 /* ------------------------------------------------------------------ */
+
+export const CASE_STUDY = {
+  label: 'Signature case study',
+  title: 'Employee Benefit Platform',
+  lead: 'Designing and scaling a multi-tenant employee benefits platform at FynTune.',
+  intro:
+    'One React application serving many insurance organizations their products, branding, permissions and rules without forking the codebase. The scale numbers below are only interesting because of what they force architecturally: every one of them changes how you load, split and structure a frontend.',
+  stack: ['Multi-tenant', 'React', 'Vite', 'Lazy loading', 'Code review', 'Testing'],
+} as const
 
 export const CASE_METRICS = [
   {
@@ -180,6 +299,13 @@ export const CASE_CHALLENGES = [
   },
 ] as const
 
+/** Role progression at FynTune, shown on the Experience card. Facts mirror JOURNEY. */
+export const CAREER_LADDER = [
+  { year: '2020', role: 'Founding frontend engineer', note: 'One of three engineers' },
+  { year: '2023', role: 'Senior ReactJS Developer', note: 'Promoted' },
+  { year: '2026', role: 'Sr. Lead Engineer, Frontend', note: 'Promoted, leads a team of nine' },
+] as const
+
 /* ------------------------------------------------------------------ */
 /* Journey                                                             */
 /* ------------------------------------------------------------------ */
@@ -256,24 +382,20 @@ export const JOURNEY = [
 /* Experience                                                          */
 /* ------------------------------------------------------------------ */
 
+/** Role, scope, leadership and delivery breadth. Architecture work is told once, in CASE_CHALLENGES. */
 export const EXPERIENCE_POINTS = [
   'Lead frontend engineering for a multi-tenant InsurTech platform serving 9M+ users across brokers, insurers, employers and employees.',
   'Own frontend architecture, technical strategy, engineering standards and delivery for 300+ business modules and 500+ routes spanning 12 insurance organizations.',
   'Manage and mentor a team of 9 React engineers (sprint planning, technical design, code quality, release management) and interview and hire frontend engineers.',
   'Partner with product leaders and enterprise clients (CEOs, CTOs and department heads) to turn complex insurance workflows into configurable solutions, owning delivery, production support and incident resolution.',
-  'Separated broker and insurer applications into independent repositories along defined architectural boundaries, opening a path to onboard insurers directly.',
-  'Evolved the configuration-driven multi-tenant architecture so new brokers and insurers onboard with minimal custom development.',
-  'Led modernization: React 16 → 18, CRA → Vite, Vite 6 → 8 (about 10-second builds, initial output 16MB → 6MB), and React Hook Form v5 → v7 behind an adapter.',
-  'Ran a repo-wide dead-code, duplication and dependency audit with jscpd, unimported and knip (OpenCode-assisted), removing ~513 files and 83.6k lines.',
   'Delivered 180+ business modules across RFQ and plan management, E-Cashless claims, TPA portals, aviation insurance and flexible enrollment, integrating payment gateways, wellness platforms and TPAs.',
-  'As a founding engineer, built the first 80+ modules and onboarded the first enterprise client; launched React Native apps on the App Store and Google Play, and led a team of three to ship Travel Insurance in three months.',
 ] as const
 
 /* ------------------------------------------------------------------ */
 /* Tech ecosystem                                                      */
 /* ------------------------------------------------------------------ */
 
-export type StackItem = { name: string; note?: string; state?: 'core' | 'learning' }
+export type StackItem = { name: string; note?: string }
 
 export const STACK: { group: string; caption: string; items: StackItem[] }[] = [
   {
@@ -283,7 +405,7 @@ export const STACK: { group: string; caption: string; items: StackItem[] }[] = [
       { name: 'React', note: 'Primary environment since 2020' },
       { name: 'React Native', note: 'Production mobile applications' },
       { name: 'JavaScript', note: 'Deep, everyday fluency' },
-      { name: 'TypeScript', note: 'Actively strengthening, used in earnest, not claimed as mastery', state: 'learning' },
+      { name: 'TypeScript' },
       { name: 'Vite', note: 'CRA → Vite migration, then Vite 8' },
     ],
   },
@@ -567,68 +689,6 @@ export const PROJECTS: Project[] = [
     doc: 'https://docs.google.com/document/d/1SH3liTO59viYvGi6V7J5R95MmqyycTOOl1jeo8YNKNY/edit?tab=t.0',
   },
 ]
-
-/* ------------------------------------------------------------------ */
-/* How I think                                                         */
-/* ------------------------------------------------------------------ */
-
-export const METHOD = [
-  { step: 'Problem', body: 'Start from the actual constraint, not the requested feature.' },
-  { step: 'Understand constraints', body: 'Data, team, time, the existing system: what cannot move.' },
-  { step: 'Model the system', body: 'Name the entities, boundaries and contracts before components.' },
-  { step: 'Design architecture', body: 'Choose where complexity is allowed to live.' },
-  { step: 'Build the smallest reliable solution', body: 'Enough to be real, simple enough to change.' },
-  { step: 'Measure', body: 'Observe behavior in production terms, not assumptions.' },
-  { step: 'Optimize', body: 'Only where measurement says it matters.' },
-  { step: 'Document', body: 'So the next person does not need me in the room.' },
-] as const
-
-/* ------------------------------------------------------------------ */
-/* Focus / Notes                                                       */
-/* ------------------------------------------------------------------ */
-
-export const HORIZONS = [
-  {
-    horizon: 'Deepen',
-    caption: 'Real depth in the tools I already rely on',
-    items: [
-      { area: 'TypeScript', note: 'From capable use to genuine depth across large codebases.' },
-      { area: 'Testing', note: 'Coverage that protects workflows, not numbers that impress dashboards.' },
-      { area: 'Accessibility', note: 'Built in as the interface is made, not audited for later.' },
-      { area: 'Performance engineering', note: 'Treating Core Web Vitals as product requirements.' },
-    ],
-  },
-  {
-    horizon: 'Widen',
-    caption: 'A wider frame around the component code',
-    items: [
-      { area: 'Next.js', note: 'Rendering strategies and the server/client boundary chosen deliberately.' },
-      { area: 'Advanced frontend architecture', note: 'Boundaries, contracts and modularity at team scale.' },
-      { area: 'Design systems', note: 'Systems that survive contact with multiple teams.' },
-      { area: 'System design', note: 'Widening past the frontend when the problem asks for it.' },
-    ],
-  },
-  {
-    horizon: 'Amplify',
-    caption: 'Levers that multiply the whole team',
-    items: [
-      { area: 'AI-assisted development', note: 'Using it seriously as an engineering multiplier, with judgment.' },
-      { area: 'Developer tooling', note: 'Shortening feedback loops for everyone in the repo.' },
-    ],
-  },
-] as const
-
-export const NOTE_TOPICS = [
-  'Frontend architecture',
-  'React',
-  'Performance',
-  'JavaScript',
-  'Engineering leadership',
-  'AI-assisted development',
-  'Lessons from large frontend systems',
-  'Code quality',
-  'Build tooling',
-] as const
 
 /* ------------------------------------------------------------------ */
 /* Blog                                                                */

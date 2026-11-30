@@ -39,7 +39,7 @@ export default function Play() {
           </div>
           <Link
             to="/"
-            className="link-underline mt-8 inline-flex min-h-8 items-center gap-1.5 py-1.5 font-mono text-[11.5px] uppercase tracking-label text-ink-muted hover:text-ink"
+            className="link-underline link-mono mt-8"
           >
             <span aria-hidden>←</span> Back to portfolio
           </Link>

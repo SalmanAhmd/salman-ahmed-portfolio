@@ -39,7 +39,7 @@ export default function Blog() {
                     <h2 className="text-xl font-medium tracking-tightest sm:text-2xl">
                       {post.title}
                     </h2>
-                    <p className="mt-3 max-w-2xl text-[15px] leading-relaxed text-ink-muted">
+                    <p className="mt-3 max-w-2xl text-body leading-relaxed text-ink-muted">
                       {post.summary}
                     </p>
                     <ul className="mt-4 flex flex-wrap gap-2">
@@ -67,7 +67,7 @@ export default function Blog() {
           <Reveal delay={240}>
             <div className="mt-14 rounded-xl border border-dashed border-line-strong bg-paper-raised/60 p-8">
               <p className="label">Coming soon</p>
-              <p className="mt-4 max-w-xl text-[15px] leading-relaxed text-ink-muted">
+              <p className="mt-4 max-w-xl text-body leading-relaxed text-ink-muted">
                 No published articles yet. The first notes will appear here.
               </p>
             </div>
@@ -77,7 +77,7 @@ export default function Blog() {
         <Reveal delay={160}>
           <Link
             to="/"
-            className="link-underline mt-12 inline-flex min-h-8 items-center gap-1.5 py-1.5 font-mono text-[11.5px] uppercase tracking-label text-ink-muted hover:text-ink"
+            className="link-underline link-mono mt-12"
           >
             <span aria-hidden>←</span> Back to portfolio
           </Link>

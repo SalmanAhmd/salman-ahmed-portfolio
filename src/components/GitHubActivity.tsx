@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import Reveal from './Reveal'
 import { BUILD_DATE, GITHUB_ACTIVITY, GITHUB_SECTION, SECTION_NUMBERS } from '../data/content'
 
@@ -234,12 +234,12 @@ function Stat({
     <div>
       <p
         className={`tabular text-2xl font-medium tracking-tight sm:text-3xl ${
-          active ? 'text-white' : 'text-white/35'
+          active ? 'text-white' : 'text-white/45'
         }`}
       >
         {value}
       </p>
-      <p className="mt-2 text-[10.5px] uppercase tracking-label text-white/40">{label}</p>
+      <p className="mt-2 text-label uppercase tracking-label text-white/55">{label}</p>
     </div>
   )
 }
@@ -250,6 +250,8 @@ export default function GitHubActivity() {
   const [selectedYear, setYear] = useState(CURRENT_YEAR)
   const [snapshotDate, setSnapshotDate] = useState<string | null>(null)
   const [hovered, setHovered] = useState<{ date: string; count: number } | null>(null)
+  const yearsRef = useRef<HTMLDivElement>(null)
+  const calendarRef = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
     const controller = new AbortController()
@@ -263,6 +265,17 @@ export default function GitHubActivity() {
         setStatus('ready')
         return
       }
+
+      // Show the snapshot that ships with the site right away; the live feed
+      // replaces it if it arrives.
+      let live = false
+      const snapshotRequest = loadSnapshot()
+      void snapshotRequest.then((snapshot) => {
+        if (!active || live || !snapshot) return
+        setData(snapshot.data)
+        setSnapshotDate(snapshot.fetchedAt)
+        setStatus('snapshot')
+      })
 
       try {
         if (typeof navigator !== 'undefined' && !navigator.onLine) throw new Error('Offline')
@@ -279,12 +292,14 @@ export default function GitHubActivity() {
 
         if (!active) return
 
+        live = true
         writeCache(parsed)
         setData(parsed)
+        setSnapshotDate(null)
         setStatus('ready')
       } catch {
         if (!active) return
-        const snapshot = await loadSnapshot()
+        const snapshot = await snapshotRequest
         if (!active) return
         if (snapshot) {
           setData(snapshot.data)
@@ -334,6 +349,20 @@ export default function GitHubActivity() {
     [data, year],
   )
   const monthLabels = useMemo(() => buildMonthLabels(weeks), [weeks])
+
+  // Narrow screens clip the calendar and year strip; start them at the most
+  // recent end instead of January / the oldest year.
+  useEffect(() => {
+    const calendar = calendarRef.current
+    if (calendar && weeks.length > 0) calendar.scrollLeft = calendar.scrollWidth
+  }, [weeks])
+
+  // The year strip renders once data arrives; scroll it then, not on every year change.
+  const loadedYearCount = data ? years.length : 0
+  useEffect(() => {
+    const yearStrip = yearsRef.current
+    if (yearStrip && loadedYearCount > 0) yearStrip.scrollLeft = yearStrip.scrollWidth
+  }, [loadedYearCount])
   const activeDays = useMemo(
     () =>
       data
@@ -354,19 +383,11 @@ export default function GitHubActivity() {
       className="section relative overflow-hidden bg-panel text-white"
       aria-labelledby="github-title"
     >
-      <div
-        aria-hidden
-        className="pointer-events-none absolute inset-0 opacity-60"
-        style={{
-          backgroundImage:
-            'linear-gradient(to right, rgba(255,255,255,0.03) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,0.03) 1px, transparent 1px)',
-          backgroundSize: '72px 72px',
-        }}
-      />
+      <div aria-hidden className="grid-bg-dark pointer-events-none absolute inset-0 opacity-60" />
 
       <div className="container-page relative">
         <Reveal className="section-index">
-          <span className="tabular text-accent">{SECTION_NUMBERS.github}</span>
+          <span className="tabular text-accent-soft">{SECTION_NUMBERS.github}</span>
           <span className="text-white/50">{GITHUB_SECTION.label}</span>
         </Reveal>
 
@@ -383,10 +404,10 @@ export default function GitHubActivity() {
         <Reveal delay={220} className="mt-10 sm:mt-14">
           <figure className="rounded-2xl border border-line-dark bg-panel-raised p-5 sm:p-7 lg:p-9">
             <div className="flex flex-wrap items-center justify-between gap-3">
-              <p className="font-mono text-[10px] uppercase tracking-label text-white/40">
+              <p className="label text-white/55">
                 fig. {SECTION_NUMBERS.github} — github.com/{GITHUB_ACTIVITY.username}
               </p>
-              <span className="flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-label text-white/40">
+              <span className="flex items-center gap-1.5 label text-white/55">
                 <span
                   aria-hidden
                   className={`h-1.5 w-1.5 rounded-full ${
@@ -439,7 +460,7 @@ export default function GitHubActivity() {
                     }}
                   >
                     {Array.from({ length: 53 * 7 }).map((_, index) => (
-                      <span key={index} className="rounded-[2px] bg-white/[0.06]" />
+                      <span key={index} className="rounded-xs bg-white/[0.06]" />
                     ))}
                   </div>
                 </div>
@@ -458,14 +479,14 @@ export default function GitHubActivity() {
                   />
                 </div>
                 <div className="mt-3 flex flex-wrap items-center justify-between gap-3">
-                  <p className="font-mono text-[10px] text-white/40">
+                  <p className="font-mono text-label text-white/55">
                     Static snapshot · scroll to explore
                   </p>
                   <a
                     href={imageSrc}
                     target="_blank"
                     rel="noreferrer"
-                    className="font-mono text-[10px] uppercase tracking-label text-white/50 transition-colors hover:text-white"
+                    className="label text-white/55 transition-colors hover:text-white"
                   >
                     Open full image ↗
                   </a>
@@ -474,6 +495,7 @@ export default function GitHubActivity() {
             ) : (
               <div className="mt-7">
                 <div
+                  ref={yearsRef}
                   className="flex items-center gap-1.5 overflow-x-auto pb-1 scrollbar-none"
                   role="group"
                   aria-label="Contribution year"
@@ -487,10 +509,10 @@ export default function GitHubActivity() {
                         setYear(value)
                         setHovered(null)
                       }}
-                      className={`shrink-0 rounded-md border px-2.5 py-1 font-mono text-[11px] tabular transition-colors duration-200 ${
+                      className={`shrink-0 rounded-md border px-2.5 py-1 font-mono text-label tabular transition-colors duration-200 ${
                         value === year
                           ? 'border-accent/60 bg-accent/15 text-white'
-                          : 'border-line-dark text-white/45 hover:border-white/30 hover:text-white'
+                          : 'border-line-dark text-white/55 hover:border-white/30 hover:text-white'
                       }`}
                     >
                       {value}
@@ -502,7 +524,7 @@ export default function GitHubActivity() {
                   <div className="flex gap-2.5 [--cell:clamp(10px,0.95vw,14px)] [--gap:3px]">
                     <div
                       aria-hidden
-                      className="mt-5 grid shrink-0 text-right font-mono text-[9px] leading-none text-white/35"
+                      className="mt-5 grid shrink-0 text-right font-mono text-label leading-none text-white/55"
                       style={{
                         gridTemplateRows: 'repeat(7, var(--cell))',
                         gap: 'var(--gap)',
@@ -515,10 +537,13 @@ export default function GitHubActivity() {
                       ))}
                     </div>
 
-                    <div className="min-w-0 flex-1 overflow-x-auto pb-1 scrollbar-none">
+                    <div
+                      ref={calendarRef}
+                      className="min-w-0 flex-1 overflow-x-auto pb-1 scrollbar-none [mask-image:linear-gradient(to_right,transparent,#000_20px)]"
+                    >
                       <div className="min-w-max">
                         <div
-                          className="mb-1.5 grid h-3.5 font-mono text-[9px] uppercase tracking-wide text-white/35"
+                          className="mb-1.5 grid h-3.5 font-mono text-label uppercase tracking-wide text-white/55"
                           style={{
                             gridTemplateColumns: `repeat(${weeks.length}, calc(var(--cell) + var(--gap)))`,
                           }}
@@ -568,7 +593,7 @@ export default function GitHubActivity() {
                                   title={`${day.count} contribution${
                                     day.count === 1 ? '' : 's'
                                   } on ${formatDay(day.date)}`}
-                                  className={`rounded-[2px] transition-colors duration-150 hover:ring-1 hover:ring-white/50 ${
+                                  className={`rounded-xs transition-colors duration-150 hover:ring-1 hover:ring-white/50 ${
                                     LEVEL_CLASS[day.level]
                                   }`}
                                 />
@@ -576,7 +601,7 @@ export default function GitHubActivity() {
                                 <div
                                   key={`empty-${weekIndex}-${dayIndex}`}
                                   aria-hidden
-                                  className="rounded-[2px] bg-transparent"
+                                  className="rounded-xs bg-transparent"
                                 />
                               ),
                             ),
@@ -587,18 +612,18 @@ export default function GitHubActivity() {
                   </div>
 
                   <div className="mt-4 flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
-                    <div className="flex items-center gap-1.5 font-mono text-[10px] text-white/40">
+                    <div className="flex items-center gap-1.5 font-mono text-label text-white/55">
                       <span>Less</span>
                       {[0, 1, 2, 3, 4].map((level) => (
                         <span
                           key={level}
                           aria-hidden
-                          className={`h-2.5 w-2.5 rounded-[2px] ${LEVEL_CLASS[level as Level]}`}
+                          className={`h-2.5 w-2.5 rounded-xs ${LEVEL_CLASS[level as Level]}`}
                         />
                       ))}
                       <span>More</span>
                     </div>
-                    <p role="status" className="font-mono text-[10px] text-white/55">
+                    <p role="status" className="font-mono text-label text-white/55">
                       {hovered
                         ? `${hovered.count} contribution${
                             hovered.count === 1 ? '' : 's'
@@ -611,7 +636,7 @@ export default function GitHubActivity() {
             )}
 
             <div className="mt-7 flex flex-wrap items-center justify-between gap-3 border-t border-line-dark pt-5">
-              <p className="font-mono text-[10px] text-white/35">
+              <p className="font-mono text-xs text-white/55">
                 {status === 'fallback'
                   ? GITHUB_ACTIVITY.fallbackNote
                   : status === 'snapshot'
@@ -624,7 +649,7 @@ export default function GitHubActivity() {
                 href={GITHUB_ACTIVITY.profileUrl}
                 target="_blank"
                 rel="noreferrer"
-                className="group inline-flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-label text-white/60 transition-colors hover:text-white"
+                className="group inline-flex items-center gap-1.5 label text-white/60 transition-colors hover:text-white"
               >
                 View profile on GitHub
                 <span

@@ -77,8 +77,13 @@ export function usePointer<T extends HTMLElement>(): [
   return [ref, pos]
 }
 
+/**
+ * Counts up to `target` once `active` turns true. Starts at `target` so the
+ * prerendered HTML (and crawlers, link previews, no-JS readers) show the real
+ * number; the count-up restarts from 0 only when it is about to animate.
+ */
 export function useCounter(target: number, active: boolean, duration = 1400): number {
-  const [value, setValue] = useState(0)
+  const [value, setValue] = useState(target)
   const reduced = usePrefersReducedMotion()
 
   useEffect(() => {
@@ -95,7 +100,7 @@ export function useCounter(target: number, active: boolean, duration = 1400): nu
     return () => cancelAnimationFrame(frame)
   }, [target, active, duration, reduced])
 
-  return active && reduced ? target : value
+  return value
 }
 
 export function useScrollProgress(): number {
