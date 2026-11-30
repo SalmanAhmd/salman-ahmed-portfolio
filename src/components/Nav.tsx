@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link, useLocation } from 'react-router-dom'
-import { NAV_LINKS, PROFILE } from '../data/content'
+import { NAV_LINKS, PROFILE, SECTION_NUMBERS } from '../data/content'
 import { useActiveSection, useScrollProgress } from '../hooks'
 
 /** Matches Tailwind's lg breakpoint, where the inline nav replaces the menu. */
@@ -183,7 +183,7 @@ export default function Nav() {
                   className="flex items-baseline justify-between border-b border-line py-5 text-3xl font-medium tracking-tightest"
                 >
                   {link.label}
-                  <span className="label tabular">{String(i + 1).padStart(2, '0')}</span>
+                  <span className="label tabular">{SECTION_NUMBERS[link.section]}</span>
                 </Link>
               </li>
             ))}

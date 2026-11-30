@@ -27,7 +27,7 @@ Craft and engineering in equal weight. The site itself is meant as evidence: an 
 
 ## Capabilities and Constraints
 
-- Routes: `/` (Home with about, case study, work, journey, experience, GitHub activity, engineering, method, focus, notes, contact), `/blog`, `/blog/:slug`, `/play`, and a 404.
+- Routes: `/` (Home: case study, experience with career timeline, work, about, GitHub activity, engineering stack, notes, contact; the Snake game is linked from the footer), `/blog`, `/blog/:slug`, `/play`, and a 404.
 - Static site: React 19 + TypeScript + Tailwind v4, prerendered to HTML at build time and deployed to GitHub Pages at salman-ahmed.site. No backend, no forms that post data; contact is by email/LinkedIn links.
 - Prerendered content must stay readable with JavaScript disabled. Render must be deterministic between build and browser (no `window`, time or randomness during render).
 - All copy lives in `src/data/content.ts`. Copy style: American spelling; colons or parentheses for lists and asides.

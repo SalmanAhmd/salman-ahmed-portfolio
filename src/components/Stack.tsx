@@ -52,21 +52,12 @@ export default function Stack() {
                   {group.items.map((item: StackItem) => {
                     const interactive = Boolean(item.note)
                     const cls = `inline-flex items-center gap-2 rounded-md border px-2.5 py-1.5 font-mono text-xs transition-all duration-200 ${
-                      item.state === 'learning'
-                        ? 'border-dashed border-accent/60 bg-accent-tint text-accent-deep'
-                        : interactive
-                          ? 'border-line bg-paper-sunk text-ink-muted hover:border-ink hover:text-ink'
-                          : 'border-line bg-transparent text-ink-faint'
+                      interactive
+                        ? 'border-line bg-paper-sunk text-ink-muted hover:border-ink hover:text-ink'
+                        : 'border-line bg-transparent text-ink-faint'
                     }`
 
-                    const body = (
-                      <>
-                        {item.name}
-                        {item.state === 'learning' ? (
-                          <span className="uppercase tracking-wider opacity-70">learning</span>
-                        ) : null}
-                      </>
-                    )
+                    const body = item.name
 
                     if (!interactive) {
                       return (

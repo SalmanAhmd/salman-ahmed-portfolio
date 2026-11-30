@@ -35,6 +35,9 @@ export default function Footer() {
           >
             Email
           </a>
+          <Link to="/play" className="link-underline link-mono">
+            Play Snake
+          </Link>
           <Link
             to="/#top"
             className="link-underline link-mono"

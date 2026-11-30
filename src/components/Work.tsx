@@ -1,5 +1,4 @@
 import { useEffect, useRef, useState } from 'react'
-import { Link } from 'react-router-dom'
 import Reveal from './Reveal'
 import SectionHeading from './SectionHeading'
 import { PROJECTS, SECTION_NUMBERS, type Project } from '../data/content'
@@ -32,16 +31,6 @@ function ProjectLinks({ project }: { project: Project }) {
             ↗
           </span>
         </a>
-      ) : project.id === 'ebp' ? (
-        <Link
-          to="/#case-study"
-          className="group/link inline-flex min-h-8 items-center gap-1.5 py-1.5 text-sm font-medium text-ink"
-        >
-          Read the full case study
-          <span aria-hidden className="transition-transform duration-300 group-hover/link:translate-x-0.5">
-            ↑
-          </span>
-        </Link>
       ) : (
         <p className="text-sm text-ink-faint">In production.</p>
       )}
@@ -210,7 +199,16 @@ function ProjectRow({ project, defaultOpen, index }: { project: Project; default
   )
 }
 
+/** The platform project is told in full by the case study section above, so it isn't repeated here. */
+const CASE_STUDY_PROJECT_ID = 'ebp'
+const INITIAL_COUNT = 4
+
 export default function Work() {
+  const [showAll, setShowAll] = useState(false)
+  const projects = PROJECTS.filter((project) => project.id !== CASE_STUDY_PROJECT_ID)
+  const first = projects.slice(0, INITIAL_COUNT)
+  const rest = projects.slice(INITIAL_COUNT)
+
   return (
     <section id="work" className="section border-t border-line" aria-labelledby="work-title">
       <div className="container-page">
@@ -221,11 +219,37 @@ export default function Work() {
           intro="Some work that represent how I operate, a platform at scale, production mobile applications, and personal products I designed and shipped on my own."
         />
 
-        <ul className="border-b border-line">
-          {PROJECTS.map((project, i) => (
-            <ProjectRow key={project.id} project={{ ...project }} index={i} defaultOpen={i === 0} />
+        <ul className={rest.length ? '' : 'border-b border-line'}>
+          {first.map((project, i) => (
+            <ProjectRow key={project.id} project={project} index={i} defaultOpen={false} />
           ))}
         </ul>
+
+        {rest.length ? (
+          <>
+            <ul id="more-projects" hidden={!showAll}>
+              {rest.map((project, i) => (
+                <ProjectRow
+                  key={project.id}
+                  project={project}
+                  index={INITIAL_COUNT + i}
+                  defaultOpen={false}
+                />
+              ))}
+            </ul>
+            <div className="border-t border-line pt-6">
+              <button
+                type="button"
+                onClick={() => setShowAll((v) => !v)}
+                aria-expanded={showAll}
+                aria-controls="more-projects"
+                className="btn-ghost"
+              >
+                {showAll ? 'Show fewer projects' : `Show ${rest.length} more projects`}
+              </button>
+            </div>
+          </>
+        ) : null}
       </div>
     </section>
   )

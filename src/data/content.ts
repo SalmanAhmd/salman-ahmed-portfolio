@@ -28,26 +28,24 @@ export const PROFILE = {
 
 /** Section numbers shown in each section's eyebrow label, in page order. */
 export const SECTION_NUMBERS = {
-  about: '01',
-  caseStudy: '02',
+  caseStudy: '01',
+  experience: '02',
   work: '03',
-  journey: '04',
-  experience: '05',
-  github: '06',
-  engineering: '07',
-  method: '08',
-  focus: '09',
-  notes: '10',
-  contact: '11',
+  about: '04',
+  github: '05',
+  engineering: '06',
+  notes: '07',
+  contact: '08',
 } as const
 
+/** Primary nav, in page order. `section` keys into SECTION_NUMBERS for the mobile menu. */
 export const NAV_LINKS = [
-  { id: 'about', label: 'About' },
-  { id: 'work', label: 'Work' },
-  { id: 'experience', label: 'Experience' },
-  { id: 'engineering', label: 'Engineering' },
-  { id: 'notes', label: 'Notes' },
-] as const
+  { id: 'case-study', label: 'Case study', section: 'caseStudy' },
+  { id: 'experience', label: 'Experience', section: 'experience' },
+  { id: 'work', label: 'Work', section: 'work' },
+  { id: 'about', label: 'About', section: 'about' },
+  { id: 'notes', label: 'Notes', section: 'notes' },
+] as const satisfies readonly { id: string; label: string; section: keyof typeof SECTION_NUMBERS }[]
 
 /* ------------------------------------------------------------------ */
 /* Hero architecture visual                                            */
@@ -273,7 +271,7 @@ export const EXPERIENCE_POINTS = [
 /* Tech ecosystem                                                      */
 /* ------------------------------------------------------------------ */
 
-export type StackItem = { name: string; note?: string; state?: 'core' | 'learning' }
+export type StackItem = { name: string; note?: string }
 
 export const STACK: { group: string; caption: string; items: StackItem[] }[] = [
   {
@@ -283,7 +281,7 @@ export const STACK: { group: string; caption: string; items: StackItem[] }[] = [
       { name: 'React', note: 'Primary environment since 2020' },
       { name: 'React Native', note: 'Production mobile applications' },
       { name: 'JavaScript', note: 'Deep, everyday fluency' },
-      { name: 'TypeScript', note: 'Actively strengthening, used in earnest, not claimed as mastery', state: 'learning' },
+      { name: 'TypeScript' },
       { name: 'Vite', note: 'CRA → Vite migration, then Vite 8' },
     ],
   },
@@ -569,54 +567,8 @@ export const PROJECTS: Project[] = [
 ]
 
 /* ------------------------------------------------------------------ */
-/* How I think                                                         */
+/* Notes                                                               */
 /* ------------------------------------------------------------------ */
-
-export const METHOD = [
-  { step: 'Problem', body: 'Start from the actual constraint, not the requested feature.' },
-  { step: 'Understand constraints', body: 'Data, team, time, the existing system: what cannot move.' },
-  { step: 'Model the system', body: 'Name the entities, boundaries and contracts before components.' },
-  { step: 'Design architecture', body: 'Choose where complexity is allowed to live.' },
-  { step: 'Build the smallest reliable solution', body: 'Enough to be real, simple enough to change.' },
-  { step: 'Measure', body: 'Observe behavior in production terms, not assumptions.' },
-  { step: 'Optimize', body: 'Only where measurement says it matters.' },
-  { step: 'Document', body: 'So the next person does not need me in the room.' },
-] as const
-
-/* ------------------------------------------------------------------ */
-/* Focus / Notes                                                       */
-/* ------------------------------------------------------------------ */
-
-export const HORIZONS = [
-  {
-    horizon: 'Deepen',
-    caption: 'Real depth in the tools I already rely on',
-    items: [
-      { area: 'TypeScript', note: 'From capable use to genuine depth across large codebases.' },
-      { area: 'Testing', note: 'Coverage that protects workflows, not numbers that impress dashboards.' },
-      { area: 'Accessibility', note: 'Built in as the interface is made, not audited for later.' },
-      { area: 'Performance engineering', note: 'Treating Core Web Vitals as product requirements.' },
-    ],
-  },
-  {
-    horizon: 'Widen',
-    caption: 'A wider frame around the component code',
-    items: [
-      { area: 'Next.js', note: 'Rendering strategies and the server/client boundary chosen deliberately.' },
-      { area: 'Advanced frontend architecture', note: 'Boundaries, contracts and modularity at team scale.' },
-      { area: 'Design systems', note: 'Systems that survive contact with multiple teams.' },
-      { area: 'System design', note: 'Widening past the frontend when the problem asks for it.' },
-    ],
-  },
-  {
-    horizon: 'Amplify',
-    caption: 'Levers that multiply the whole team',
-    items: [
-      { area: 'AI-assisted development', note: 'Using it seriously as an engineering multiplier, with judgment.' },
-      { area: 'Developer tooling', note: 'Shortening feedback loops for everyone in the repo.' },
-    ],
-  },
-] as const
 
 export const NOTE_TOPICS = [
   'Frontend architecture',

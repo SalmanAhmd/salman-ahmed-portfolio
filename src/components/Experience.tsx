@@ -1,15 +1,6 @@
 import Reveal from './Reveal'
 import SectionHeading from './SectionHeading'
-import { EXPERIENCE_POINTS, PROFILE, SECTION_NUMBERS } from '../data/content'
-
-const TRAJECTORY = [
-  'Developer',
-  'Builder',
-  'Problem Solver',
-  'Frontend Engineer',
-  'Technical Lead',
-  'Frontend Architect / Systems Engineer',
-]
+import { EXPERIENCE_POINTS, JOURNEY, PROFILE, SECTION_NUMBERS } from '../data/content'
 
 export default function Experience() {
   return (
@@ -87,27 +78,36 @@ export default function Experience() {
             </ul>
 
             <Reveal delay={120}>
-              <div className="mt-10 rounded-xl border border-line bg-paper-raised p-6 sm:p-7">
-                <p className="label">Trajectory</p>
-                <ol className="mt-5 flex flex-wrap items-center gap-x-2.5 gap-y-3">
-                  {TRAJECTORY.map((step, i) => (
-                    <li key={step} className="flex items-center gap-2.5">
-                      <span
-                        className={`text-ui ${
-                          i === TRAJECTORY.length - 1 ? 'font-medium text-accent-deep' : 'text-ink-muted'
-                        }`}
-                      >
-                        {step}
-                      </span>
-                      {i < TRAJECTORY.length - 1 ? (
-                        <span aria-hidden className="text-ink-faint">
-                          →
-                        </span>
-                      ) : null}
+              <details className="group/timeline mt-10 rounded-xl border border-line bg-paper-raised">
+                <summary className="flex min-h-14 cursor-pointer list-none items-center justify-between gap-4 px-6 py-4 sm:px-7 [&::-webkit-details-marker]:hidden">
+                  <span>
+                    <span className="label block">Career timeline</span>
+                    <span className="mt-1 block text-body text-ink">
+                      {JOURNEY.length} milestones, {JOURNEY[0].year} to today
+                    </span>
+                  </span>
+                  <span
+                    aria-hidden
+                    className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-line text-ink-muted transition-transform duration-300 ease-out-expo group-open/timeline:rotate-45"
+                  >
+                    +
+                  </span>
+                </summary>
+                <ol className="border-t border-line px-6 pb-2 sm:px-7">
+                  {JOURNEY.map((item) => (
+                    <li
+                      key={item.title}
+                      className="grid grid-cols-[3.5rem_1fr] gap-4 border-b border-line py-4 last:border-b-0"
+                    >
+                      <span className="label tabular pt-1 text-accent-deep">{item.year ?? ''}</span>
+                      <div>
+                        <h3 className="text-body font-medium text-ink">{item.title}</h3>
+                        <p className="mt-1 text-small text-ink-muted">{item.note}</p>
+                      </div>
                     </li>
                   ))}
                 </ol>
-              </div>
+              </details>
             </Reveal>
           </div>
         </div>
