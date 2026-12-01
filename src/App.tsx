@@ -20,7 +20,9 @@ function ScrollManager() {
     const behavior: ScrollBehavior = firstRun.current ? 'auto' : 'smooth'
     firstRun.current = false
     if (hash) {
-      const id = decodeURIComponent(hash.slice(1))
+      const raw = decodeURIComponent(hash.slice(1))
+      // Layer links select a layer but scroll to the "Architecture" heading.
+      const id = raw.startsWith('layer-') ? 'architecture' : raw
       let frame = 0
       let tries = 0
       const scroll = () => {

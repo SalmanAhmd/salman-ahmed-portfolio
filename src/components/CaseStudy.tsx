@@ -98,7 +98,7 @@ export default function CaseStudy() {
         </div>
 
         {/* ---------------- interactive architecture ---------------- */}
-        <div className="mt-20 grid gap-10 lg:mt-28 lg:grid-cols-12 lg:gap-14">
+        <div id="architecture" className="mt-20 grid gap-6 lg:mt-28 lg:grid-cols-12 lg:gap-14">
           <div className="lg:col-span-6">
             <Reveal>
               <p className="label mb-6 text-white/60">Architecture · select a layer</p>
@@ -160,13 +160,27 @@ export default function CaseStudy() {
                 )
               })}
             </ul>
+
+            <div className="mt-8 flex flex-wrap gap-2 lg:hidden">
+              {CASE_STUDY.stack.map((chip) => (
+                <span
+                  key={chip}
+                  className="rounded-md border border-line-dark px-2.5 py-1 font-mono text-label text-white/60"
+                >
+                  {chip}
+                </span>
+              ))}
+            </div>
           </div>
 
-          <div className="lg:col-span-6">
-            <div className="lg:sticky lg:top-[calc(var(--nav-h)+32px)]">
+          {/* On mobile this column dissolves (contents) so the detail card becomes
+              a direct grid item: shown first and pinned under the nav while the
+              layer list scrolls, so a selection is visible without scrolling. */}
+          <div className="max-lg:contents lg:col-span-6">
+            <div className="max-lg:sticky max-lg:top-[calc(var(--nav-h)+8px)] max-lg:z-10 max-lg:order-first lg:sticky lg:top-[calc(var(--nav-h)+32px)]">
               <Reveal delay={120}>
                 <div
-                  className="rounded-xl border border-line-dark bg-panel-raised p-6 sm:p-8"
+                  className="rounded-xl border border-line-dark bg-panel-raised p-4 max-lg:h-60 max-lg:overflow-y-auto max-lg:shadow-[0_12px_24px_-12px_rgba(0,0,0,0.6)] sm:p-8"
                   aria-live="polite"
                 >
                   <div className="flex items-center justify-between">
@@ -186,7 +200,7 @@ export default function CaseStudy() {
               </Reveal>
 
               <Reveal delay={180}>
-                <div className="mt-6 flex flex-wrap gap-2">
+                <div className="mt-6 hidden flex-wrap gap-2 lg:flex">
                   {CASE_STUDY.stack.map(
                     (chip) => (
                       <span
