@@ -555,6 +555,36 @@ export const PROJECTS: Project[] = [
     demo: 'https://app.trupeer.ai/view/IwNd2CqUc/life-os-feature-tour',
   },
   {
+    id: 'finance-os',
+    title: 'Finance OS',
+    subtitle: 'Private household finance tracker',
+    kind: 'Personal',
+    status: 'In daily use',
+    aiAssisted: true,
+    problem:
+      'Household money lived in scattered Notion tables and spreadsheets, where typed totals could quietly drift from the line items behind them.',
+    solution:
+      'A Next.js app where every total is computed from line items: a monthly Check Book, income, holdings with live prices (stocks, mutual funds, crypto), a dashboard with net-worth snapshots, JSON/CSV export and an installable PWA.',
+    stack: [
+      'Next.js',
+      'React',
+      'TypeScript',
+      'Tailwind CSS',
+      'PostgreSQL',
+      'Drizzle',
+      'Auth.js',
+      'Zod',
+      'Vitest',
+      'Playwright',
+    ],
+    challenge:
+      'Handling money exactly (integer paise, fixed-precision columns, Indian digit grouping) while keeping a private app locked down: the sign-in allowlist is re-checked on every page, data call and server action.',
+    outcome:
+      'A private two-user app that replaced the Notion setup, with a tested calculation layer and a one-time import path. The live site is sign-in only, restricted to two accounts.',
+    repo: 'https://github.com/SalmanAhmd/personal-finance',
+    href: 'https://personal-finance.salman-ahmed.site',
+  },
+  {
     id: 'linkcraft',
     title: 'LinkCraft',
     subtitle: 'QR code generator and URL shortener',
