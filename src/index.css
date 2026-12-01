@@ -17,7 +17,7 @@
   --color-panel: #0a0b0e;
   --color-panel-raised: #121419;
 
-  --color-accent: #1951b3;
+  --color-accent: #1093ff;
   --color-accent-soft: #008cff;
   --color-accent-deep: #123c86;
   --color-accent-tint: #e8eefa;
@@ -128,7 +128,7 @@
   :root {
     color-scheme: light;
     --nav-h: 68px;
-    --accent: #1951b3;
+    --accent: #1093ff;
   }
 
   * {

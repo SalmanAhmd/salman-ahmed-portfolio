@@ -14,7 +14,7 @@ colors:
   line-dark: "#23262c"
   panel: "#0a0b0e"
   panel-raised: "#121419"
-  accent: "#1951b3"
+  accent: "#1093ff"
   accent-soft: "#008cff"
   accent-deep: "#123c86"
   accent-tint: "#e8eefa"

@@ -7,7 +7,7 @@
       "accent": {
         "role": "primary",
         "displayName": "Cobalt",
-        "canonical": "#1951b3"
+        "canonical": "#1093ff"
       },
       "accent-deep": {
         "role": "primary",
@@ -234,7 +234,7 @@
       "refersTo": "button-solid",
       "description": "Primary action: ink pill.",
       "html": "<a class=\"ds-btn-solid\" href=\"#\">Get in touch <span>→</span></a>",
-      "css": ".ds-btn-solid{display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 24px;border-radius:9999px;background:#0f1114;color:#f5f6f7;font:500 14px/1 'Inter Variable',Inter,sans-serif;text-decoration:none;transition:background .3s cubic-bezier(.16,1,.3,1)}.ds-btn-solid span{transition:transform .3s}.ds-btn-solid:hover{background:#181b20}.ds-btn-solid:hover span{transform:translateX(2px)}.ds-btn-solid:focus-visible{outline:2px solid #1951b3;outline-offset:3px}"
+      "css": ".ds-btn-solid{display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 24px;border-radius:9999px;background:#0f1114;color:#f5f6f7;font:500 14px/1 'Inter Variable',Inter,sans-serif;text-decoration:none;transition:background .3s cubic-bezier(.16,1,.3,1)}.ds-btn-solid span{transition:transform .3s}.ds-btn-solid:hover{background:#181b20}.ds-btn-solid:hover span{transform:translateX(2px)}.ds-btn-solid:focus-visible{outline:2px solid #1093ff;outline-offset:3px}"
     },
     {
       "name": "Ghost Button",
@@ -242,7 +242,7 @@
       "refersTo": "button-ghost",
       "description": "Secondary action: outlined pill.",
       "html": "<a class=\"ds-btn-ghost\" href=\"#\">Resume <span>↓</span></a>",
-      "css": ".ds-btn-ghost{display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 24px;border-radius:9999px;border:1px solid #c8ccd2;background:transparent;color:#0f1114;font:500 14px/1 'Inter Variable',Inter,sans-serif;text-decoration:none;transition:all .3s cubic-bezier(.16,1,.3,1)}.ds-btn-ghost span{transition:transform .3s}.ds-btn-ghost:hover{border-color:#0f1114;background:rgba(15, 17, 20,.04)}.ds-btn-ghost:hover span{transform:translateY(-2px)}.ds-btn-ghost:focus-visible{outline:2px solid #1951b3;outline-offset:3px}"
+      "css": ".ds-btn-ghost{display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 24px;border-radius:9999px;border:1px solid #c8ccd2;background:transparent;color:#0f1114;font:500 14px/1 'Inter Variable',Inter,sans-serif;text-decoration:none;transition:all .3s cubic-bezier(.16,1,.3,1)}.ds-btn-ghost span{transition:transform .3s}.ds-btn-ghost:hover{border-color:#0f1114;background:rgba(15, 17, 20,.04)}.ds-btn-ghost:hover span{transform:translateY(-2px)}.ds-btn-ghost:focus-visible{outline:2px solid #1093ff;outline-offset:3px}"
     },
     {
       "name": "Section Eyebrow",
