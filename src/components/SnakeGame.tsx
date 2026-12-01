@@ -191,7 +191,7 @@ export default function SnakeGame() {
             <span
               aria-hidden
               className={`h-1.5 w-1.5 rounded-full ${
-                game.status === 'RUNNING' ? 'bg-terminal shadow-[0_0_8px_rgba(52,211,153,0.8)]' :
+                game.status === 'RUNNING' ? 'bg-terminal shadow-[0_0_8px_rgba(245,180,60,0.8)]' :
                   game.status === 'GAME OVER' ? 'bg-alert' : 'bg-white/35'
               }`}
             />
@@ -237,13 +237,13 @@ export default function SnakeGame() {
               return (
                 <span key={index} aria-hidden className="flex items-center justify-center p-[1px]">
                   {type === 'body' ? (
-                    <span className="h-full w-full rounded-xs bg-terminal-dim/75 shadow-[0_0_8px_rgba(16,185,129,0.16)]" />
+                    <span className="h-full w-full rounded-xs bg-terminal-dim/75 shadow-[0_0_8px_rgba(217,150,30,0.16)]" />
                   ) : type === 'head' ? (
-                    <span className="flex h-full w-full items-center justify-center rounded-sm bg-terminal-bright shadow-[0_0_12px_rgba(110,231,183,0.45)]">
+                    <span className="flex h-full w-full items-center justify-center rounded-sm bg-terminal-bright shadow-[0_0_12px_rgba(252,211,120,0.45)]">
                       <span className="h-1 w-1 rounded-full bg-terminal-bg" />
                     </span>
                   ) : type === 'food' ? (
-                    <span className="h-[58%] w-[58%] rotate-45 rounded-xs bg-accent-soft shadow-[0_0_12px_rgba(232,112,60,0.42)]" />
+                    <span className="h-[58%] w-[58%] rotate-45 rounded-xs bg-accent-soft shadow-[0_0_12px_rgba(0,140,255,0.42)]" />
                   ) : null}
                 </span>
               )
@@ -261,7 +261,7 @@ export default function SnakeGame() {
                       ? `Final score: ${game.score}. One more run?`
                       : game.status === 'PAUSED'
                         ? 'Take your time. The board is waiting.'
-                        : 'Collect the orange bytes. Keep your process alive.'}
+                        : 'Collect the blue bytes. Keep your process alive.'}
                   </p>
                   {game.status === 'GAME OVER' ? (
                     <button

@@ -1,37 +1,37 @@
 @import "tailwindcss";
 
 @theme {
-  --color-ink: #111110;
-  --color-ink-soft: #1a1a18;
-  --color-ink-muted: #55554f;
-  --color-ink-faint: #6f6f67;
+  --color-ink: #0f1114;
+  --color-ink-soft: #181b20;
+  --color-ink-muted: #4f5560;
+  --color-ink-faint: #6a707b;
 
-  --color-paper: #f7f7f4;
+  --color-paper: #f5f6f7;
   --color-paper-raised: #ffffff;
-  --color-paper-sunk: #efefea;
+  --color-paper-sunk: #eceef0;
 
-  --color-line: #e3e3dc;
-  --color-line-strong: #cfcfc6;
-  --color-line-dark: #26262a;
+  --color-line: #dfe2e6;
+  --color-line-strong: #c8ccd2;
+  --color-line-dark: #23262c;
 
-  --color-panel: #0b0b0d;
-  --color-panel-raised: #131316;
+  --color-panel: #0a0b0e;
+  --color-panel-raised: #121419;
 
-  --color-accent: #d4541e;
-  --color-accent-soft: #e8703c;
-  --color-accent-deep: #a63c12;
-  --color-accent-tint: #fbede6;
+  --color-accent: #1951b3;
+  --color-accent-soft: #008cff;
+  --color-accent-deep: #123c86;
+  --color-accent-tint: #e8eefa;
 
   /* Hero diagram on dark panels */
-  --color-panel-wire: #2c2c33;
-  --color-panel-node: #4a4a55;
-  --color-panel-caption: #82828c;
+  --color-panel-wire: #2b2f37;
+  --color-panel-node: #4a505c;
+  --color-panel-caption: #818793;
 
   /* Terminal world: /play and its teaser */
-  --color-terminal: oklch(76.5% 0.177 163.223);
-  --color-terminal-bright: oklch(84.5% 0.143 164.978);
-  --color-terminal-pale: oklch(90.5% 0.093 164.15);
-  --color-terminal-dim: oklch(69.6% 0.17 162.48);
+  --color-terminal: oklch(80% 0.15 80);
+  --color-terminal-bright: oklch(87% 0.13 85);
+  --color-terminal-pale: oklch(92% 0.08 88);
+  --color-terminal-dim: oklch(72% 0.14 75);
   --color-terminal-bg: #101113;
   --color-alert: oklch(71.2% 0.194 13.428);
 
@@ -128,7 +128,7 @@
   :root {
     color-scheme: light;
     --nav-h: 68px;
-    --accent: #d4541e;
+    --accent: #1951b3;
   }
 
   * {
@@ -150,8 +150,8 @@
   }
 
   ::selection {
-    background: #111110;
-    color: #f7f7f4;
+    background: #0f1114;
+    color: #f5f6f7;
   }
 
   h1, h2, h3, h4 {
@@ -313,8 +313,8 @@
 
   .grid-bg {
     background-image:
-      linear-gradient(to right, rgba(17, 17, 16, 0.045) 1px, transparent 1px),
-      linear-gradient(to bottom, rgba(17, 17, 16, 0.045) 1px, transparent 1px);
+      linear-gradient(to right, rgba(15, 17, 20, 0.045) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(15, 17, 20, 0.045) 1px, transparent 1px);
     background-size: 72px 72px;
   }
 
