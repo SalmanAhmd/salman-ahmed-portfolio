@@ -9,8 +9,6 @@
     "build": "export BUILD_DATE=$(date -u +%Y-%m-%dT%H:%M:%SZ) && tsc -b && vite build && vite build --ssr src/entry-server.tsx --outDir dist-ssr && node scripts/prerender.mjs",
     "preview": "vite preview",
     "typecheck": "tsc --noEmit",
-    "predeploy": "node scripts/refresh-github-snapshot.mjs && npm run build",
-    "deploy": "gh-pages -d dist",
     "lint": "oxlint src",
     "snapshot": "node scripts/refresh-github-snapshot.mjs"
   },
@@ -27,7 +25,6 @@
     "@types/react": "^19.3.0",
     "@types/react-dom": "^19.3.0",
     "@vitejs/plugin-react": "^6.3.0",
-    "gh-pages": "^6.3.0",
     "oxlint": "^1.95.0",
     "tailwindcss": "^4.3.5",
     "typescript": "^7.0.2",

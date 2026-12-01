@@ -1,15 +1,14 @@
 ---
 name: deploy
-description: Build and deploy the portfolio to GitHub Pages (salman-ahmed.site).
+description: Deploy the portfolio to GitHub Pages (salman-ahmed.site) through the GitHub Actions workflow.
 disable-model-invocation: true
 ---
 
-Deploy publishes `dist/` to the `gh-pages` branch, which serves https://salman-ahmed.site/.
+Deploys run in CI: `.github/workflows/deploy.yml` builds `dist/` and publishes it to GitHub Pages, which serves https://salman-ahmed.site/. Every push to `master` deploys automatically, so this skill is for re-deploying or checking a deploy.
 
 1. Preflight. Stop and report to the user if any of these fail:
-   - `git status --porcelain` is empty (clean tree)
-   - the current branch is `master`, since changes land through PRs
-   - `git fetch origin && git status -sb` shows `master` is not behind `origin/master`
-2. Run `npm run deploy`. The `predeploy` script runs `npm run build` (`tsc -b && vite build`) first. If the build fails, show the errors and stop. Don't try to fix them during a deploy.
-3. Check that `dist/CNAME` exists and contains `salman-ahmed.site`. If it's missing, the custom domain breaks.
-4. Report the deployed commit (`git rev-parse --short HEAD`) and tell the user to check https://salman-ahmed.site/ (GitHub Pages can take a minute to update).
+   - `git fetch origin && git status -sb` shows local `master` is not behind `origin/master` (CI deploys what's on GitHub, not local changes)
+   - `npm run build` passes locally, so a broken build isn't pushed to CI
+2. Trigger a deploy with `gh workflow run deploy.yml --ref master`, unless a push already started one (check `gh run list --workflow deploy.yml --limit 3`).
+3. Watch it: `gh run watch <run-id> --exit-status`. If it fails, show the failing step's log (`gh run view <run-id> --log-failed`) and stop. Don't try to fix it during a deploy.
+4. Report the deployed commit and tell the user to check https://salman-ahmed.site/ (Pages can take a minute to update).
