@@ -12,7 +12,7 @@ export default function Philosophy() {
           title={
             <span id="about-title">
               {SECTION_COPY.about.title}{' '}
-              <em className="font-serif italic text-accent">{SECTION_COPY.about.emphasis}</em>.
+              <em className="mark">{SECTION_COPY.about.emphasis}</em>.
             </span>
           }
         />
@@ -28,7 +28,7 @@ export default function Philosophy() {
             </Reveal>
 
             <Reveal delay={100}>
-              <figure className="mt-8 rounded-xl border border-line bg-paper-raised p-6">
+              <figure className="mt-8 rounded-lg border border-line bg-paper-raised p-6">
                 <blockquote className="font-serif text-quote text-ink">
                   {ABOUT.quote}
                 </blockquote>

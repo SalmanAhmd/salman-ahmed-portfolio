@@ -1,3 +1,4 @@
+import ThemeToggle from './ThemeToggle'
 import { useEffect, useRef, useState } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 import { NAV_LINKS, PROFILE, SECTION_NUMBERS } from '../data/content'
@@ -83,10 +84,21 @@ export default function Nav() {
             to="/#top"
             className="group flex min-h-10 items-center gap-2.5 whitespace-nowrap py-2 text-body font-medium tracking-tight"
           >
-            <span
+            <svg
               aria-hidden
-              className="h-4 w-4 rounded-sm bg-ink transition-transform duration-500 ease-out-expo group-hover:rotate-90"
-            />
+              viewBox="0 0 32 32"
+              className="h-6 w-6 transition-transform duration-500 ease-out-expo group-hover:rotate-90"
+            >
+              <rect width="32" height="32" rx="6" className="fill-panel" />
+              <path
+                d="M19.2 10.2c-1-.9-2.3-1.4-3.9-1.4-3 0-4.9 1.6-4.9 3.9 0 2 1.3 3.1 4.1 3.8l1.4.4c1.5.4 2.1.9 2.1 1.8 0 1.1-1 1.8-2.6 1.8-1.5 0-2.7-.5-3.6-1.5"
+                fill="none"
+                strokeWidth="2.3"
+                strokeLinecap="round"
+                className="stroke-accent"
+              />
+              <rect x="21.4" y="19.6" width="3.4" height="3.4" className="fill-accent" />
+            </svg>
             {PROFILE.name}
           </Link>
 
@@ -116,6 +128,7 @@ export default function Nav() {
           </ul>
 
           <div className="flex items-center gap-2">
+            <ThemeToggle />
             <a href={PROFILE.resume} target="_blank" rel="noreferrer" className="btn-ghost group hidden h-9 px-3 text-ui min-[375px]:inline-flex sm:px-4">
               Resume
               <span aria-hidden className="transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5">
@@ -141,7 +154,7 @@ export default function Nav() {
               aria-expanded={open}
               aria-controls="mobile-menu"
               aria-label={open ? 'Close menu' : 'Open menu'}
-              className="flex h-10 w-10 items-center justify-center rounded-full border border-line lg:hidden"
+              className="flex h-10 w-10 items-center justify-center rounded-md border border-line lg:hidden"
             >
               <span className="relative block h-3 w-4">
                 <span

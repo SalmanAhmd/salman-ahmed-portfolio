@@ -180,7 +180,7 @@ export default function CaseStudy() {
             <div className="max-lg:sticky max-lg:top-[calc(var(--nav-h)+8px)] max-lg:z-10 max-lg:order-first lg:sticky lg:top-[calc(var(--nav-h)+32px)]">
               <Reveal delay={120}>
                 <div
-                  className="rounded-xl border border-line-dark bg-panel-raised p-4 max-lg:h-60 max-lg:overflow-y-auto max-lg:shadow-[0_12px_24px_-12px_rgba(0,0,0,0.6)] sm:p-8"
+                  className="rounded-lg border border-line-dark bg-panel-raised p-4 max-lg:h-60 max-lg:overflow-y-auto max-lg:shadow-[0_12px_24px_-12px_rgba(0,0,0,0.6)] sm:p-8"
                   aria-live="polite"
                 >
                   <div className="flex items-center justify-between">

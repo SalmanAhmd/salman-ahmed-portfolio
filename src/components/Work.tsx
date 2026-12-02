@@ -171,7 +171,7 @@ function ProjectRow({ project, defaultOpen, index }: { project: Project; default
             </div>
 
             <div className="md:col-span-5">
-              <div className="rounded-xl border border-line bg-paper-raised p-6">
+              <div className="rounded-lg border border-line bg-paper-raised p-6">
                 {project.stack?.length ? (
                   <>
                     <p className="label">Technology</p>

@@ -467,7 +467,7 @@ export default function GitHubActivity() {
               </div>
             ) : status === 'fallback' ? (
               <div className="mt-7">
-                <div className="max-h-[520px] overflow-y-auto rounded-xl border border-line-dark bg-panel">
+                <div className="max-h-[520px] overflow-y-auto rounded-lg border border-line-dark bg-panel">
                   <img
                     src={imageSrc}
                     alt={`GitHub contribution graph for ${GITHUB_ACTIVITY.username} from ${
