@@ -766,7 +766,7 @@ const ALL_POSTS: BlogPostSource[] = [
       'A new product line launched end to end by a team of three, because the platform underneath it was built from modules rather than one-off screens.',
     date: '2026-12-02',
     tags: ['Frontend Architecture', 'Product Delivery', 'Team Development'],
-    // draft: true,
+    draft: true,
     body: [
       'Early at FynTune I led a team of three to ship Travel Insurance, a new insurance line, end to end in three months. People tend to hear that number and assume the story is about speed. I think it is mostly a story about what had been built before the project started, and about a handful of decisions that kept the project from fighting the platform.',
       'By then the platform already had 80+ business modules: claims, policy administration, enrollment, wellness and hospital discovery. None of those were written for travel. But a travel policy still needs someone to buy it, see it, change it and claim against it. Most of the work was recognizing which existing modules already answered those needs, and which parts of the product were genuinely new.',
@@ -965,7 +965,7 @@ const ALL_POSTS: BlogPostSource[] = [
   },
   {
     slug: 'splitting-hundreds-of-routes',
-    draft: true,
+    // draft: true,
     title: 'Splitting hundreds of React routes without breaking navigation',
     summary:
       'Route-level code splitting is more than a build optimization. It requires understanding feature boundaries, loading behavior, and how users move through the application.',
@@ -994,7 +994,7 @@ const ALL_POSTS: BlogPostSource[] = [
   },
   {
     slug: 'react-16-to-18-migration',
-    draft: true,
+    // draft: true,
     title: 'Modernizing React in a production application that cannot stop shipping',
     summary:
       'Framework modernization is a sequencing problem as much as a technical one. The challenge is improving the foundation without unnecessarily disrupting ongoing product development.',
@@ -1078,7 +1078,7 @@ const ALL_POSTS: BlogPostSource[] = [
   },
   {
     slug: 'shipping-react-native-applications',
-    draft: true,
+    // draft: true,
     title: 'Shipping React Native applications with a frontend engineering mindset',
     summary:
       'React Native allows web engineers to apply familiar component-based concepts to mobile development, but successful delivery still requires understanding platform-specific constraints.',
@@ -1107,7 +1107,7 @@ const ALL_POSTS: BlogPostSource[] = [
   },
   {
     slug: 'cra-to-vite-migration',
-    draft: true,
+    // draft: true,
     title: 'Moving from Create React App to Vite: modernization beyond tooling',
     summary:
       'Changing build tools affects the development workflow, dependency compatibility, and production delivery. A migration should improve the engineering foundation without creating unnecessary risk.',
@@ -1163,7 +1163,7 @@ const ALL_POSTS: BlogPostSource[] = [
   },
   {
     slug: 'building-reusable-feature-modules',
-    draft: true,
+    // draft: true,
     title: 'Building reusable feature modules in a growing React application',
     summary:
       'Reusable architecture is not about extracting every component. It is about identifying stable responsibilities and defining boundaries that make features easier to evolve.',
@@ -1191,7 +1191,7 @@ const ALL_POSTS: BlogPostSource[] = [
   },
   {
     slug: 'frontend-engineering-beyond-components',
-    draft: true,
+    // draft: true,
     title: 'Frontend engineering is more than building components',
     summary:
       'The difficult part of enterprise frontend development is often not rendering a screen, but coordinating business rules, data, permissions, architecture, and change.',
