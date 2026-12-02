@@ -65,7 +65,7 @@ export default function Blog() {
           </ul>
         ) : (
           <Reveal delay={240}>
-            <div className="mt-14 rounded-xl border border-dashed border-line-strong bg-paper-raised/60 p-8">
+            <div className="mt-14 rounded-lg border border-dashed border-line-strong bg-paper-raised/60 p-8">
               <p className="label">Coming soon</p>
               <p className="mt-4 max-w-xl text-body leading-relaxed text-ink-muted">
                 No published articles yet. The first notes will appear here.

@@ -19,7 +19,7 @@ export default function Notes() {
             <div className="sm:col-span-5">
               <Link
                 to="/blog"
-                className="group block rounded-xl border border-line bg-paper-raised p-6 transition-all duration-300 ease-out-expo hover:border-line-strong hover:shadow-[0_18px_50px_-32px_rgba(15, 17, 20,0.45)]"
+                className="group block rounded-lg border border-line bg-paper-raised p-6 transition-all duration-300 ease-out-expo hover:border-line-strong hover:shadow-[0_18px_50px_-32px_rgba(14,26,19,0.45)]"
               >
                 <div>
                   <div className="flex items-center justify-between">

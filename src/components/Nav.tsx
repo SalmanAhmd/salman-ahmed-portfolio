@@ -1,3 +1,4 @@
+import ThemeToggle from './ThemeToggle'
 import { useEffect, useRef, useState } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 import { NAV_LINKS, PROFILE, SECTION_NUMBERS } from '../data/content'
@@ -116,6 +117,7 @@ export default function Nav() {
           </ul>
 
           <div className="flex items-center gap-2">
+            <ThemeToggle />
             <a href={PROFILE.resume} target="_blank" rel="noreferrer" className="btn-ghost group hidden h-9 px-3 text-ui min-[375px]:inline-flex sm:px-4">
               Resume
               <span aria-hidden className="transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5">
@@ -141,7 +143,7 @@ export default function Nav() {
               aria-expanded={open}
               aria-controls="mobile-menu"
               aria-label={open ? 'Close menu' : 'Open menu'}
-              className="flex h-10 w-10 items-center justify-center rounded-full border border-line lg:hidden"
+              className="flex h-10 w-10 items-center justify-center rounded-md border border-line lg:hidden"
             >
               <span className="relative block h-3 w-4">
                 <span

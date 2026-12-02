@@ -19,7 +19,7 @@ export default function HeroVisual() {
       onPointerEnter={() => setHovering(true)}
       onPointerLeave={() => setHovering(false)}
       className="relative overflow-hidden rounded-2xl border border-line-dark bg-panel p-5 sm:p-7"
-      style={{ boxShadow: '0 30px 60px -40px rgba(10,11,14,0.55)' }}
+      style={{ boxShadow: '0 30px 60px -40px rgba(5,10,7,0.55)' }}
     >
       <div aria-hidden className="grid-bg-dark pointer-events-none absolute inset-0 opacity-50 [background-size:36px_36px]" />
 

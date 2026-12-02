@@ -12,8 +12,8 @@ export default function Hero() {
         <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-14">
           <div className="lg:col-span-7">
             <Reveal immediate>
-              <p className="inline-flex items-center gap-2.5 rounded-full border border-line bg-paper-raised px-3.5 py-1.5">
-                <span aria-hidden className="h-1.5 w-1.5 rounded-full bg-accent" />
+              <p className="inline-flex items-center gap-2.5">
+                <span aria-hidden className="h-2 w-2 bg-accent" />
                 <span className="label text-ink-muted">
                   {PROFILE.experience}
                 </span>
@@ -29,7 +29,7 @@ export default function Hero() {
                     </span>
                   ) : (
                     <span key={line} className="block">
-                      {line} <em className="font-serif italic text-accent">{HERO.emphasis}</em>.
+                      {line} <em className="mark">{HERO.emphasis}</em>.
                     </span>
                   ),
                 )}

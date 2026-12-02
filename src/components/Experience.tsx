@@ -24,7 +24,7 @@ export default function Experience() {
           <div className="lg:col-span-4">
             <div className="lg:sticky lg:top-[calc(var(--nav-h)+40px)]">
               <Reveal>
-                <div className="rounded-xl border border-line bg-paper-raised p-6 sm:p-7">
+                <div className="rounded-lg border border-line bg-paper-raised p-6 sm:p-7">
                   <p className="label">Current</p>
                   <p className="mt-3 text-xl font-medium tracking-tight">{PROFILE.company}</p>
                   <p className="mt-1 text-body text-ink-muted">{PROFILE.role}</p>
@@ -92,7 +92,7 @@ export default function Experience() {
             </ul>
 
             <Reveal delay={120}>
-              <details className="group/timeline mt-10 rounded-xl border border-line bg-paper-raised">
+              <details className="group/timeline mt-10 rounded-lg border border-line bg-paper-raised">
                 <summary className="flex min-h-14 cursor-pointer list-none items-center justify-between gap-4 px-6 py-4 sm:px-7 [&::-webkit-details-marker]:hidden">
                   <span>
                     <span className="label block">Career timeline</span>

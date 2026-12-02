@@ -1,26 +1,26 @@
 ---
 name: Salman Ahmed Ansari — Portfolio
-description: An engineer's portfolio set like a technical monograph: cool paper, ink, one cobalt signal.
+description: An engineer's portfolio set like a technical monograph: green-tinted paper, forest ink, one lime signal.
 colors:
-  ink: "#0f1114"
-  ink-soft: "#181b20"
-  ink-muted: "#4f5560"
-  ink-faint: "#6a707b"
-  paper: "#f5f6f7"
-  paper-raised: "#ffffff"
-  paper-sunk: "#eceef0"
-  line: "#dfe2e6"
-  line-strong: "#c8ccd2"
-  line-dark: "#23262c"
-  panel: "#0a0b0e"
-  panel-raised: "#121419"
-  accent: "#1093ff"
-  accent-soft: "#008cff"
-  accent-deep: "#123c86"
-  accent-tint: "#e8eefa"
-  panel-wire: "#2b2f37"
-  panel-node: "#4a505c"
-  panel-caption: "#818793"
+  ink: "#0e1a13"
+  ink-soft: "#1a2b21"
+  ink-muted: "#46584c"
+  ink-faint: "#5d6e62"
+  paper: "#f1f3ea"
+  paper-raised: "#fafbf5"
+  paper-sunk: "#e6e9dc"
+  line: "#d6dccb"
+  line-strong: "#bcc5ae"
+  line-dark: "#203a2b"
+  panel: "#0b1a12"
+  panel-raised: "#12261b"
+  accent: "#b9ea1f"
+  accent-soft: "#c9f53b"
+  accent-deep: "#3f5f0a"
+  accent-tint: "#e3efbd"
+  panel-wire: "#2a4033"
+  panel-node: "#4a6354"
+  panel-caption: "#8ba294"
   terminal: "oklch(80% 0.15 80)"
   terminal-bright: "oklch(87% 0.13 85)"
   terminal-pale: "oklch(92% 0.08 88)"
@@ -29,25 +29,25 @@ colors:
   alert: "oklch(71.2% 0.194 13.428)"
 typography:
   display:
-    fontFamily: "Inter Variable, Inter, ui-sans-serif, system-ui, sans-serif"
+    fontFamily: "Schibsted Grotesk Variable, Schibsted Grotesk, ui-sans-serif, system-ui, sans-serif"
     fontSize: "4.4rem"
     fontWeight: 500
     lineHeight: 1.02
     letterSpacing: "-0.045em"
   headline:
-    fontFamily: "Inter Variable, Inter, ui-sans-serif, system-ui, sans-serif"
+    fontFamily: "Schibsted Grotesk Variable, Schibsted Grotesk, ui-sans-serif, system-ui, sans-serif"
     fontSize: "3.4rem"
     fontWeight: 500
     lineHeight: 1.06
     letterSpacing: "-0.045em"
   display-mobile:
-    fontFamily: "Inter Variable, Inter, ui-sans-serif, system-ui, sans-serif"
+    fontFamily: "Schibsted Grotesk Variable, Schibsted Grotesk, ui-sans-serif, system-ui, sans-serif"
     fontSize: "2.6rem"
     fontWeight: 500
     lineHeight: 1.02
     letterSpacing: "-0.045em"
   headline-mobile:
-    fontFamily: "Inter Variable, Inter, ui-sans-serif, system-ui, sans-serif"
+    fontFamily: "Schibsted Grotesk Variable, Schibsted Grotesk, ui-sans-serif, system-ui, sans-serif"
     fontSize: "2rem"
     fontWeight: 500
     lineHeight: 1.06
@@ -61,27 +61,27 @@ typography:
     fontWeight: 400
     lineHeight: 1.375
   lead:
-    fontFamily: "Inter Variable, Inter, ui-sans-serif, system-ui, sans-serif"
+    fontFamily: "Schibsted Grotesk Variable, Schibsted Grotesk, ui-sans-serif, system-ui, sans-serif"
     fontSize: "17px"
     fontWeight: 400
     lineHeight: 1.625
   body-lg:
-    fontFamily: "Inter Variable, Inter, ui-sans-serif, system-ui, sans-serif"
+    fontFamily: "Schibsted Grotesk Variable, Schibsted Grotesk, ui-sans-serif, system-ui, sans-serif"
     fontSize: "1.125rem"
     fontWeight: 400
     lineHeight: 1.625
   body:
-    fontFamily: "Inter Variable, Inter, ui-sans-serif, system-ui, sans-serif"
+    fontFamily: "Schibsted Grotesk Variable, Schibsted Grotesk, ui-sans-serif, system-ui, sans-serif"
     fontSize: "15px"
     fontWeight: 400
     lineHeight: 1.6
   small:
-    fontFamily: "Inter Variable, Inter, ui-sans-serif, system-ui, sans-serif"
+    fontFamily: "Schibsted Grotesk Variable, Schibsted Grotesk, ui-sans-serif, system-ui, sans-serif"
     fontSize: "14.5px"
     fontWeight: 400
     lineHeight: 1.6
   ui:
-    fontFamily: "Inter Variable, Inter, ui-sans-serif, system-ui, sans-serif"
+    fontFamily: "Schibsted Grotesk Variable, Schibsted Grotesk, ui-sans-serif, system-ui, sans-serif"
     fontSize: "13.5px"
     fontWeight: 400
   mono-link:
@@ -148,10 +148,10 @@ components:
 
 The site reads like a well-made technical monograph: a cool off-white page, near-black ink, hairline rules, and figures labelled the way an engineer labels a diagram ("fig. 01 — application topology"). Architecture is shown, not just described: layered diagrams, numbered sections and dark instrument panels carry the case study. Craft shows in restraint: tight display tracking, one serif italic word per headline, and motion that settles in rather than performs.
 
-Density is editorial: generous section spacing, a 1180px column, running prose held to `.measure` (60ch, about 75–80 Inter characters). Color is almost absent; the cobalt accent is a signal used for the one thing on a screen that should catch the eye (an active nav underline, the italic word, a section number).
+Density is editorial: generous section spacing, a 1180px column, running prose held to `.measure` (60ch, about 75–80 Inter characters). Color is almost absent; the lime accent is a signal used for the one thing on a screen that should catch the eye (an active nav underline, the italic word, a section number).
 
 **Key Characteristics:**
-- Paper-and-ink neutrals with a single cobalt accent.
+- Paper-and-ink neutrals with a single lime accent.
 - Inter for structure, Instrument Serif italic for a single emphasized word, JetBrains Mono for labels and metadata.
 - Numbered sections with a mono eyebrow and a hairline rule running to the edge.
 - Dark `panel` surfaces as "instrument" moments inside the light page.
@@ -159,11 +159,11 @@ Density is editorial: generous section spacing, a 1180px column, running prose h
 
 ## Colors
 
-Cool neutrals do almost all the work; one cobalt marks what matters.
+Cool neutrals do almost all the work; one lime marks what matters.
 
 ### Primary
-- **Cobalt** (accent): the signal. Active nav underline, scroll-progress bar, the serif italic emphasis word, focus outlines. Use at display sizes or as a non-text mark.
-- **Deep Cobalt** (accent-deep): accent for small text (section numbers, inline links in labels) where Cobalt would fail contrast.
+- **Lime** (accent): the signal. Active nav underline, scroll-progress bar, the serif italic emphasis word, focus outlines. Use at display sizes or as a non-text mark.
+- **Deep Lime** (accent-deep): accent for small text (section numbers, inline links in labels) where Lime would fail contrast.
 - **Ember** (accent-soft): accent on dark panels, where it needs more luminance.
 - **Clay Wash** (accent-tint): faint accent background for highlights and selected states.
 
@@ -187,9 +187,9 @@ Used only on `/play` and its teaser card, where the site steps into a retro term
 - **Fault Red** (alert): the game-over dot. Snake food uses Ember (accent-soft) so the brand accent survives inside the game.
 
 ### Named Rules
-**The One Signal Rule.** Cobalt appears on a small fraction of any screen. If two cobalt things compete in one viewport, one of them is wrong. Metric suffixes (M+, +) stay neutral so the active layer or italic word is the signal.
+**The One Signal Rule.** Lime appears on a small fraction of any screen. If two lime things compete in one viewport, one of them is wrong. Metric suffixes (M+, +) stay neutral so the active layer or italic word is the signal.
 
-**The Small-Accent Rule.** Cobalt passes AA on paper (about 6.8:1) and with white text (about 7.3:1), but only about 2.7:1 on dark panels: on panels use Soft Cobalt (accent-soft). Deep Cobalt is for small labels that need extra weight.
+**The Small-Accent Rule.** Lime passes AA on paper (about 6.8:1) and with white text (about 7.3:1), but only about 2.7:1 on dark panels: on panels use Soft Lime (accent-soft). Deep Lime is for small labels that need extra weight.
 
 ## Typography
 
@@ -251,10 +251,10 @@ Soft geometry on the Tailwind radius scale: pill buttons (`rounded-full`), 12px 
 - Pressed Paper well, Hairline border, 6px radius, mono 11px Graphite text. Used for stack items and tech tags.
 
 ### Navigation
-- Fixed, transparent at top; after 12px of scroll gains a Hairline bottom border and an 85% paper blur. Links are 13.5px Graphite and turn ink on hover; the active section gets a 1px Cobalt underline that scales in from the left. A 1px accent progress bar runs along the bottom edge. Mobile: full-screen paper sheet with 30px links, numbered in mono, staggered in.
+- Fixed, transparent at top; after 12px of scroll gains a Hairline bottom border and an 85% paper blur. Links are 13.5px Graphite and turn ink on hover; the active section gets a 1px Lime underline that scales in from the left. A 1px accent progress bar runs along the bottom edge. Mobile: full-screen paper sheet with 30px links, numbered in mono, staggered in.
 
 ### Section Eyebrow (signature)
-- Mono uppercase label: section number in Deep Cobalt, label in Pencil, then a Hairline that fills the remaining width. Numbers come from `SECTION_NUMBERS`.
+- Mono uppercase label: section number in Deep Lime, label in Pencil, then a Hairline that fills the remaining width. Numbers come from `SECTION_NUMBERS`.
 
 ### Instrument Panel (signature)
 - Instrument Black surface with Panel Rule borders, mono captions styled as figure labels, Ember accents and small status dots. Used for the case-study diagram, GitHub activity, hero visual and the Play terminal.
@@ -269,7 +269,13 @@ Soft geometry on the Tailwind radius scale: pill buttons (`rounded-full`), 12px 
 
 ### Don't:
 - **Don't** add arbitrary hex values or new accent hues.
-- **Don't** put white text on Cobalt at body sizes, or use Cobalt for text under 18px.
+- **Don't** put white text on Lime at body sizes, or use Lime for text under 18px.
 - **Don't** set functional text below 11px.
 - **Don't** use more than one serif italic word per headline.
 - **Don't** add resting shadows to cards; use a Hairline border.
+
+## Theme update: Forest ink + lime
+
+- Palette is now green-tinted paper and forest ink with one lime accent (`accent` #b9ea1f). Lime fails as text on paper, so the serif italic emphasis word is a highlighter mark (`.mark`: lime bar behind ink text); in dark mode it is plain lime text. Small accent text uses `accent-deep` (olive on light, lime on dark).
+- Light is the default. `[data-theme='dark']` on `<html>` overrides the same tokens in `src/index.css`; the inline script in `index.html` applies the saved choice before paint and `ThemeToggle` (in the nav) writes it. Panels stay dark in both themes.
+- Shapes: buttons and chips are `rounded-md`, cards `rounded-lg` (no pills). Sans is Schibsted Grotesk.

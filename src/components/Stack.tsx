@@ -23,7 +23,7 @@ export default function Stack() {
               <Reveal
                 key={group.group}
                 delay={gi * 70}
-                className={`${span} rounded-xl border border-line bg-paper-raised p-5 sm:p-6`}
+                className={`${span} rounded-lg border border-line bg-paper-raised p-5 sm:p-6`}
               >
                 <div className="flex items-baseline justify-between gap-3">
                   <h3 className="text-body font-medium tracking-tight">{group.group}</h3>
