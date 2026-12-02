@@ -28,11 +28,11 @@
   --color-panel-caption: #8ba294;
 
   /* Terminal world: /play and its teaser */
-  --color-terminal: oklch(80% 0.15 80);
-  --color-terminal-bright: oklch(87% 0.13 85);
-  --color-terminal-pale: oklch(92% 0.08 88);
-  --color-terminal-dim: oklch(72% 0.14 75);
-  --color-terminal-bg: #101113;
+  --color-terminal: oklch(80% 0.16 160);
+  --color-terminal-bright: oklch(88% 0.15 160);
+  --color-terminal-pale: oklch(93% 0.08 160);
+  --color-terminal-dim: oklch(68% 0.13 160);
+  --color-terminal-bg: #07120c;
   --color-alert: oklch(71.2% 0.194 13.428);
 
   /* Type ramp (display and headline sizes live in .headline-* below) */

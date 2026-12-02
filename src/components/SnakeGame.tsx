@@ -178,7 +178,7 @@ export default function SnakeGame() {
   }[game.status]
 
   return (
-    <section className="overflow-hidden rounded-xl border border-line-dark bg-terminal-bg text-white shadow-[0_24px_70px_-38px_rgba(0,0,0,0.65)]">
+    <section className="overflow-hidden rounded-lg border border-line-dark bg-terminal-bg text-white shadow-[0_24px_70px_-38px_rgba(0,0,0,0.65)]">
       <div className="border-b border-line-dark px-5 py-5 sm:px-7">
         <div className="flex flex-wrap items-start justify-between gap-5">
           <div>
@@ -191,7 +191,7 @@ export default function SnakeGame() {
             <span
               aria-hidden
               className={`h-1.5 w-1.5 rounded-full ${
-                game.status === 'RUNNING' ? 'bg-terminal shadow-[0_0_8px_rgba(245,180,60,0.8)]' :
+                game.status === 'RUNNING' ? 'bg-terminal shadow-[0_0_8px_rgba(60,230,150,0.8)]' :
                   game.status === 'GAME OVER' ? 'bg-alert' : 'bg-white/35'
               }`}
             />
@@ -237,13 +237,13 @@ export default function SnakeGame() {
               return (
                 <span key={index} aria-hidden className="flex items-center justify-center p-[1px]">
                   {type === 'body' ? (
-                    <span className="h-full w-full rounded-xs bg-terminal-dim/75 shadow-[0_0_8px_rgba(217,150,30,0.16)]" />
+                    <span className="h-full w-full rounded-xs bg-terminal-dim/75 shadow-[0_0_8px_rgba(40,200,130,0.16)]" />
                   ) : type === 'head' ? (
-                    <span className="flex h-full w-full items-center justify-center rounded-sm bg-terminal-bright shadow-[0_0_12px_rgba(252,211,120,0.45)]">
+                    <span className="flex h-full w-full items-center justify-center rounded-sm bg-terminal-bright shadow-[0_0_12px_rgba(120,245,190,0.45)]">
                       <span className="h-1 w-1 rounded-full bg-terminal-bg" />
                     </span>
                   ) : type === 'food' ? (
-                    <span className="h-[58%] w-[58%] rotate-45 rounded-xs bg-accent-soft shadow-[0_0_12px_rgba(0,140,255,0.42)]" />
+                    <span className="h-[58%] w-[58%] rotate-45 rounded-xs bg-accent-soft shadow-[0_0_12px_rgba(201,245,59,0.5)]" />
                   ) : null}
                 </span>
               )

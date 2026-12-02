@@ -21,11 +21,11 @@ colors:
   panel-wire: "#2a4033"
   panel-node: "#4a6354"
   panel-caption: "#8ba294"
-  terminal: "oklch(80% 0.15 80)"
-  terminal-bright: "oklch(87% 0.13 85)"
-  terminal-pale: "oklch(92% 0.08 88)"
-  terminal-dim: "oklch(72% 0.14 75)"
-  terminal-bg: "#101113"
+  terminal: "oklch(80% 0.16 160)"
+  terminal-bright: "oklch(88% 0.15 160)"
+  terminal-pale: "oklch(93% 0.08 160)"
+  terminal-dim: "oklch(68% 0.13 160)"
+  terminal-bg: "#07120c"
   alert: "oklch(71.2% 0.194 13.428)"
 typography:
   display:
@@ -184,7 +184,7 @@ Used only on `/play` and its teaser card, where the site steps into a retro term
 - **Phosphor** (terminal): status text, live dot, focus ring.
 - **Bright Phosphor** (terminal-bright), **Pale Phosphor** (terminal-pale), **Dim Phosphor** (terminal-dim): snake head, button text, snake body.
 - **CRT Black** (terminal-bg): the board and teaser surface.
-- **Fault Red** (alert): the game-over dot. Snake food uses Ember (accent-soft) so the brand accent survives inside the game.
+- **Fault Red** (alert): the game-over dot. Snake food uses lime (accent-soft) so the brand accent survives inside the game.
 
 ### Named Rules
 **The One Signal Rule.** Lime appears on a small fraction of any screen. If two lime things compete in one viewport, one of them is wrong. Metric suffixes (M+, +) stay neutral so the active layer or italic word is the signal.
