@@ -357,7 +357,7 @@ const ALL_CASE_PAGES: CasePageSource[] = [
     summary:
       'A 14-minute production build now takes roughly 10 seconds. It took two Vite moves and a dead-code audit, and each step was separate, so a problem always had a short list of causes.',
     facts: [
-      { label: 'Production build', value: '14 minutes to 3 (Create React App to Vite 6), then to roughly 10 seconds (Vite 6 to 8)' },
+      { label: 'Production build', value: '14 minutes to 3 (Create React App to Vite 6), later 2.4 minutes to roughly 10 seconds (Vite 6 to 8)' },
       { label: 'Build output', value: '16MB to 6MB (Vite upgrade plus dead-code removal)' },
       { label: 'Dead code removed', value: '~513 files, 83.6k lines' },
       { label: 'Dev server startup', value: '45% faster (Create React App to Vite 6)' },
@@ -472,7 +472,7 @@ export const CASE_PAGES: CasePage[] = ALL_CASE_PAGES.filter((page) => !page.draf
 
 /** Role progression at FynTune, shown on the Experience card. Facts mirror JOURNEY. */
 export const CAREER_LADDER = [
-  { year: '2020', role: 'Founding frontend engineer', note: 'One of three engineers' },
+  { year: '2020', role: 'Founding React Developer', note: 'One of three engineers' },
   { year: '2023', role: 'Senior ReactJS Developer', note: 'Promoted' },
   { year: '2026', role: 'Sr. Lead Engineer, Frontend', note: 'Promoted, leads a team of nine' },
 ] as const
@@ -484,7 +484,7 @@ export const CAREER_LADDER = [
 export const JOURNEY = [
   {
     year: '2020',
-    title: 'Joined FynTune as a founding frontend engineer',
+    title: 'Joined FynTune as Founding React Developer',
     note: 'One of three engineers building a digital insurance and employee benefits platform from the ground up.',
   },
   {
@@ -533,6 +533,11 @@ export const JOURNEY = [
     note: 'Split the two applications into independent repositories along clear architectural boundaries.',
   },
   {
+    year: '',
+    title: 'Create React App to Vite',
+    note: 'Moved the platform to Vite 6 and cut production builds from 14 minutes to 3.',
+  },
+  {
     year: '2026',
     title: 'Promoted to Sr. Lead Engineer, Frontend',
     note: 'Leading 9 React engineers across architecture, engineering standards and delivery execution.',
@@ -575,7 +580,7 @@ export const STACK: { group: string; caption: string; items: StackItem[] }[] = [
       { name: 'React', note: 'Primary environment since 2020, on React 19 in production' },
       { name: 'React Native', note: 'Production mobile applications' },
       { name: 'JavaScript', note: 'Deep, everyday fluency' },
-      { name: 'TypeScript', note: 'React Native apps and product builds' },
+      { name: 'TypeScript', note: 'Daily use, including React Native apps' },
       { name: 'Vite', note: 'CRA → Vite migration, then Vite 8' },
     ],
   },
