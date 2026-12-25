@@ -17,7 +17,7 @@ A personal portfolio that shows how Salman thinks about and builds frontend syst
 
 ## Positioning
 
-Craft and engineering in equal weight. The site itself is meant as evidence: an interface built with visual and interaction care, carrying real architecture work behind it (a multi-tenant InsurTech platform: 9M+ users, 12 insurance organizations, 300+ modules, 450+ routes). A generic developer portfolio shows a screenshot grid; this one explains systems and proves craft in its own build.
+Craft and engineering in equal weight. The site itself is meant as evidence: an interface built with visual and interaction care, carrying real architecture work behind it (a multi-tenant InsurTech platform: 9M+ users, 12 client organizations (11 insurance brokers, 1 insurer), 300+ modules, 550+ routes). A generic developer portfolio shows a screenshot grid; this one explains systems and proves craft in its own build.
 
 ## Operating Context
 

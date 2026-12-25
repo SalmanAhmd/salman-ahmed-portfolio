@@ -93,7 +93,7 @@ export const SECTION_COPY = {
     label: 'Engineering stack',
     title: 'The instruments, honestly labeled.',
     intro:
-      'No bars, no percentages. Just the tools I work with, with a note on where each one earns its place.',
+      'No bars, no percentages. Just the tools I work with daily, with a note on where each one earns its place.',
   },
   notes: {
     label: 'Notes',
@@ -180,7 +180,7 @@ export const CASE_STUDY = {
   title: 'Employee Benefit Platform',
   lead: 'Designing and scaling a multi-tenant employee benefits platform at FynTune.',
   intro:
-    'One shared React core serving many insurance organizations their products, branding, permissions and rules, without a full fork for each one. The scale numbers below are only interesting because of what they force architecturally: every one of them changes how you load, split and structure a frontend.',
+    'One shared React core serving insurance brokers and an insurer, each with their own products, branding, permissions and rules, without a full fork for each one. The scale numbers below are only interesting because of what they force architecturally: every one of them changes how you load, split and structure a frontend.',
   stack: ['Multi-tenant', 'React', 'JavaScript', 'React Router', 'Vite', 'Lazy loading'],
 } as const
 
@@ -195,9 +195,9 @@ export const CASE_METRICS = [
   {
     value: 12,
     suffix: '',
-    label: 'insurance organizations',
+    label: 'client organizations',
     meaning:
-      'Tenants with different branding, products, permissions and rules, served from shared code instead of twelve forks.',
+      '11 insurance brokers and 1 insurer, each with different branding, products, permissions and rules, served from shared code instead of twelve forks.',
   },
   {
     value: 300,
@@ -207,7 +207,7 @@ export const CASE_METRICS = [
       'Feature units with defined entry points and dependencies, so a screen composes modules instead of owning them.',
   },
   {
-    value: 450,
+    value: 550,
     suffix: '+',
     label: 'routes',
     meaning:
@@ -242,7 +242,7 @@ export const CASE_LAYERS = [
     title: 'Feature Modules',
     meta: '300+ units',
     detail:
-      'Business workflows live here: enrollment, claims, benefits, admin tooling. Each module exposes a narrow surface and declares its own dependencies, which is what keeps a 450+ route application navigable for the team building it.',
+      'Business workflows live here: enrollment, claims, benefits, admin tooling. Each module exposes a narrow surface and declares its own dependencies, which is what keeps a 550+ route application navigable for the team building it.',
   },
   {
     id: 'shared',
@@ -278,7 +278,7 @@ export const CASE_CHALLENGES = [
     body: 'The client renders from capabilities it is given, not roles it assumes. Blocks, actions and routes appear only where the permission engine allows them.',
   },
   {
-    title: '450+ routes, loaded on demand',
+    title: '550+ routes, loaded on demand',
     body: 'Routes organized around feature ownership, with route-level code splitting, lazy loading and React Suspense keeping first paint small, and render cost reviewed continuously.',
   },
   {
@@ -287,7 +287,7 @@ export const CASE_CHALLENGES = [
   },
   {
     title: 'Modernization without a freeze',
-    body: 'React 16 → 18, Create React App → Vite, Vite 6 → 8, and React Hook Form v5 → v7 behind an internal adapter, staged so product delivery never stopped.',
+    body: 'React 16 → 18 → 19, Create React App → Vite, Vite 6 → 8, and React Hook Form v5 → v7 behind an internal adapter, staged so product delivery never stopped.',
   },
   {
     title: 'Dead code and duplication at scale',
@@ -332,7 +332,7 @@ const ALL_CASE_PAGES: CasePageSource[] = [
     // extend the core, and whether FynTune is fine with the structure being described.
     draft: true,
     facts: [
-      { label: 'Platform', value: '9M+ users, 12 insurance organizations' },
+      { label: 'Platform', value: '9M+ users, 11 insurance brokers and 1 insurer' },
       { label: 'Structure', value: 'One core repository, extended by client repositories' },
     ],
     sections: [
@@ -355,12 +355,12 @@ const ALL_CASE_PAGES: CasePageSource[] = [
     slug: 'modernizing-the-build',
     title: 'Modernizing a React build in stages',
     summary:
-      'Create React App to Vite, then Vite 6 to 8, with a dead-code audit alongside. Each step was separate, so a problem always had a short list of causes.',
+      'A 14-minute production build now takes roughly 10 seconds. It took two Vite moves and a dead-code audit, and each step was separate, so a problem always had a short list of causes.',
     facts: [
-      { label: 'Production build', value: 'Roughly 10 seconds after Vite 8' },
+      { label: 'Production build', value: '14 minutes to 3 (Create React App to Vite 6), then to roughly 10 seconds (Vite 6 to 8)' },
       { label: 'Build output', value: '16MB to 6MB (Vite upgrade plus dead-code removal)' },
       { label: 'Dead code removed', value: '~513 files, 83.6k lines' },
-      { label: 'Dev server startup', value: 'About 45% faster (earlier optimization work)' },
+      { label: 'Dev server startup', value: '45% faster (Create React App to Vite 6)' },
     ],
     sections: [
       {
@@ -555,10 +555,10 @@ export const JOURNEY = [
 
 /** Role, scope, leadership and delivery breadth. Architecture work is told once, in CASE_CHALLENGES. */
 export const EXPERIENCE_POINTS = [
-  'Own frontend architecture, engineering standards and delivery for a multi-tenant InsurTech platform serving 9M+ users across brokers, insurers, employers and employees: 300+ business modules and 450+ routes spanning 12 insurance organizations.',
+  'Own frontend architecture, engineering standards and delivery for a multi-tenant InsurTech platform serving 9M+ users across brokers, insurers, employers and employees: 300+ business modules and 550+ routes for 11 insurance brokers and 1 insurer.',
   'Partner with product leaders and enterprise clients (CEOs, CTOs and department heads) to turn complex insurance workflows into configurable solutions, owning delivery, production support and incident resolution.',
   'Delivered 180+ business modules across RFQ and plan management, E-Cashless claims, TPA portals, aviation insurance and flexible enrollment, integrating payment gateways, wellness platforms and TPAs.',
-  'Lead a team of 9 React engineers as a hands-on technical lead: technical design, code review, mentoring, sprint and release planning, and frontend interviews.',
+  'Helped grow the frontend team from 3 to 9 engineers and lead it hands-on: technical design, code review, mentoring, sprint and release planning, and frontend interviews.',
 ] as const
 
 /* ------------------------------------------------------------------ */
@@ -570,12 +570,12 @@ export type StackItem = { name: string; note?: string }
 export const STACK: { group: string; caption: string; items: StackItem[] }[] = [
   {
     group: 'Core',
-    caption: 'What I build with',
+    caption: 'The daily instruments',
     items: [
-      { name: 'React', note: 'Primary environment since 2020' },
+      { name: 'React', note: 'Primary environment since 2020, on React 19 in production' },
       { name: 'React Native', note: 'Production mobile applications' },
       { name: 'JavaScript', note: 'Deep, everyday fluency' },
-      { name: 'TypeScript', note: 'React Native work and side projects' },
+      { name: 'TypeScript', note: 'React Native apps and product builds' },
       { name: 'Vite', note: 'CRA → Vite migration, then Vite 8' },
     ],
   },
@@ -669,9 +669,9 @@ const ALL_PROJECTS: Project[] = [
     status: 'Ongoing',
     fromScratch: true,
     problem:
-      'Insurance organizations each need their own products, branding, permissions and rules, but maintaining separate frontends for every tenant does not scale in cost, quality or speed.',
+      'Insurance brokers and insurers each need their own products, branding, permissions and rules, but maintaining separate frontends for every tenant does not scale in cost, quality or speed.',
     solution:
-      'A multi-tenant React platform: tenant resolved at the shell, permissions read from the backend, business rules consumed as data, and 300+ feature modules composed into 450+ routes, with broker and insurer applications separated into independent repositories as it grew.',
+      'A multi-tenant React platform: tenant resolved at the shell, permissions read from the backend, business rules consumed as data, and 300+ feature modules composed into 550+ routes, with broker and insurer applications separated into independent repositories as it grew.',
     stack: ['React', 'JavaScript', 'Modular architecture', 'React Router', 'Vite', 'Testing'],
     challenge:
       'Keeping the system understandable as it grew: defining module boundaries, separating broker and insurer concerns, preventing tenant-specific conditionals from leaking everywhere, and holding performance steady across a route graph too large to load eagerly.',
@@ -1000,7 +1000,7 @@ const ALL_POSTS: BlogPostSource[] = [
     date: '2026-11-20',
     tags: ['Frontend Architecture', 'Maintainability', 'Build Performance'],
     body: [
-      'A frontend that starts with a few dozen screens feels fast to change. Years later, the platform I work on has 300+ business modules and 450+ routes serving 12 insurance organizations, and the same kind of change is harder in ways that are easy to underestimate. Nothing is broken. Every individual step is just a little slower than it used to be.',
+      'A frontend that starts with a few dozen screens feels fast to change. Years later, the platform I work on has 300+ business modules and 550+ routes serving 12 client organizations, and the same kind of change is harder in ways that are easy to underestimate. Nothing is broken. Every individual step is just a little slower than it used to be.',
       'That slow drift is the real enemy of a growing codebase. It rarely shows up as an incident. It shows up as builds that take longer, as reviews that need more context, as engineers hesitating before touching a file they do not recognize. Because nothing is on fire, it never gets scheduled, which is exactly why it needs deliberate attention.',
       'The first place I look is the feedback loop. How long does it take between making a change and knowing whether it worked? If that loop is slow, everything built on top of it is slow too. That is part of why moving from Create React App to Vite mattered, and why a later upgrade from Vite 6 to 8 was worth doing. After cleaning up, production builds take roughly ten seconds and initial build output dropped from 16MB to 6MB.',
       'The second place is code that no one needs. Dead files and duplicated logic cost something on every change, because every reader has to rule them out. A repo-wide audit with jscpd, unimported and knip removed about 513 files and 83.6k lines. The audit tools only produce candidates, and a person still has to decide what is safe, but the effect on day-to-day work was larger than the line count suggests.',
