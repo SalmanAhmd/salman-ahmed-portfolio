@@ -32,7 +32,7 @@ function ProjectLinks({ project }: { project: Project }) {
           </span>
         </a>
       ) : (
-        <p className="text-sm text-ink-faint">In production.</p>
+        <p className="text-sm text-ink-faint">{project.status}.</p>
       )}
 
       {project.demo ? (

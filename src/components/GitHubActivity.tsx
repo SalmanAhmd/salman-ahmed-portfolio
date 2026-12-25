@@ -539,6 +539,11 @@ export default function GitHubActivity() {
 
                     <div
                       ref={calendarRef}
+                      role="region"
+                      aria-label="Contribution calendar"
+                      // Scrolls sideways on small screens, so keyboard users must be able to focus it.
+                      // oxlint-disable-next-line jsx-a11y/no-noninteractive-tabindex
+                      tabIndex={0}
                       className="min-w-0 flex-1 overflow-x-auto pb-1 scrollbar-none [mask-image:linear-gradient(to_right,transparent,#000_20px)]"
                     >
                       <div className="min-w-max">

@@ -1,4 +1,4 @@
-import { POSTS, PROFILE } from './data/content'
+import { CASE_PAGES, POSTS, PROFILE } from './data/content'
 
 export const SITE_URL = 'https://salman-ahmed.site'
 
@@ -26,6 +26,15 @@ export function getPages(): PageMeta[] {
       type: 'profile',
       priority: 1,
     },
+    ...CASE_PAGES.map(
+      (page): PageMeta => ({
+        path: `/work/${page.slug}`,
+        title: `${page.title} — ${PROFILE.name}`,
+        description: page.summary,
+        type: 'article',
+        priority: 0.9,
+      }),
+    ),
     {
       path: '/blog',
       title: `Notes — ${PROFILE.name}`,

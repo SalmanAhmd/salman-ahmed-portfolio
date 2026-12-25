@@ -7,6 +7,7 @@ import Home from './pages/Home'
 // Home is the landing page and stays in the main bundle; the rest load on demand.
 const Blog = lazy(() => import('./pages/Blog'))
 const BlogPost = lazy(() => import('./pages/BlogPost'))
+const CasePage = lazy(() => import('./pages/CasePage'))
 const Play = lazy(() => import('./pages/Play'))
 const NotFound = lazy(() => import('./pages/NotFound'))
 
@@ -55,6 +56,7 @@ export default function App() {
           <Route path="/" element={<Home />} />
           <Route path="/blog" element={<Suspense fallback={null}><Blog /></Suspense>} />
           <Route path="/blog/:slug" element={<Suspense fallback={null}><BlogPost /></Suspense>} />
+          <Route path="/work/:slug" element={<Suspense fallback={null}><CasePage /></Suspense>} />
           <Route path="/play" element={<Suspense fallback={null}><Play /></Suspense>} />
           <Route path="*" element={<Suspense fallback={null}><NotFound /></Suspense>} />
         </Routes>
