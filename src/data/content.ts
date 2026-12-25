@@ -533,6 +533,11 @@ export const JOURNEY = [
     note: 'Split the two applications into independent repositories along clear architectural boundaries.',
   },
   {
+    year: '',
+    title: 'Create React App to Vite',
+    note: 'Moved the platform to Vite 6 and cut production builds from 14 minutes to 3.',
+  },
+  {
     year: '2026',
     title: 'Promoted to Sr. Lead Engineer, Frontend',
     note: 'Leading 9 React engineers across architecture, engineering standards and delivery execution.',
