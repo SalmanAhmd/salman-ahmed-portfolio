@@ -129,7 +129,7 @@ export default function Nav() {
 
           <div className="flex items-center gap-2">
             <ThemeToggle />
-            <a href={PROFILE.resume} target="_blank" rel="noreferrer" className="btn-ghost group hidden h-9 px-3 text-ui min-[375px]:inline-flex sm:px-4">
+            <a href={PROFILE.resume} target="_blank" rel="noreferrer" className="btn-ghost group hidden h-9 px-3 text-ui min-[440px]:inline-flex sm:px-4">
               Resume
               <span aria-hidden className="transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5">
                 ↗

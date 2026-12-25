@@ -51,15 +51,13 @@ export default function App() {
       <ScrollManager />
       <Nav />
       <main id="main" tabIndex={-1} className="outline-hidden">
-        <Suspense fallback={null}>
-          <Routes>
-            <Route path="/" element={<Home />} />
-            <Route path="/blog" element={<Blog />} />
-            <Route path="/blog/:slug" element={<BlogPost />} />
-            <Route path="/play" element={<Play />} />
-            <Route path="*" element={<NotFound />} />
-          </Routes>
-        </Suspense>
+        <Routes>
+          <Route path="/" element={<Home />} />
+          <Route path="/blog" element={<Suspense fallback={null}><Blog /></Suspense>} />
+          <Route path="/blog/:slug" element={<Suspense fallback={null}><BlogPost /></Suspense>} />
+          <Route path="/play" element={<Suspense fallback={null}><Play /></Suspense>} />
+          <Route path="*" element={<Suspense fallback={null}><NotFound /></Suspense>} />
+        </Routes>
       </main>
       <Footer />
     </>
