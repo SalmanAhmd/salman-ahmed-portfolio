@@ -7,16 +7,17 @@ npm run dev        # Start Vite dev server
 npm run typecheck  # tsc --noEmit (strict, noUnusedLocals/Parameters)
 npm run build      # typecheck, client + SSR build, then prerender every route — required before deploy
 npm run snapshot   # refresh public/github-snapshot.json + src/data/github-totals.json
+npm test           # vitest: prerender every route, check published content
 npm run lint       # oxlint src (config: .oxlintrc.json)
 ```
 
-- No test suite. Linting uses oxlint, not ESLint, because typescript-eslint doesn't support TypeScript 7 yet.
-- Deploy is CI: every push to `master` runs `.github/workflows/deploy.yml` (snapshot, lint, build, then deploy to GitHub Pages). Re-run it with `gh workflow run deploy.yml`.
+- Tests: `npm test` (Vitest, `tests/`) prerenders every route and checks the published content. Linting uses oxlint, not ESLint, because typescript-eslint doesn't support TypeScript 7 yet.
+- Deploy is CI: every push to `master` runs `.github/workflows/deploy.yml` (snapshot, lint, test, build, then deploy to GitHub Pages). Re-run it with `gh workflow run deploy.yml`.
 - The site is served at `https://salman-ahmed.site/` — the custom domain is set in the repo's Pages settings (`public/CNAME` is kept but not used by Actions deploys), and the Vite `base` and `package.json` `homepage` both point at the root (`/`).
 
 ## Architecture
 
-React 19 + TypeScript + Tailwind app using `BrowserRouter`, prerendered to static HTML at build time. Routes in `src/App.tsx`: `/` (Home, eager), `/blog`, `/blog/:slug`, `/play`, and a `*` NotFound (all `React.lazy`). Home sections (in page order: `case-study`, `experience`, `work`, `about`, `github`, `engineering`, `notes`, `contact`) are reached with links like `<Link to="/#work">`; `ScrollManager` in `App.tsx` scrolls to the element whose `id` matches the hash.
+React 19 + TypeScript + Tailwind app using `BrowserRouter`, prerendered to static HTML at build time. Routes in `src/App.tsx`: `/` (Home, eager), `/blog`, `/blog/:slug`, `/work/:slug`, `/play`, and a `*` NotFound (all `React.lazy`). Home sections (in page order: `case-study`, `experience`, `work`, `about`, `github`, `engineering`, `notes`, `contact`) are reached with links like `<Link to="/#work">`; `ScrollManager` in `App.tsx` scrolls to the element whose `id` matches the hash.
 
 Prerendering:
 - `src/entry-server.tsx` renders a route with `StaticRouter`; `scripts/prerender.mjs` writes `dist/<route>/index.html`, `dist/404.html` and `dist/sitemap.xml`.

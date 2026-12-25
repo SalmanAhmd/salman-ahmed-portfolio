@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
-import { useLocation } from 'react-router-dom'
+import { Link, useLocation } from 'react-router-dom'
 import Reveal from './Reveal'
-import { CASE_CHALLENGES, CASE_LAYERS, CASE_METRICS, CASE_STUDY, SECTION_NUMBERS } from '../data/content'
+import { CASE_CHALLENGES, CASE_LAYERS, CASE_PAGES, CASE_METRICS, CASE_STUDY, SECTION_NUMBERS } from '../data/content'
 import { useCounter, useInView } from '../hooks'
 
 function Metric({
@@ -181,7 +181,12 @@ export default function CaseStudy() {
               <Reveal delay={120}>
                 <div
                   className="rounded-lg border border-line-dark bg-panel-raised p-4 max-lg:h-60 max-lg:overflow-y-auto max-lg:shadow-[0_12px_24px_-12px_rgba(0,0,0,0.6)] sm:p-8"
+                  role="region"
+                  aria-label="Layer detail"
                   aria-live="polite"
+                  // Below lg the card has a fixed height and scrolls, so keyboard users must be able to focus it.
+                  // oxlint-disable-next-line jsx-a11y/no-noninteractive-tabindex
+                  tabIndex={0}
                 >
                   <div className="flex items-center justify-between">
                     <span className="label text-white/55">Layer detail</span>
@@ -215,6 +220,29 @@ export default function CaseStudy() {
               </Reveal>
             </div>
           </div>
+        </div>
+
+        {/* ---------------- case study pages ---------------- */}
+        <div className="mt-20 lg:mt-28">
+          <Reveal className="section-index">
+            <span className="text-white/60">In depth</span>
+          </Reveal>
+          <ul className="grid gap-4 md:grid-cols-2">
+            {CASE_PAGES.map((page, i) => (
+              <Reveal as="li" key={page.slug} delay={i * 70}>
+                <Link
+                  to={`/work/${page.slug}`}
+                  className="group flex h-full flex-col rounded-lg border border-line-dark bg-panel-raised p-6 transition-colors duration-300 hover:border-accent/60"
+                >
+                  <h3 className="text-xl font-medium tracking-tightest text-white">{page.title}</h3>
+                  <p className="mt-3 flex-1 text-small leading-relaxed text-white/60">{page.summary}</p>
+                  <span className="label mt-6 text-accent-soft">
+                    Read the case study <span aria-hidden>→</span>
+                  </span>
+                </Link>
+              </Reveal>
+            ))}
+          </ul>
         </div>
 
         {/* ---------------- challenges ---------------- */}

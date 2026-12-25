@@ -17,7 +17,7 @@ A personal portfolio that shows how Salman thinks about and builds frontend syst
 
 ## Positioning
 
-Craft and engineering in equal weight. The site itself is meant as evidence: an interface built with visual and interaction care, carrying real architecture work behind it (a multi-tenant InsurTech platform: 9M+ users, 12 insurance organizations, 300+ modules, 500+ routes). A generic developer portfolio shows a screenshot grid; this one explains systems and proves craft in its own build.
+Craft and engineering in equal weight. The site itself is meant as evidence: an interface built with visual and interaction care, carrying real architecture work behind it (a multi-tenant InsurTech platform: 9M+ users, 12 client organizations (11 insurance brokers, 1 insurer), 300+ modules, 550+ routes). A generic developer portfolio shows a screenshot grid; this one explains systems and proves craft in its own build.
 
 ## Operating Context
 
@@ -27,7 +27,7 @@ Craft and engineering in equal weight. The site itself is meant as evidence: an 
 
 ## Capabilities and Constraints
 
-- Routes: `/` (Home: case study, experience with career timeline, work, about, GitHub activity, engineering stack, notes, contact; the Snake game is linked from the footer), `/blog`, `/blog/:slug`, `/play`, and a 404.
+- Routes: `/` (Home: case study, experience with career timeline, work, about, GitHub activity, engineering stack, notes, contact; the Snake game is linked from the footer), `/work/:slug` (case studies), `/blog`, `/blog/:slug`, `/play`, and a 404.
 - Static site: React 19 + TypeScript + Tailwind v4, prerendered to HTML at build time and deployed to GitHub Pages at salman-ahmed.site. No backend, no forms that post data; contact is by email/LinkedIn links.
 - Prerendered content must stay readable with JavaScript disabled. Render must be deterministic between build and browser (no `window`, time or randomness during render).
 - All copy lives in `src/data/content.ts`. Copy style: American spelling; colons or parentheses for lists and asides.
@@ -40,8 +40,9 @@ Craft and engineering in equal weight. The site itself is meant as evidence: an 
 
 ## Evidence on Hand
 
+- Case study pages: `ALL_CASE_PAGES` in `src/data/content.ts`.
 - Case study metrics, architecture layers and challenges: `CASE_METRICS`, `CASE_LAYERS`, `CASE_CHALLENGES` in `src/data/content.ts`.
-- Career timeline (`JOURNEY`), experience points, stack, and projects (Employee Benefit Platform, React Native apps, Life OS, LinkCraft, ClipVault and others) in `content.ts`.
+- Career timeline (`JOURNEY`), experience points, stack, and projects (Employee Benefit Platform, React Native apps, Life OS, Finance OS, LinkCraft; others are `hidden`) in `content.ts`.
 - Blog posts in `ALL_POSTS` (`content.ts`).
 - Live GitHub activity: `public/github-snapshot.json`, `src/data/github-totals.json`, `public/contributions.png`.
 - Resume: `public/SalmanResume.pdf`.

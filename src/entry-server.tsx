@@ -14,6 +14,9 @@ export async function render(url: string): Promise<string> {
         <App />
       </StaticRouter>
     </StrictMode>,
+    // Keep large Suspense content inline. By default React ships it hidden and
+    // reveals it with a script, which leaves pages blank without JavaScript.
+    { progressiveChunkSize: Number.POSITIVE_INFINITY },
   )
   return new Response(prelude).text()
 }
