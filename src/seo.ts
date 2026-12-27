@@ -14,7 +14,7 @@ export type PageMeta = {
   priority?: number
 }
 
-const DEFAULT_DESCRIPTION = `Portfolio of ${PROFILE.name}, an experienced frontend engineer specializing in React, React Native, JavaScript, and scalable frontend architecture.`
+const DEFAULT_DESCRIPTION = `Portfolio of ${PROFILE.name}, an experienced frontend engineer specializing in React, TypeScript, React Native, and scalable frontend architecture.`
 
 /** Every route that gets its own prerendered HTML file. */
 export function getPages(): PageMeta[] {
