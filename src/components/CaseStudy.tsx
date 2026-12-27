@@ -1,278 +1,132 @@
-import { useEffect, useState } from 'react'
-import { Link, useLocation } from 'react-router-dom'
-import Reveal from './Reveal'
-import { CASE_CHALLENGES, CASE_LAYERS, CASE_PAGES, CASE_METRICS, CASE_STUDY, SECTION_NUMBERS } from '../data/content'
-import { useCounter, useInView } from '../hooks'
+import { useEffect, useRef, useState } from 'react'
+import { Link } from 'react-router-dom'
+import CaseFigure from './CaseFigure'
+import ClientPortal from './ClientPortal'
+import Icon from './Icon'
+import {
+  CASE_CHALLENGES,
+  CASE_LAYERS,
+  CASE_METRICS,
+  CASE_PAGES,
+  CASE_STUDY,
+  DEMO,
+} from '../data/content'
 
-function Metric({
-  value,
-  suffix,
-  label,
-  meaning,
-  active,
-}: {
-  value: number
-  suffix: string
-  label: string
-  meaning: string
-  active: boolean
-}) {
-  const count = useCounter(value, active, 1200)
+/** The layer being read lights up its part of the portal beside it. */
+function Layers() {
+  const [active, setActive] = useState<string>(CASE_LAYERS[0].id)
+  const listRef = useRef<HTMLOListElement>(null)
+
+  useEffect(() => {
+    const list = listRef.current
+    if (!list) return
+    // A thin band across the middle of the viewport: whichever layer crosses it is being read.
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const entry = entries.find((item) => item.isIntersecting)
+        if (entry) setActive((entry.target as HTMLElement).dataset.id ?? '')
+      },
+      { rootMargin: '-45% 0px -54% 0px' },
+    )
+    for (const item of list.children) observer.observe(item)
+    return () => observer.disconnect()
+  }, [])
 
   return (
-    <div className="border-t border-line-dark pt-5">
-      <div className="flex items-baseline gap-1">
-        <span className="tabular text-4xl font-medium tracking-tightest text-white sm:text-5xl">
-          {count}
-        </span>
-        <span className="text-2xl font-medium text-white/55 sm:text-3xl">{suffix}</span>
+    <div id="architecture" className="mt-20 grid gap-x-14 lg:mt-28 lg:grid-cols-12">
+      <ol ref={listRef} className="lg:col-span-5 lg:py-[6vh]">
+        {CASE_LAYERS.map((layer) => (
+          <li
+            key={layer.id}
+            id={`layer-${layer.id}`}
+            data-id={layer.id}
+            className="border-t border-line py-7 lg:py-10"
+          >
+            <h3
+              className={`text-2xl transition-colors duration-500 sm:text-3xl ${
+                active === layer.id ? '' : 'lg:text-ink-faint'
+              }`}
+            >
+              {layer.title}
+            </h3>
+            <p className="mt-3 max-w-lg text-body leading-relaxed text-ink-muted sm:text-base">{layer.detail}</p>
+          </li>
+        ))}
+      </ol>
+
+      <div className="hidden lg:col-span-7 lg:block">
+        <figure className="sticky top-[calc(50vh-13rem)]">
+          {/* Illustrates the text beside it, dimmed on purpose, so it is hidden from assistive tech. */}
+          <div aria-hidden className="h-[25rem]">
+            <ClientPortal client={DEMO.clients[0]} viewer="hr" highlight={active} />
+          </div>
+          <figcaption className="mt-5 text-small text-ink-faint">{CASE_STUDY.layersCaption}</figcaption>
+        </figure>
       </div>
-      <p className="label mt-2 text-white/70">{label}</p>
-      <p className="mt-3 text-ui leading-relaxed text-white/60">{meaning}</p>
     </div>
   )
 }
 
-function layerIndexFromHash(hash: string): number {
-  return CASE_LAYERS.findIndex((item) => `#layer-${item.id}` === hash)
-}
-
 export default function CaseStudy() {
-  const [metricsRef, metricsInView] = useInView<HTMLDivElement>()
-  const [activeLayer, setActiveLayer] = useState(1)
-  const { hash } = useLocation()
-  const [seenHash, setSeenHash] = useState(hash)
-
-  // Hero figure links arrive as /#layer-<id> and select that layer. In-page
-  // clicks change the hash after hydration and are handled during render.
-  if (hash !== seenHash) {
-    setSeenHash(hash)
-    const index = layerIndexFromHash(hash)
-    if (index >= 0) setActiveLayer(index)
-  }
-
-  // A full page load with a layer hash: select it after hydration so the
-  // prerendered markup still matches the first client render.
-  useEffect(() => {
-    const index = layerIndexFromHash(window.location.hash)
-    if (index < 0) return
-    const frame = requestAnimationFrame(() => setActiveLayer(index))
-    return () => cancelAnimationFrame(frame)
-  }, [])
-
-  const layer = CASE_LAYERS[activeLayer]
-
   return (
-    <section id="case-study" className="section relative bg-panel text-white" aria-labelledby="case-title">
-      <div aria-hidden className="grid-bg-dark pointer-events-none absolute inset-0 opacity-[0.35] [background-size:84px_84px]" />
-
-      <div className="container-page relative">
-        <header className="mb-14 sm:mb-20">
-          <Reveal className="section-index">
-            <span className="tabular text-accent-soft">{SECTION_NUMBERS.caseStudy}</span>
-            <span className="text-white/60">{CASE_STUDY.label}</span>
-          </Reveal>
-
-          <Reveal delay={80}>
-            <h2 id="case-title" className="headline-xl mt-6 max-w-[14ch]">
-              {CASE_STUDY.title}
-            </h2>
-            <p className="mt-6 max-w-2xl text-lg leading-relaxed text-white/60 sm:text-xl">
-              {CASE_STUDY.lead}
-            </p>
-          </Reveal>
-
-          <Reveal delay={140}>
-            <p className="measure mt-8 text-body leading-relaxed text-white/60">
-              {CASE_STUDY.intro}
-            </p>
-          </Reveal>
+    <section id="case-study" data-dark className="section on-dark bg-panel" aria-labelledby="case-title">
+      <div className="container-page">
+        <header className="grid items-end gap-x-14 gap-y-8 lg:grid-cols-12">
+          <h2 id="case-title" className="headline-section lg:col-span-7">
+            {CASE_STUDY.title}
+          </h2>
+          <p className="text-xl leading-relaxed text-ink lg:col-span-5 lg:pb-2">{CASE_STUDY.lead}</p>
         </header>
+        <p className="body-lg mt-10 max-w-2xl">{CASE_STUDY.intro}</p>
 
-        <div ref={metricsRef} className="grid gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
-          {CASE_METRICS.map((metric, i) => (
-            <Reveal key={metric.label} delay={i * 90}>
-              <Metric {...metric} active={metricsInView} />
-            </Reveal>
+        <dl className="mt-16 border-b border-line lg:mt-24">
+          {CASE_METRICS.map((metric) => (
+            <div
+              key={metric.label}
+              className="grid items-baseline gap-x-14 gap-y-2 border-t border-line py-6 sm:grid-cols-12 sm:py-7"
+            >
+              <dt className="text-2xl font-medium tracking-tightest sm:col-span-6 sm:text-4xl lg:col-span-5">
+                {metric.value}
+                {metric.suffix} {metric.label}
+              </dt>
+              <dd className="text-body leading-relaxed text-ink-muted sm:col-span-6 sm:text-base lg:col-span-7">
+                {metric.meaning}
+              </dd>
+            </div>
           ))}
-        </div>
+        </dl>
 
-        {/* ---------------- interactive architecture ---------------- */}
-        <div id="architecture" className="mt-20 grid gap-6 lg:mt-28 lg:grid-cols-12 lg:gap-14">
-          <div className="lg:col-span-6">
-            <Reveal>
-              <p className="label mb-6 text-white/60">Architecture · select a layer</p>
-            </Reveal>
+        <Layers />
 
-            <ul className="space-y-2">
-              {CASE_LAYERS.map((item, i) => {
-                const isActive = i === activeLayer
-                return (
-                  <Reveal as="li" key={item.id} delay={i * 50} id={`layer-${item.id}`}>
-                    <button
-                      type="button"
-                      onMouseEnter={() => setActiveLayer(i)}
-                      onFocus={() => setActiveLayer(i)}
-                      onClick={() => setActiveLayer(i)}
-                      aria-pressed={isActive}
-                      className={`flex w-full items-center gap-4 rounded-lg border px-4 py-3.5 text-left transition-all duration-300 ease-out-expo ${
-                        isActive
-                          ? 'border-accent/60 bg-accent/[0.08]'
-                          : 'border-line-dark bg-panel-raised hover:border-white/20'
-                      }`}
-                    >
-                      <span
-                        aria-hidden
-                        className={`h-6 w-[3px] rounded-full transition-colors duration-300 ${
-                          isActive ? 'bg-accent' : 'bg-white/15'
-                        }`}
-                      />
-                      <span className="flex-1">
-                        <span className="block text-body font-medium tracking-tight text-white sm:text-base">
-                          {item.title}
-                        </span>
-                      </span>
-                      <span className="label text-white/55">
-                        {item.meta}
-                      </span>
-                      <span
-                        aria-hidden
-                        className={`font-mono text-label transition-colors duration-300 ${
-                          isActive ? 'text-accent-soft' : 'text-white/55'
-                        }`}
-                      >
-                        {`0${i + 1}`}
-                      </span>
-                    </button>
-                    {i < CASE_LAYERS.length - 1 ? (
-                      <div aria-hidden className="flex justify-start pl-[26px]">
-                        <svg width="12" height="16" viewBox="0 0 12 16" className="text-white/20">
-                          <path
-                            d="M6 0v12m0 0l-4-4m4 4l4-4"
-                            stroke="currentColor"
-                            strokeWidth="1.2"
-                            fill="none"
-                          />
-                        </svg>
-                      </div>
-                    ) : null}
-                  </Reveal>
-                )
-              })}
-            </ul>
+        <ul className="mt-20 grid gap-x-14 gap-y-16 lg:mt-28 lg:grid-cols-2">
+          {CASE_PAGES.map((page) => (
+            <li key={page.slug} className="flex flex-col border-t border-line pt-8">
+              <h3 className="text-2xl sm:text-3xl">{page.title}</h3>
+              <p className="mt-4 max-w-lg text-body leading-relaxed text-ink-muted sm:text-base">{page.summary}</p>
+              <div className="mb-8 mt-8"><CaseFigure slug={page.slug} /></div>
+              <Link to={`/work/${page.slug}`} className="btn-ghost group mt-auto self-start">
+                Read the case study
+                <span className="sr-only">: {page.title}</span>
+                <Icon name="right" />
+              </Link>
+            </li>
+          ))}
+        </ul>
 
-            <div className="mt-8 flex flex-wrap gap-2 lg:hidden">
-              {CASE_STUDY.stack.map((chip) => (
-                <span
-                  key={chip}
-                  className="rounded-md border border-line-dark px-2.5 py-1 font-mono text-label text-white/60"
-                >
-                  {chip}
-                </span>
-              ))}
-            </div>
-          </div>
-
-          {/* On mobile this column dissolves (contents) so the detail card becomes
-              a direct grid item: shown first and pinned under the nav while the
-              layer list scrolls, so a selection is visible without scrolling. */}
-          <div className="max-lg:contents lg:col-span-6">
-            <div className="max-lg:sticky max-lg:top-[calc(var(--nav-h)+8px)] max-lg:z-10 max-lg:order-first lg:sticky lg:top-[calc(var(--nav-h)+32px)]">
-              <Reveal delay={120}>
-                <div
-                  className="rounded-lg border border-line-dark bg-panel-raised p-4 max-lg:h-60 max-lg:overflow-y-auto max-lg:shadow-[0_12px_24px_-12px_rgba(0,0,0,0.6)] sm:p-8"
-                  role="region"
-                  aria-label="Layer detail"
-                  aria-live="polite"
-                  // Below lg the card has a fixed height and scrolls, so keyboard users must be able to focus it.
-                  // oxlint-disable-next-line jsx-a11y/no-noninteractive-tabindex
-                  tabIndex={0}
-                >
-                  <div className="flex items-center justify-between">
-                    <span className="label text-white/55">Layer detail</span>
-                    <span className="label tabular text-accent-soft">
-                      {`0${activeLayer + 1} / 0${CASE_LAYERS.length}`}
-                    </span>
-                  </div>
-                  <h3 className="mt-5 text-2xl font-medium tracking-tightest text-white sm:text-3xl">
-                    {layer.title}
-                  </h3>
-                  <div className="mt-4 h-px w-10 bg-accent" aria-hidden />
-                  <p className="mt-5 text-body leading-relaxed text-white/60 sm:text-base">
-                    {layer.detail}
-                  </p>
-                </div>
-              </Reveal>
-
-              <Reveal delay={180}>
-                <div className="mt-6 hidden flex-wrap gap-2 lg:flex">
-                  {CASE_STUDY.stack.map(
-                    (chip) => (
-                      <span
-                        key={chip}
-                        className="rounded-md border border-line-dark px-2.5 py-1 font-mono text-label text-white/60"
-                      >
-                        {chip}
-                      </span>
-                    ),
-                  )}
-                </div>
-              </Reveal>
-            </div>
-          </div>
-        </div>
-
-        {/* ---------------- case study pages ---------------- */}
-        <div className="mt-20 lg:mt-28">
-          <Reveal className="section-index">
-            <span className="text-white/60">In depth</span>
-          </Reveal>
-          <ul className="grid gap-4 md:grid-cols-2">
-            {CASE_PAGES.map((page, i) => (
-              <Reveal as="li" key={page.slug} delay={i * 70}>
-                <Link
-                  to={`/work/${page.slug}`}
-                  className="group flex h-full flex-col rounded-lg border border-line-dark bg-panel-raised p-6 transition-colors duration-300 hover:border-accent/60"
-                >
-                  <h3 className="text-xl font-medium tracking-tightest text-white">{page.title}</h3>
-                  <p className="mt-3 flex-1 text-small leading-relaxed text-white/60">{page.summary}</p>
-                  <span className="label mt-6 text-accent-soft">
-                    Read the case study <span aria-hidden>→</span>
-                  </span>
-                </Link>
-              </Reveal>
+        <details className="group/challenges mt-20 border-y border-line lg:mt-28">
+          <summary className="group flex min-h-20 cursor-pointer list-none items-center justify-between gap-4 py-5 [&::-webkit-details-marker]:hidden">
+            <h3 className="text-2xl sm:text-3xl">{CASE_STUDY.challengesTitle}</h3>
+            <Icon name="plus" className="text-2xl group-open/challenges:rotate-45" />
+          </summary>
+          <ul className="grid gap-x-10 gap-y-10 pb-12 pt-4 sm:grid-cols-2 lg:grid-cols-3">
+            {CASE_CHALLENGES.map((item) => (
+              <li key={item.title}>
+                <h4 className="text-lead tracking-tight">{item.title}</h4>
+                <p className="mt-2.5 text-body leading-relaxed text-ink-muted">{item.body}</p>
+              </li>
             ))}
           </ul>
-        </div>
-
-        {/* ---------------- challenges ---------------- */}
-        <div className="mt-20 lg:mt-28">
-          <Reveal className="section-index">
-            <span className="text-white/60">Engineering challenges</span>
-          </Reveal>
-
-          <ul className="grid gap-x-10 md:grid-cols-2">
-            {CASE_CHALLENGES.map((item, i) => (
-              <Reveal as="li" key={item.title} delay={(i % 2) * 70} className="group">
-                <div className="h-full border-t border-line-dark py-6 transition-colors duration-300 hover:border-accent/50">
-                  <div className="flex items-start gap-4">
-                    <span className="label tabular pt-1 text-white/55 transition-colors group-hover:text-accent-soft">
-                      {String(i + 1).padStart(2, '0')}
-                    </span>
-                    <div>
-                      <h3 className="text-lead font-medium tracking-tight text-white">
-                        {item.title}
-                      </h3>
-                      <p className="mt-2.5 text-small leading-relaxed text-white/60">
-                        {item.body}
-                      </p>
-                    </div>
-                  </div>
-                </div>
-              </Reveal>
-            ))}
-          </ul>
-        </div>
+        </details>
       </div>
     </section>
   )

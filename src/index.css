@@ -22,11 +22,6 @@
   --color-accent-deep: #3f5f0a;
   --color-accent-tint: #e3efbd;
 
-  /* Hero diagram on dark panels */
-  --color-panel-wire: #2a4033;
-  --color-panel-node: #4a6354;
-  --color-panel-caption: #8ba294;
-
   /* Terminal world: /play and its teaser */
   --color-terminal: oklch(80% 0.16 160);
   --color-terminal-bright: oklch(88% 0.15 160);
@@ -41,14 +36,12 @@
   --text-small: 14.5px;
   --text-body: 15px;
   --text-lead: 17px;
-  --text-quote: clamp(1.375rem, 1.15rem + 0.6vw, 1.625rem);
-  --text-quote--line-height: 1.375;
 
   --font-sans: 'Schibsted Grotesk Variable', 'Schibsted Grotesk', ui-sans-serif, system-ui, sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, 'SFMono-Regular', monospace;
   --font-serif: 'Instrument Serif', ui-serif, Georgia, serif;
 
-  --tracking-tightest: -0.045em;
+  --tracking-tightest: -0.04em;
   --tracking-label: 0.14em;
 
   --breakpoint-xs: 460px;
@@ -56,11 +49,8 @@
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
 
   --animate-fade-up: fade-up 0.7s cubic-bezier(0.16, 1, 0.3, 1) both;
-  --animate-fade-in: fade-in 0.8s ease both;
-  --animate-line-flow: line-flow 2.4s linear infinite;
   --animate-pulse-dot: pulse-dot 2.6s ease-in-out infinite;
   --animate-menu-in: menu-in 0.35s cubic-bezier(0.16, 1, 0.3, 1) both;
-  --animate-scan: scan 5s linear infinite;
 
   @keyframes fade-up {
     0% {
@@ -70,24 +60,6 @@
     100% {
       opacity: 1;
       transform: translateY(0);
-    }
-  }
-
-  @keyframes fade-in {
-    0% {
-      opacity: 0;
-    }
-    100% {
-      opacity: 1;
-    }
-  }
-
-  @keyframes line-flow {
-    0% {
-      stroke-dashoffset: 0;
-    }
-    100% {
-      stroke-dashoffset: -64;
     }
   }
 
@@ -113,33 +85,41 @@
       transform: translateY(0);
     }
   }
-
-  @keyframes scan {
-    0% {
-      transform: translateY(-100%);
-    }
-    100% {
-      transform: translateY(400%);
-    }
-  }
 }
 
 @layer base {
   :root {
     color-scheme: light;
     --nav-h: 68px;
-    --accent: var(--color-accent);
     --grid-line: rgba(14, 26, 19, 0.05);
     --sel-bg: #0e1a13;
     --sel-fg: #f1f3ea;
   }
 
-  :root[data-theme='dark'] {
+  /*
+   * Surfaces. Components use the same ink/paper/line tokens everywhere; these
+   * scopes decide what the tokens resolve to. `.on-dark` marks an instrument
+   * panel (and the nav while it sits over one), `.on-light` pins a light UI
+   * inside a dark one.
+   */
+  :root[data-theme='dark'],
+  .on-dark {
     color-scheme: dark;
-    --color-ink: #e8efe1;
-    --color-ink-soft: #f4f8ef;
-    --color-ink-muted: #a2b1a3;
-    --color-ink-faint: #7d8e80;
+    --color-ink: #eef3e8;
+    --color-ink-soft: #ffffff;
+    --color-ink-muted: #abbaad;
+    --color-ink-faint: #8ba294;
+    --color-line: #203a2b;
+    --color-line-strong: #345243;
+    --color-paper: #0b1a12;
+    --color-paper-raised: #12261b;
+    --color-paper-sunk: #0a1710;
+    --color-accent-deep: #c9f53b;
+    --color-accent-tint: #1f3310;
+    --grid-line: rgba(232, 239, 225, 0.04);
+  }
+
+  :root[data-theme='dark'] {
     --color-paper: #09110c;
     --color-paper-raised: #0f1b14;
     --color-paper-sunk: #0c1610;
@@ -147,14 +127,29 @@
     --color-line-strong: #2c4535;
     --color-panel: #050a07;
     --color-panel-raised: #0b1710;
-    --color-accent-deep: #c9f53b;
-    --color-accent-tint: #1b2a0e;
-    --grid-line: rgba(232, 239, 225, 0.04);
     --sel-bg: #b9ea1f;
     --sel-fg: #0e1a13;
   }
 
-  :root[data-theme='dark'] .bg-panel {
+  .on-light {
+    color-scheme: light;
+    --color-ink: #0e1a13;
+    --color-ink-soft: #1a2b21;
+    --color-ink-muted: #46584c;
+    --color-ink-faint: #5d6e62;
+    --color-line: #e0e4d8;
+    --color-line-strong: #c6cdbb;
+    --color-paper: #ffffff;
+    --color-paper-raised: #f6f8f1;
+    --color-paper-sunk: #eef1e7;
+  }
+
+  .on-dark,
+  .on-light {
+    color: var(--color-ink);
+  }
+
+  :root[data-theme='dark'] section.bg-panel {
     border-block: 1px solid var(--color-line-dark);
   }
 
@@ -173,7 +168,9 @@
     font-feature-settings: 'cv11', 'ss01';
     font-variation-settings: 'opsz' 24;
     text-rendering: optimizeLegibility;
-    overflow-x: hidden;
+    overflow-x: clip;
+    caret-color: var(--color-accent-deep);
+    scrollbar-color: var(--color-line-strong) transparent;
   }
 
   ::selection {
@@ -190,8 +187,14 @@
     text-wrap: pretty;
   }
 
-  blockquote {
-    text-wrap: balance;
+  li,
+  dd {
+    text-wrap: pretty;
+  }
+
+  /* Chrome sets list numbers in tabular figures, which leaves a gap before the period. */
+  ::marker {
+    font-variant-numeric: normal;
   }
 
   button:not(:disabled),
@@ -200,7 +203,7 @@
   }
 
   :focus-visible {
-    outline: 2px solid var(--accent);
+    outline: 2px solid var(--color-accent-deep);
     outline-offset: 3px;
     border-radius: 2px;
   }
@@ -213,6 +216,7 @@
     *::before,
     *::after {
       animation-duration: 0.001ms !important;
+      animation-delay: 0ms !important;
       animation-iteration-count: 1 !important;
       transition-duration: 0.001ms !important;
     }
@@ -225,49 +229,33 @@
   }
 
   .label {
-    @apply font-mono text-label uppercase tracking-label text-ink-faint;
+    @apply text-ui text-ink-faint;
   }
 
   .section {
-    @apply relative py-20 sm:py-28 lg:py-36;
+    @apply relative py-20 sm:py-24 lg:py-32;
   }
 
-  /* Supporting sections: same structure, a shorter beat than the lead sections. */
-  .section-compact {
-    @apply relative py-16 sm:py-20 lg:py-24;
-  }
-
-  .section-head {
-    @apply mb-12 sm:mb-16;
-  }
-
-  .section-index {
-    @apply mb-5 flex items-center gap-3 font-mono text-label uppercase tracking-label text-ink-faint;
-  }
-
-  .section-index::after {
-    content: '';
-    @apply h-px flex-1 bg-line;
+  /* Every page except Home starts below the fixed nav. */
+  .page {
+    @apply pb-24 pt-[calc(var(--nav-h)+48px)] sm:pb-32 lg:pt-[calc(var(--nav-h)+88px)];
   }
 
   .headline-xl {
-    @apply text-[2.6rem] leading-[1.02] sm:text-6xl lg:text-[4.4rem];
+    @apply text-[2.75rem] leading-[1] sm:text-7xl lg:text-[5.75rem];
+  }
+
+  /* Section openers: one step down from the hero. */
+  .headline-section {
+    @apply text-[2.5rem] leading-[1.02] sm:text-6xl lg:text-[4.75rem];
   }
 
   .headline-lg {
-    @apply text-[2rem] leading-[1.06] sm:text-5xl lg:text-[3.4rem];
+    @apply text-[2.125rem] leading-[1.05] sm:text-5xl lg:text-[3.75rem];
   }
 
   .body-lg {
     @apply text-lead leading-relaxed text-ink-muted sm:text-lg;
-  }
-
-  .hairline {
-    @apply border-line;
-  }
-
-  .btn {
-    @apply relative inline-flex h-11 select-none items-center justify-center gap-2 rounded-md px-6 text-sm font-medium transition-all duration-300 ease-out-expo;
   }
 
   .btn-solid {
@@ -291,12 +279,8 @@
     background-size: 100% 1px;
   }
 
-  .link-mono {
-    @apply inline-flex min-h-8 items-center gap-1.5 py-1.5 font-mono text-xs uppercase tracking-label text-ink-muted hover:text-ink;
-  }
-
-  .card {
-    @apply rounded-lg border border-line bg-paper-raised transition-all duration-300 ease-out-expo;
+  .link-quiet {
+    @apply inline-flex min-h-8 items-center gap-1.5 py-1.5 text-small text-ink-muted transition-colors duration-200 hover:text-ink;
   }
 
   .mark {
@@ -309,13 +293,10 @@
     box-decoration-break: clone;
   }
 
-  :root[data-theme='dark'] .mark {
+  :root[data-theme='dark'] .mark,
+  .on-dark .mark {
     background: none;
     color: var(--color-accent);
-  }
-
-  .code-chip {
-    @apply rounded-md border border-line bg-paper-sunk px-2 py-1 font-mono text-label text-ink-muted;
   }
 
   .snake-board {
@@ -345,14 +326,6 @@
     transform: none;
   }
 
-  /* The same 72px blueprint grid, drawn in white for dark panels. */
-  .grid-bg-dark {
-    background-image:
-      linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
-      linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
-    background-size: 72px 72px;
-  }
-
   .grid-bg {
     background-image:
       linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
@@ -360,31 +333,9 @@
     background-size: 72px 72px;
   }
 
-  .noise {
-    position: relative;
-  }
-
-  .noise::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
-    opacity: 0.5;
-    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.045'/%3E%3C/svg%3E");
-  }
-
   .mask-fade-b {
     -webkit-mask-image: linear-gradient(to bottom, #000 55%, transparent 100%);
     mask-image: linear-gradient(to bottom, #000 55%, transparent 100%);
-  }
-
-  .text-balance {
-    text-wrap: balance;
-  }
-
-  /* Comfortable reading measure for running prose. */
-  .measure {
-    max-width: 60ch; /* ~75–80 Inter characters */
   }
 
   .tabular {
@@ -397,5 +348,91 @@
 
   .scrollbar-none::-webkit-scrollbar {
     display: none;
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* Client portal (hero demo and case study)                            */
+/* ------------------------------------------------------------------ */
+
+@layer components {
+  /* --client-* come from the selected client's config, like any tenant theme. */
+  .portal {
+    transition: border-radius 0.5s var(--ease-out-expo);
+    border-radius: calc(var(--client-radius) + 6px);
+  }
+
+  .portal :is(.portal-fill, .portal-tile, .portal-mark) {
+    border-radius: var(--client-radius);
+    transition:
+      background-color 0.5s var(--ease-out-expo),
+      border-color 0.5s var(--ease-out-expo),
+      border-radius 0.5s var(--ease-out-expo);
+  }
+
+  .portal :is(.portal-fill, .portal-mark) {
+    background-color: var(--client-accent);
+    color: #fff;
+  }
+
+  .portal-tint {
+    background-color: color-mix(in oklab, var(--client-accent) 9%, white);
+    transition: background-color 0.5s var(--ease-out-expo);
+  }
+
+  /* Parts that appear when the config adds them. */
+  .portal-enter {
+    animation: portal-enter 0.45s var(--ease-out-expo) both;
+  }
+
+  @keyframes portal-enter {
+    from {
+      opacity: 0;
+      transform: scale(0.94);
+    }
+  }
+
+  /* Case study: show which parts of the screen a layer is responsible for. */
+  .portal [data-layer] {
+    transition:
+      opacity 0.35s ease,
+      box-shadow 0.35s var(--ease-out-expo);
+  }
+
+  .portal[data-highlight='tenant'] [data-layer]:not([data-layer~='tenant']),
+  .portal[data-highlight='shell'] [data-layer]:not([data-layer~='shell']),
+  .portal[data-highlight='permissions'] [data-layer]:not([data-layer~='permissions']),
+  .portal[data-highlight='features'] [data-layer]:not([data-layer~='features']),
+  .portal[data-highlight='shared'] [data-layer]:not([data-layer~='shared']),
+  .portal[data-highlight='api'] [data-layer]:not([data-layer~='api']) {
+    opacity: 0.22;
+  }
+
+  .portal[data-highlight='tenant'] [data-layer~='tenant'],
+  .portal[data-highlight='shell'] [data-layer~='shell'],
+  .portal[data-highlight='permissions'] [data-layer~='permissions'],
+  .portal[data-highlight='features'] [data-layer~='features'],
+  .portal[data-highlight='shared'] [data-layer~='shared'],
+  .portal[data-highlight='api'] [data-layer~='api'] {
+    box-shadow:
+      0 0 0 1px #fff,
+      0 0 0 3px var(--color-accent);
+    border-radius: max(4px, var(--client-radius));
+  }
+
+  /* Build times, replayed at 100x: each bar takes its real duration / 100. */
+  .js .build-bar {
+    transform: scaleX(0);
+    transform-origin: left;
+  }
+
+  .js .is-running .build-bar {
+    animation: build-bar var(--build-duration) linear forwards;
+  }
+
+  @keyframes build-bar {
+    to {
+      transform: scaleX(1);
+    }
   }
 }

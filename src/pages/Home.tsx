@@ -2,7 +2,7 @@ import Hero from '../components/Hero'
 import CaseStudy from '../components/CaseStudy'
 import Experience from '../components/Experience'
 import Work from '../components/Work'
-import Philosophy from '../components/Philosophy'
+import About from '../components/About'
 import GitHubActivity from '../components/GitHubActivity'
 import Stack from '../components/Stack'
 import Notes from '../components/Notes'
@@ -19,7 +19,7 @@ export default function Home() {
       <CaseStudy />
       <Experience />
       <Work />
-      <Philosophy />
+      <About />
       <GitHubActivity />
       <Stack />
       <Notes />

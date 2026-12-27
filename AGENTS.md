@@ -20,21 +20,22 @@ npm run lint       # oxlint src (config: .oxlintrc.json)
 React 19 + TypeScript + Tailwind app using `BrowserRouter`, prerendered to static HTML at build time. Routes in `src/App.tsx`: `/` (Home, eager), `/blog`, `/blog/:slug`, `/work/:slug`, `/play`, and a `*` NotFound (all `React.lazy`). Home sections (in page order: `case-study`, `experience`, `work`, `about`, `github`, `engineering`, `notes`, `contact`) are reached with links like `<Link to="/#work">`; `ScrollManager` in `App.tsx` scrolls to the element whose `id` matches the hash.
 
 Prerendering:
-- `src/entry-server.tsx` renders a route with `StaticRouter`; `scripts/prerender.mjs` writes `dist/<route>/index.html`, `dist/404.html` and `dist/sitemap.xml`.
+- `src/entry-server.tsx` renders a route with `StaticRouter`; `scripts/prerender.mjs` writes `dist/<route>/index.html`, `dist/404.html`, `dist/feed.xml` and `dist/sitemap.xml`, and preloads the two first-viewport fonts.
 - Per-page `<head>` tags (title, description, canonical, OG, article meta) come from `src/seo.ts` and replace the `<!--page-head:start-->…<!--page-head:end-->` block in `index.html`. A new route must be added to `getPages()` there, or it gets no HTML file or sitemap entry.
 - `src/main.tsx` hydrates when `#root[data-route]` matches the URL; otherwise (404.html) it renders from scratch. It also redirects old hash-router URLs (`/#/blog/<slug>`, `/#/#work`).
 - Render must match between build and browser: don't read `window`, `localStorage`, `matchMedia`, `Math.random` or the current time during render. For dates use `BUILD_DATE` from `content.ts` (one timestamp per build, injected via `define` in `vite.config.ts`). Use effects, `usePrefersReducedMotion` (`useSyncExternalStore`), or render client-only like `SnakeGame` in `pages/Play.tsx`.
 
 ## Content
 
-All site content (bio, journey, experience, projects, blog posts, stack) lives in `src/data/content.ts` as typed constants. Edit there — do not hardcode copy into components.
+All site content (bio, journey, experience, projects, blog posts, stack) lives in `src/data/content.ts` as typed constants. Posts, projects and case study pages are written in `src/data/source/*.ts`; `plugins/published-content.ts` filters out drafts at build time and serves the rest as virtual modules (`virtual:published` for listings, re-exported by `content.ts`; `virtual:post-bodies` and `virtual:case-sections` for full text, imported only by their lazy pages). Edit there — do not hardcode copy into components.
 
 ## Conventions
 
 - Tailwind design tokens: `ink`, `paper`, `line`, `panel`, `accent` color families (see the `@theme` block in `src/index.css`). Use these, not arbitrary hex values.
 - Styling is Tailwind CSS v4 via `@tailwindcss/vite`. There is no `tailwind.config.js` or PostCSS config — theme tokens, keyframes and animations are defined in the `@theme` block of `src/index.css`.
-- Typography: Inter Variable (sans), Instrument Serif (serif), JetBrains Mono (mono), self-hosted via `@fontsource` imports in `src/main.tsx`.
-- Reveal animations: wrap sections in `<Reveal>` from `./components/Reveal`. Hidden-before-reveal styles are scoped to `.js` (set by an inline script in `index.html`), so prerendered content stays visible without JS.
+- Typography: Schibsted Grotesk (sans), Instrument Serif (serif), JetBrains Mono (mono), self-hosted via `@fontsource` imports in `src/main.tsx`.
+- Motion: no per-section entrances. `<Reveal immediate>` is for the hero only; the build-time bars are scoped to `.js` (set by an inline script in `index.html`), so prerendered content stays visible without JS.
+- Surfaces: put `on-dark` on a dark section (plus `data-dark`, so the nav matches while over it) and use the normal `ink`/`paper`/`line` tokens inside it. Don't write `text-white/NN`.
 
 ## Design work
 

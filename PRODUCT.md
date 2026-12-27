@@ -30,7 +30,7 @@ Craft and engineering in equal weight. The site itself is meant as evidence: an 
 - Routes: `/` (Home: case study, experience with career timeline, work, about, GitHub activity, engineering stack, notes, contact; the Snake game is linked from the footer), `/work/:slug` (case studies), `/blog`, `/blog/:slug`, `/play`, and a 404.
 - Static site: React 19 + TypeScript + Tailwind v4, prerendered to HTML at build time and deployed to GitHub Pages at salman-ahmed.site. No backend, no forms that post data; contact is by email/LinkedIn links.
 - Prerendered content must stay readable with JavaScript disabled. Render must be deterministic between build and browser (no `window`, time or randomness during render).
-- All copy lives in `src/data/content.ts`. Copy style: American spelling; colons or parentheses for lists and asides.
+- All copy lives in `src/data/content.ts` and `src/data/source/`. Copy style: American spelling; colons or parentheses for lists and asides.
 - Visual direction (fonts, palette, motion) is **not locked**: the owner has left it open, so future work may change it with good reason. The current implementation is the incumbent.
 
 ## Brand Commitments
@@ -40,10 +40,12 @@ Craft and engineering in equal weight. The site itself is meant as evidence: an 
 
 ## Evidence on Hand
 
-- Case study pages: `ALL_CASE_PAGES` in `src/data/content.ts`.
+- Case study pages: `ALL_CASE_PAGES` in `src/data/source/case-pages.ts`.
+- Project screenshots (public pages only): `public/work/`.
+- The hero demo (`DEMO` in `content.ts`) uses invented clients and says so. Keep that label.
 - Case study metrics, architecture layers and challenges: `CASE_METRICS`, `CASE_LAYERS`, `CASE_CHALLENGES` in `src/data/content.ts`.
-- Career timeline (`JOURNEY`), experience points, stack, and projects (Employee Benefit Platform, React Native apps, Life OS, Finance OS, LinkCraft; others are `hidden`) in `content.ts`.
-- Blog posts in `ALL_POSTS` (`content.ts`).
+- Career timeline (`JOURNEY`), experience points, stack, and projects (Employee Benefit Platform, React Native apps, Life OS, Finance OS, LinkCraft; others are `hidden`) in `content.ts` and `source/projects.ts`.
+- Blog posts in `ALL_POSTS` (`src/data/source/posts.ts`).
 - Live GitHub activity: `public/github-snapshot.json`, `src/data/github-totals.json`, `public/contributions.png`.
 - Resume: `public/SalmanResume.pdf`.
 - **Absent, do not fabricate:** testimonials, client logos, employer screenshots of internal products, or metrics beyond those in `content.ts`.

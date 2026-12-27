@@ -1,30 +1,21 @@
-import Reveal from './Reveal'
+import type { ReactNode } from 'react'
 
 type Props = {
-  index: string
-  label: string
-  title: React.ReactNode
+  id: string
+  title: ReactNode
   intro?: string
-  align?: 'left'
-  /** Lead sections (case study, experience) use the larger display size. */
+  /** The Experience section uses the larger display size. */
   size?: 'lg' | 'xl'
 }
 
-export default function SectionHeading({ index, label, title, intro, size = 'lg' }: Props) {
+/** Title on the left, intro in the right-hand column on wide screens. */
+export default function SectionHeading({ id, title, intro, size = 'lg' }: Props) {
   return (
-    <header className="section-head">
-      <Reveal className="section-index">
-        <span className="tabular text-accent-deep">{index}</span>
-        <span>{label}</span>
-      </Reveal>
-      <Reveal delay={80}>
-        <h2 className={`${size === 'xl' ? 'headline-xl' : 'headline-lg'} max-w-3xl`}>{title}</h2>
-      </Reveal>
-      {intro ? (
-        <Reveal delay={160}>
-          <p className="body-lg mt-6 max-w-2xl">{intro}</p>
-        </Reveal>
-      ) : null}
+    <header className="mb-12 grid items-end gap-x-14 gap-y-6 sm:mb-16 lg:grid-cols-12">
+      <h2 id={id} className={`${size === 'xl' ? 'headline-section' : 'headline-lg'} lg:col-span-7`}>
+        {title}
+      </h2>
+      {intro ? <p className="body-lg max-w-xl lg:col-span-5 lg:pb-1">{intro}</p> : null}
     </header>
   )
 }

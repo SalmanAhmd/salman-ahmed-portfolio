@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom'
+import Icon from './Icon'
 import { BUILD_DATE, PROFILE } from '../data/content'
 
 export default function Footer() {
@@ -8,7 +9,7 @@ export default function Footer() {
         <div>
           <p className="text-body font-medium tracking-tight">{PROFILE.name}</p>
           <p className="label mt-1.5">
-            {PROFILE.role} · {PROFILE.location}
+            {PROFILE.role}, {PROFILE.location}
           </p>
         </div>
 
@@ -17,7 +18,7 @@ export default function Footer() {
             href={PROFILE.github}
             target="_blank"
             rel="noreferrer"
-            className="link-underline link-mono"
+            className="link-underline link-quiet"
           >
             GitHub
           </a>
@@ -25,28 +26,29 @@ export default function Footer() {
             href={PROFILE.linkedin}
             target="_blank"
             rel="noreferrer"
-            className="link-underline link-mono"
+            className="link-underline link-quiet"
           >
             LinkedIn
           </a>
           <a
             href={`mailto:${PROFILE.email}`}
-            className="link-underline link-mono"
+            className="link-underline link-quiet"
           >
             Email
           </a>
-          <Link to="/play" className="link-underline link-mono">
+          <Link to="/play" className="link-underline link-quiet">
             Play Snake
           </Link>
           <Link
             to="/#top"
-            className="link-underline link-mono"
+            className="link-underline link-quiet"
           >
-            Back to top ↑
+            Back to top
+            <Icon name="up" />
           </Link>
         </div>
 
-        <p className="label normal-case tracking-normal text-ink-faint">
+        <p className="label">
           © {BUILD_DATE.getFullYear()} · Built with React &amp; Vite
         </p>
       </div>

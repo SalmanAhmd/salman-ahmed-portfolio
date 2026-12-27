@@ -1,105 +1,57 @@
 import { Link, useParams } from 'react-router-dom'
-import Reveal from '../components/Reveal'
-import { formatPostDate as formatDate, POSTS, PROFILE } from '../data/content'
+import { POST_BODIES } from 'virtual:post-bodies'
+import NotFound from './NotFound'
+import PageHeader from '../components/PageHeader'
+import { formatPostDate, POSTS, PROFILE, type BlogPost as Post } from '../data/content'
 import { useDocumentTitle } from '../hooks'
+
+function Neighbor({ post, label, end = false }: { post?: Post; label: string; end?: boolean }) {
+  if (!post) return <span className="max-sm:hidden" />
+  return (
+    <Link to={`/blog/${post.slug}`} className={`group block ${end ? 'sm:text-right' : ''}`}>
+      <span className="text-small text-ink-muted">{label}</span>
+      <span className="mt-1.5 block text-xl font-medium tracking-tightest decoration-accent decoration-2 underline-offset-[6px] text-balance group-hover:underline">
+        {post.title}
+      </span>
+    </Link>
+  )
+}
 
 export default function BlogPost() {
   const { slug } = useParams<{ slug: string }>()
-  const post = POSTS.find((item) => item.slug === slug)
+  const index = POSTS.findIndex((item) => item.slug === slug)
+  const post = POSTS[index]
 
-  useDocumentTitle(
-    post ? `${post.title} — ${PROFILE.name}` : `Note not found — ${PROFILE.name}`,
-  )
+  useDocumentTitle(`${post ? post.title : 'Note not found'} — ${PROFILE.name}`)
 
-  if (!post) {
-    return (
-      <div className="section pt-[calc(var(--nav-h)+56px)]">
-        <div className="container-page">
-          <Reveal className="section-index">
-            <span className="tabular text-accent-deep">404</span>
-            <span>Notes</span>
-          </Reveal>
-          <Reveal delay={80}>
-            <h1 className="headline-lg max-w-3xl">This note doesn’t exist.</h1>
-          </Reveal>
-          <Reveal delay={160}>
-            <p className="body-lg mt-6 max-w-2xl">
-              The article you’re looking for may have been moved or was never published.
-            </p>
-          </Reveal>
-          <Reveal delay={240}>
-            <Link
-              to="/blog"
-              className="link-underline link-mono mt-10"
-            >
-              <span aria-hidden>←</span> All notes
-            </Link>
-          </Reveal>
-        </div>
-      </div>
-    )
-  }
+  if (!post) return <NotFound />
 
   return (
-    <article className="section pt-[calc(var(--nav-h)+56px)]">
+    <article className="page">
       <div className="container-page">
-        <Reveal>
-          <Link
-            to="/blog"
-            className="link-underline link-mono"
-          >
-            <span aria-hidden>←</span> All notes
-          </Link>
-        </Reveal>
+        <PageHeader
+          back={{ to: '/blog', label: 'All notes' }}
+          title={post.title}
+          meta={`${formatPostDate(post.date)}, ${post.readingTime}. ${post.tags.join(', ')}.`}
+        />
 
-        <header className="mt-10 max-w-3xl">
-          <Reveal>
-            <p className="label">
-              {formatDate(post.date)} · {post.readingTime}
-            </p>
-          </Reveal>
-          <Reveal delay={80}>
-            <h1 className="headline-lg mt-5">{post.title}</h1>
-          </Reveal>
-          <Reveal delay={160}>
-            <p className="body-lg mt-6">{post.summary}</p>
-          </Reveal>
-          <Reveal delay={220}>
-            <ul className="mt-7 flex flex-wrap gap-2">
-              {post.tags.map((tag) => (
-                <li key={tag} className="code-chip">
-                  {tag}
-                </li>
+        <div className="mt-12 grid gap-x-14 border-t border-line pt-10 lg:grid-cols-12 lg:pt-14">
+          <div className="lg:col-span-8 lg:col-start-3">
+            <p className="max-w-[62ch] text-xl leading-relaxed text-ink sm:text-2xl sm:leading-normal">{post.summary}</p>
+            <div className="mt-9 max-w-[66ch] space-y-6">
+              {POST_BODIES[post.slug].map((paragraph) => (
+                <p key={paragraph} className="text-lead leading-[1.7] text-ink-muted sm:text-lg sm:leading-[1.7]">
+                  {paragraph}
+                </p>
               ))}
-            </ul>
-          </Reveal>
-        </header>
-
-        <div className="mt-12 border-t border-line pt-10">
-          <div className="max-w-2xl space-y-6">
-            {post.body.map((paragraph, i) => (
-              <Reveal key={i} delay={Math.min(i * 60, 240)}>
-                <p className="text-lead leading-relaxed text-ink-muted">{paragraph}</p>
-              </Reveal>
-            ))}
+            </div>
           </div>
         </div>
 
-        <div className="mt-14 flex flex-wrap items-center gap-x-6 gap-y-3 border-t border-line pt-8">
-          <Link
-            to="/blog"
-            className="link-underline link-mono"
-          >
-            <span aria-hidden>←</span> All notes
-          </Link>
-          <span aria-hidden className="hidden h-3 w-px bg-line-strong sm:block" />
-          <Link
-            to="/#contact"
-            className="link-underline link-mono"
-          >
-            Get in touch <span aria-hidden>→</span>
-          </Link>
-        </div>
+        <nav aria-label="More notes" className="mt-16 grid gap-10 border-t border-line pt-10 sm:grid-cols-2">
+          <Neighbor post={POSTS[index + 1]} label="Previous note" />
+          <Neighbor post={POSTS[index - 1]} label="Next note" end />
+        </nav>
       </div>
     </article>
   )
