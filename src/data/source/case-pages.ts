@@ -29,7 +29,7 @@ export const ALL_CASE_PAGES: CasePageSource[] = [
     // extend the core, and whether FynTune is fine with the structure being described.
     draft: true,
     facts: [
-      { label: 'Platform', value: '9M+ users, 11 insurance brokers and 1 insurer' },
+      { label: 'Platform', value: '9M+ users, insurance brokers & insurer' },
       { label: 'Structure', value: 'One core repository, extended by client repositories' },
     ],
     sections: [
