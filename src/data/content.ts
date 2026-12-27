@@ -232,7 +232,7 @@ export const CASE_METRICS = [
     suffix: '',
     label: 'client organizations',
     meaning:
-      '11 insurance brokers and 1 insurer, each with different branding, products, permissions and rules, served from shared code instead of twelve forks.',
+      'Insurance brokers and an insurer, each with different branding, products, permissions and rules, served from shared code instead of twelve forks.',
   },
   {
     value: 300,
