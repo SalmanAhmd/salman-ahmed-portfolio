@@ -1,77 +1,83 @@
 import { Link, useParams } from 'react-router-dom'
+import { CASE_SECTIONS } from 'virtual:case-sections'
 import NotFound from './NotFound'
-import Reveal from '../components/Reveal'
+import CaseFigure from '../components/CaseFigure'
+import Icon from '../components/Icon'
+import PageHeader from '../components/PageHeader'
 import { CASE_PAGES, PROFILE } from '../data/content'
 import { useDocumentTitle } from '../hooks'
 
-const backLink = (
-  <Link to="/#case-study" className="link-underline link-mono">
-    <span aria-hidden>←</span> Case study
-  </Link>
-)
-
 export default function CasePage() {
   const { slug } = useParams<{ slug: string }>()
-  const page = CASE_PAGES.find((item) => item.slug === slug)
+  const index = CASE_PAGES.findIndex((item) => item.slug === slug)
+  const page = CASE_PAGES[index]
 
   useDocumentTitle(`${page ? page.title : 'Page not found'} — ${PROFILE.name}`)
 
   if (!page) return <NotFound />
 
+  const next = CASE_PAGES[(index + 1) % CASE_PAGES.length]
+
   return (
-    <article className="section pt-[calc(var(--nav-h)+56px)]">
+    <article className="page">
       <div className="container-page">
-        {backLink}
+        <PageHeader
+          back={{ to: '/#case-study', label: 'Employee Benefit Platform' }}
+          title={page.title}
+          intro={page.summary}
+        />
 
-        <header className="mt-10 max-w-3xl">
-          <p className="label">Case study · {PROFILE.company}</p>
-          <h1 className="headline-lg mt-5">{page.title}</h1>
-          <p className="body-lg mt-6">{page.summary}</p>
-        </header>
+        <div className="mt-14 grid gap-x-14 gap-y-10 border-t border-line pt-10 lg:grid-cols-12">
+          <div className="min-w-0 lg:col-span-7">
+            <CaseFigure slug={page.slug} />
+          </div>
+          <dl className="space-y-5 lg:col-span-5">
+            {page.facts.map((fact) => (
+              <div key={fact.label}>
+                <dt className="text-small text-ink-muted">{fact.label}</dt>
+                <dd className="mt-1 text-lead font-medium leading-snug tracking-tight">{fact.value}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
 
-        <dl className="mt-12 grid gap-x-8 gap-y-6 border-y border-line py-8 sm:grid-cols-2">
-          {page.facts.map((fact) => (
-            <div key={fact.label}>
-              <dt className="label">{fact.label}</dt>
-              <dd className="mt-2 text-lead font-medium tracking-tight">{fact.value}</dd>
-            </div>
-          ))}
-        </dl>
-
-        <div className="max-w-2xl">
-          {page.sections.map((section) => (
-            <Reveal as="section" key={section.heading} className="mt-12">
-              <h2 className="text-2xl font-medium tracking-tightest">{section.heading}</h2>
-              {section.body.map((paragraph) => (
-                <p key={paragraph} className="mt-4 text-lead leading-relaxed text-ink-muted">
-                  {paragraph}
-                </p>
-              ))}
-              {section.list ? (
-                <ol className="mt-4 list-decimal space-y-3 pl-6 text-lead leading-relaxed text-ink-muted">
-                  {section.list.map((item) => (
-                    <li key={item}>{item}</li>
-                  ))}
-                </ol>
-              ) : null}
-              {section.code ? (
-                <figure className="mt-6">
-                  <pre
-                    className="whitespace-pre-wrap break-words rounded-lg bg-panel p-5 font-mono text-ui leading-relaxed text-white/85"
-                  >
-                    <code>{section.code.source}</code>
-                  </pre>
-                  <figcaption className="mt-3 text-small text-ink-muted">{section.code.caption}</figcaption>
-                </figure>
-              ) : null}
-            </Reveal>
+        <div className="mt-16 border-b border-line">
+          {CASE_SECTIONS[page.slug].map((section) => (
+            <section key={section.heading} className="grid gap-x-14 gap-y-4 border-t border-line py-10 lg:grid-cols-12">
+              <h2 className="text-2xl lg:col-span-4">{section.heading}</h2>
+              <div className="min-w-0 max-w-[66ch] space-y-5 text-lead leading-[1.7] text-ink-muted lg:col-span-8">
+                {section.body.map((paragraph) => (
+                  <p key={paragraph}>{paragraph}</p>
+                ))}
+                {section.list ? (
+                  <ol className="list-decimal space-y-3 pl-6">
+                    {section.list.map((item) => (
+                      <li key={item}>{item}</li>
+                    ))}
+                  </ol>
+                ) : null}
+                {section.code ? (
+                  <figure>
+                    <pre className="on-dark whitespace-pre-wrap break-words rounded-lg bg-panel p-5 font-mono text-ui leading-relaxed">
+                      <code>{section.code.source}</code>
+                    </pre>
+                    <figcaption className="mt-3 text-small">{section.code.caption}</figcaption>
+                  </figure>
+                ) : null}
+              </div>
+            </section>
           ))}
         </div>
 
-        <div className="mt-14 flex flex-wrap items-center gap-x-6 gap-y-3 border-t border-line pt-8">
-          {backLink}
-          <Link to="/#contact" className="link-underline link-mono">
-            Get in touch <span aria-hidden>→</span>
+        <div className="mt-10 flex flex-wrap items-center gap-3">
+          {next !== page ? (
+            <Link to={`/work/${next.slug}`} className="btn-solid group h-auto min-h-11 py-2.5">
+              Next: {next.title}
+              <Icon name="right" />
+            </Link>
+          ) : null}
+          <Link to="/#contact" className="btn-ghost">
+            Get in touch
           </Link>
         </div>
       </div>

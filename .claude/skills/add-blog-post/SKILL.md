@@ -3,7 +3,7 @@ name: add-blog-post
 description: Add a new blog post to the portfolio's Notes/blog. Use when the user wants to publish, draft or add a post or note to the site.
 ---
 
-Blog posts live in the `ALL_POSTS` array in `src/data/content.ts` (type `BlogPostSource`); the exported `POSTS` is the published subset. They are rendered by `src/pages/Blog.tsx` and `src/pages/BlogPost.tsx` at `/blog/<slug>/`. Don't create new files or components for a post.
+Blog posts live in the `ALL_POSTS` array in `src/data/source/posts.ts` (type `BlogPostSource`); `POSTS` from `src/data/content.ts` is the published subset, filtered at build time so drafts never ship. They are rendered by `src/pages/Blog.tsx` and `src/pages/BlogPost.tsx` at `/blog/<slug>/`. Don't create new files or components for a post.
 
 Steps:
 1. Get the title, topic and content from the user (`$ARGUMENTS` if given). Ask if you're missing anything you need.

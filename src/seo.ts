@@ -1,4 +1,4 @@
-import { CASE_PAGES, POSTS, PROFILE } from './data/content'
+import { CASE_PAGES, NOTES_PAGE, POSTS, PROFILE } from './data/content'
 
 export const SITE_URL = 'https://salman-ahmed.site'
 
@@ -113,5 +113,45 @@ export function renderHead(page: PageMeta, { indexable = true } = {}): string {
       tags.push(`<meta property="article:tag" content="${escapeAttr(tag)}" />`)
     }
   }
+  if (page.publishedTime) {
+    const article = {
+      '@context': 'https://schema.org',
+      '@type': 'BlogPosting',
+      headline: page.title.replace(` — ${PROFILE.name}`, ''),
+      description: page.description,
+      datePublished: page.publishedTime,
+      keywords: page.tags,
+      url,
+      author: { '@type': 'Person', name: PROFILE.name, url: `${SITE_URL}/` },
+    }
+    // `<` is escaped so no text can close the script element.
+    tags.push(`<script type="application/ld+json">${JSON.stringify(article).replace(/</g, '\\u003c')}</script>`)
+  }
   return tags.filter(Boolean).join('\n    ')
+}
+
+/** RSS 2.0 feed of published notes, written to /feed.xml. */
+export function renderFeed(): string {
+  const items = POSTS.map((post) => {
+    const url = canonicalUrl(`/blog/${post.slug}`)
+    return `    <item>
+      <title>${escapeAttr(post.title)}</title>
+      <link>${url}</link>
+      <guid>${url}</guid>
+      <pubDate>${new Date(`${post.date}T00:00:00Z`).toUTCString()}</pubDate>
+      <description>${escapeAttr(post.summary)}</description>
+    </item>`
+  })
+  return `<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Notes by ${escapeAttr(PROFILE.name)}</title>
+    <link>${canonicalUrl('/blog')}</link>
+    <description>${escapeAttr(NOTES_PAGE.intro)}</description>
+    <language>en</language>
+    <atom:link href="${SITE_URL}/feed.xml" rel="self" type="application/rss+xml" />
+${items.join('\n')}
+  </channel>
+</rss>
+`
 }

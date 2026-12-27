@@ -1,30 +1,60 @@
+import Icon from './Icon'
 import ThemeToggle from './ThemeToggle'
 import { useEffect, useRef, useState } from 'react'
 import { Link, useLocation } from 'react-router-dom'
-import { NAV_LINKS, PROFILE, SECTION_NUMBERS } from '../data/content'
-import { useActiveSection, useScrollProgress } from '../hooks'
+import { NAV_LINKS, PROFILE } from '../data/content'
+import { useActiveSection } from '../hooks'
 
 /** Matches Tailwind's lg breakpoint, where the inline nav replaces the menu. */
 const DESKTOP_MIN = 1024
+/** Matches --nav-h in index.css. */
+const NAV_HEIGHT = 68
 
 const NAV_IDS: string[] = [...NAV_LINKS.map((link) => link.id), 'github', 'contact']
 
 export default function Nav() {
   const [open, setOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
+  const [overDark, setOverDark] = useState(false)
   const menuRef = useRef<HTMLDivElement>(null)
   const toggleRef = useRef<HTMLButtonElement>(null)
   const wasOpen = useRef(false)
-  const progress = useScrollProgress()
+  const progressRef = useRef<HTMLDivElement>(null)
   const location = useLocation()
   const active = useActiveSection(NAV_IDS, location.pathname)
 
+  // One scroll pass for everything the bar shows: progress is written straight to
+  // the DOM, and the two flags only re-render when they flip.
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 12)
+    let frame = 0
+    const update = () => {
+      const doc = document.documentElement
+      const max = doc.scrollHeight - doc.clientHeight
+      progressRef.current?.style.setProperty('transform', `scaleX(${max > 0 ? doc.scrollTop / max : 0})`)
+      setScrolled(window.scrollY > 12)
+      const middle = NAV_HEIGHT / 2
+      setOverDark(
+        [...document.querySelectorAll('[data-dark]')].some((section) => {
+          const { top, bottom } = section.getBoundingClientRect()
+          return top <= middle && bottom > middle
+        }),
+      )
+    }
+    const onScroll = () => {
+      cancelAnimationFrame(frame)
+      frame = requestAnimationFrame(update)
+    }
     onScroll()
     window.addEventListener('scroll', onScroll, { passive: true })
-    return () => window.removeEventListener('scroll', onScroll)
-  }, [])
+    window.addEventListener('resize', onScroll)
+    return () => {
+      cancelAnimationFrame(frame)
+      window.removeEventListener('scroll', onScroll)
+      window.removeEventListener('resize', onScroll)
+    }
+    // A new route has different sections under the bar.
+    // oxlint-disable-next-line react/exhaustive-effect-dependencies
+  }, [location.pathname])
 
   useEffect(() => {
     document.body.style.overflow = open ? 'hidden' : ''
@@ -65,15 +95,15 @@ export default function Nav() {
           event.preventDefault()
           document.getElementById('main')?.focus()
         }}
-        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-full focus:bg-ink focus:px-4 focus:py-2 focus:text-sm focus:text-paper"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-md focus:bg-ink focus:px-4 focus:py-2 focus:text-sm focus:text-paper"
       >
         Skip to content
       </a>
 
       <header
         className={`fixed inset-x-0 top-0 z-50 transition-colors duration-300 ${
-          scrolled ? 'border-b border-line bg-paper/85 backdrop-blur-md' : 'border-b border-transparent'
-        }`}
+          scrolled ? 'border-b border-line bg-paper/90 backdrop-blur-md' : 'border-b border-transparent'
+        } ${overDark && !open ? 'on-dark' : ''}`}
         style={{ height: 'var(--nav-h)' }}
       >
         <nav
@@ -89,7 +119,7 @@ export default function Nav() {
               viewBox="0 0 32 32"
               className="h-6 w-6 transition-transform duration-500 ease-out-expo group-hover:rotate-90"
             >
-              <rect width="32" height="32" rx="6" className="fill-panel" />
+              <rect width="32" height="32" rx="6" className={overDark && !open ? 'fill-paper-raised' : 'fill-panel'} />
               <path
                 d="M19.2 10.2c-1-.9-2.3-1.4-3.9-1.4-3 0-4.9 1.6-4.9 3.9 0 2 1.3 3.1 4.1 3.8l1.4.4c1.5.4 2.1.9 2.1 1.8 0 1.1-1 1.8-2.6 1.8-1.5 0-2.7-.5-3.6-1.5"
                 fill="none"
@@ -117,7 +147,7 @@ export default function Nav() {
                     {link.label}
                     <span
                       aria-hidden
-                      className={`absolute inset-x-3.5 -bottom-0.5 h-px origin-left bg-accent transition-transform duration-300 ease-out-expo ${
+                      className={`absolute inset-x-3.5 -bottom-0.5 h-0.5 origin-left bg-accent transition-transform duration-300 ease-out-expo ${
                         isActive ? 'scale-x-100' : 'scale-x-0'
                       }`}
                     />
@@ -131,9 +161,7 @@ export default function Nav() {
             <ThemeToggle />
             <a href={PROFILE.resume} target="_blank" rel="noreferrer" className="btn-ghost group hidden h-9 px-3 text-ui min-[440px]:inline-flex sm:px-4">
               Resume
-              <span aria-hidden className="transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5">
-                ↗
-              </span>
+              <Icon name="out" />
             </a>
             <Link
               to="/#contact"
@@ -143,9 +171,7 @@ export default function Nav() {
               }`}
             >
               Let’s talk
-              <span aria-hidden className="transition-transform duration-300 group-hover:translate-x-0.5">
-                →
-              </span>
+              <Icon name="right" />
             </Link>
             <button
               type="button"
@@ -173,9 +199,10 @@ export default function Nav() {
         </nav>
 
         <div
+          ref={progressRef}
           aria-hidden
-          className="absolute inset-x-0 bottom-0 h-px origin-left bg-accent/70 transition-transform duration-150 ease-out"
-          style={{ transform: `scaleX(${progress})` }}
+          className="absolute inset-x-0 -bottom-px h-0.5 origin-left bg-accent"
+          style={{ transform: 'scaleX(0)' }}
         />
       </header>
 
@@ -202,7 +229,6 @@ export default function Nav() {
                   className="flex items-baseline justify-between border-b border-line py-5 text-3xl font-medium tracking-tightest"
                 >
                   {link.label}
-                  <span className="label tabular">{SECTION_NUMBERS[link.section]}</span>
                 </Link>
               </li>
             ))}
@@ -218,7 +244,7 @@ export default function Nav() {
                 className="flex items-baseline justify-between border-b border-line py-5 text-3xl font-medium tracking-tightest"
               >
                 Resume
-                <span aria-hidden>↗</span>
+                <Icon name="out" className="self-center" />
               </a>
             </li>
             <li
@@ -228,27 +254,27 @@ export default function Nav() {
               <Link
                 to="/#contact"
                 onClick={() => setOpen(false)}
-                className="flex items-baseline justify-between border-b border-line py-5 text-3xl font-medium tracking-tightest text-accent"
+                className="flex items-baseline justify-between border-b border-line py-5 text-3xl font-medium tracking-tightest text-accent-deep"
               >
                 Let’s talk
-                <span aria-hidden>→</span>
+                <Icon name="right" className="self-center" />
               </Link>
             </li>
           </ul>
 
           <div className="flex flex-wrap gap-3">
-            <a href={PROFILE.github} className="code-chip hover:border-ink" target="_blank" rel="noreferrer">
-              GitHub ↗
+            <a href={PROFILE.github} className="btn-ghost" target="_blank" rel="noreferrer">
+              GitHub
             </a>
             <a
               href={PROFILE.linkedin}
-              className="code-chip hover:border-ink"
+              className="btn-ghost"
               target="_blank"
               rel="noreferrer"
             >
-              LinkedIn ↗
+              LinkedIn
             </a>
-            <a href={`mailto:${PROFILE.email}`} className="code-chip hover:border-ink">
+            <a href={`mailto:${PROFILE.email}`} className="btn-ghost">
               Email
             </a>
           </div>

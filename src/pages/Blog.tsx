@@ -1,87 +1,27 @@
-import { Link } from 'react-router-dom'
-import Reveal from '../components/Reveal'
-import { formatPostDate as formatDate, NOTES_PAGE, POSTS, PROFILE, SECTION_NUMBERS } from '../data/content'
+import PageHeader from '../components/PageHeader'
+import PostList from '../components/PostList'
+import { NOTES_PAGE, POSTS, PROFILE } from '../data/content'
 import { useDocumentTitle } from '../hooks'
 
 export default function Blog() {
   useDocumentTitle(`Notes — ${PROFILE.name}`)
 
   return (
-    <div className="section pt-[calc(var(--nav-h)+56px)]">
+    <div className="page">
       <div className="container-page">
-        <Reveal className="section-index">
-          <span className="tabular text-accent-deep">{SECTION_NUMBERS.notes}</span>
-          <span>Notes</span>
-        </Reveal>
-
-        <Reveal delay={80}>
-          <h1 className="headline-lg max-w-3xl">{NOTES_PAGE.title}</h1>
-        </Reveal>
-
-        <Reveal delay={160}>
-          <p className="body-lg mt-6 max-w-2xl">{NOTES_PAGE.intro}</p>
-        </Reveal>
-
-        {POSTS.length > 0 ? (
-          <ul className="mt-14 border-t border-line">
-            {POSTS.map((post, i) => (
-              <Reveal as="li" key={post.slug} delay={i * 70} className="group border-b border-line">
-                <Link
-                  to={`/blog/${post.slug}`}
-                  className="grid gap-3 py-8 transition-colors duration-300 hover:bg-paper-raised sm:grid-cols-12 sm:gap-8"
-                >
-                  <div className="sm:col-span-3">
-                    <p className="label">{formatDate(post.date)}</p>
-                    <p className="label mt-1 text-ink-faint">{post.readingTime}</p>
-                  </div>
-
-                  <div className="sm:col-span-8">
-                    <h2 className="text-xl font-medium tracking-tightest sm:text-2xl">
-                      {post.title}
-                    </h2>
-                    <p className="mt-3 max-w-2xl text-body leading-relaxed text-ink-muted">
-                      {post.summary}
-                    </p>
-                    <ul className="mt-4 flex flex-wrap gap-2">
-                      {post.tags.map((tag) => (
-                        <li key={tag} className="code-chip">
-                          {tag}
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-
-                  <div className="hidden justify-end sm:col-span-1 sm:flex">
-                    <span
-                      aria-hidden
-                      className="mt-1 flex h-8 w-8 items-center justify-center rounded-full border border-line-strong transition-all duration-300 ease-out-expo group-hover:border-ink group-hover:bg-ink group-hover:text-paper"
-                    >
-                      →
-                    </span>
-                  </div>
-                </Link>
-              </Reveal>
-            ))}
-          </ul>
-        ) : (
-          <Reveal delay={240}>
-            <div className="mt-14 rounded-lg border border-dashed border-line-strong bg-paper-raised/60 p-8">
-              <p className="label">Coming soon</p>
-              <p className="mt-4 max-w-xl text-body leading-relaxed text-ink-muted">
-                No published articles yet. The first notes will appear here.
-              </p>
-            </div>
-          </Reveal>
-        )}
-
-        <Reveal delay={160}>
-          <Link
-            to="/"
-            className="link-underline link-mono mt-12"
-          >
-            <span aria-hidden>←</span> Back to portfolio
-          </Link>
-        </Reveal>
+        <PageHeader title={NOTES_PAGE.title} intro={NOTES_PAGE.intro} />
+        <div className="mt-14">
+          {POSTS.length > 0 ? (
+            <PostList posts={POSTS} />
+          ) : (
+            <p className="body-lg border-t border-line pt-8">No published notes yet. The first ones will appear here.</p>
+          )}
+        </div>
+        <p className="mt-8 text-body text-ink-muted">
+          <a href="/feed.xml" className="font-medium text-ink underline decoration-line-strong underline-offset-4 hover:decoration-accent-deep">
+            Follow by RSS
+          </a>
+        </p>
       </div>
     </div>
   )

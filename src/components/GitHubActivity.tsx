@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
-import Reveal from './Reveal'
-import { BUILD_DATE, GITHUB_ACTIVITY, GITHUB_SECTION, SECTION_NUMBERS } from '../data/content'
+import Icon from './Icon'
+import SectionHeading from './SectionHeading'
+import { BUILD_DATE, GITHUB_ACTIVITY, GITHUB_SECTION } from '../data/content'
 
 type Level = 0 | 1 | 2 | 3 | 4
 
@@ -233,13 +234,13 @@ function Stat({
   return (
     <div>
       <p
-        className={`tabular text-2xl font-medium tracking-tight sm:text-3xl ${
+        className={`text-2xl font-medium tracking-tight sm:text-3xl ${
           active ? 'text-white' : 'text-white/45'
         }`}
       >
         {value}
       </p>
-      <p className="mt-2 text-label uppercase tracking-label text-white/55">{label}</p>
+      <p className="mt-1.5 text-small text-white/65">{label}</p>
     </div>
   )
 }
@@ -380,32 +381,17 @@ export default function GitHubActivity() {
   return (
     <section
       id="github"
-      className="section relative overflow-hidden bg-panel text-white"
+      data-dark
+      className="section on-dark bg-panel"
       aria-labelledby="github-title"
     >
-      <div aria-hidden className="grid-bg-dark pointer-events-none absolute inset-0 opacity-60" />
+      <div className="container-page">
+        <SectionHeading id="github-title" title={GITHUB_SECTION.title} intro={GITHUB_SECTION.intro} />
 
-      <div className="container-page relative">
-        <Reveal className="section-index">
-          <span className="tabular text-accent-soft">{SECTION_NUMBERS.github}</span>
-          <span className="text-white/50">{GITHUB_SECTION.label}</span>
-        </Reveal>
-
-        <Reveal delay={80}>
-          <h2 id="github-title" className="headline-lg mt-6 max-w-3xl">
-            {GITHUB_SECTION.title}
-          </h2>
-        </Reveal>
-
-        <Reveal delay={150}>
-          <p className="body-lg mt-6 max-w-2xl text-white/55">{GITHUB_SECTION.intro}</p>
-        </Reveal>
-
-        <Reveal delay={220} className="mt-10 sm:mt-14">
           <figure className="rounded-2xl border border-line-dark bg-panel-raised p-5 sm:p-7 lg:p-9">
             <div className="flex flex-wrap items-center justify-between gap-3">
               <p className="label text-white/55">
-                fig. {SECTION_NUMBERS.github} — github.com/{GITHUB_ACTIVITY.username}
+                github.com/{GITHUB_ACTIVITY.username}
               </p>
               <span className="flex items-center gap-1.5 label text-white/55">
                 <span
@@ -486,9 +472,9 @@ export default function GitHubActivity() {
                     href={imageSrc}
                     target="_blank"
                     rel="noreferrer"
-                    className="label text-white/55 transition-colors hover:text-white"
+                    className="label inline-flex items-center gap-1.5 text-white/65 transition-colors hover:text-white"
                   >
-                    Open full image ↗
+                    Open full image <Icon name="out" />
                   </a>
                 </div>
               </div>
@@ -521,7 +507,7 @@ export default function GitHubActivity() {
                 </div>
 
                 <div className="mt-5">
-                  <div className="flex gap-2.5 [--cell:clamp(10px,0.95vw,14px)] [--gap:3px]">
+                  <div className="flex gap-2.5 [--cell:clamp(10px,1.12vw,15px)] [--gap:3px]">
                     <div
                       aria-hidden
                       className="mt-5 grid shrink-0 text-right font-mono text-label leading-none text-white/55"
@@ -544,7 +530,7 @@ export default function GitHubActivity() {
                       // Scrolls sideways on small screens, so keyboard users must be able to focus it.
                       // oxlint-disable-next-line jsx-a11y/no-noninteractive-tabindex
                       tabIndex={0}
-                      className="min-w-0 flex-1 overflow-x-auto pb-1 scrollbar-none [mask-image:linear-gradient(to_right,transparent,#000_20px)]"
+                      className="min-w-0 flex-1 overflow-x-auto pb-1 scrollbar-none"
                     >
                       <div className="min-w-max">
                         <div
@@ -657,16 +643,10 @@ export default function GitHubActivity() {
                 className="group inline-flex items-center gap-1.5 label text-white/60 transition-colors hover:text-white"
               >
                 View profile on GitHub
-                <span
-                  aria-hidden
-                  className="transition-transform duration-300 group-hover:translate-x-0.5"
-                >
-                  ↗
-                </span>
+                <Icon name="out" />
               </a>
             </div>
           </figure>
-        </Reveal>
       </div>
     </section>
   )

@@ -183,7 +183,7 @@ export default function SnakeGame() {
         <div className="flex flex-wrap items-start justify-between gap-5">
           <div>
             <p className="font-mono text-label uppercase tracking-label text-terminal">
-              <span className="mr-2 text-white/30">[01]</span>SNAKE.EXE
+              <span className="mr-2 text-white/60">[01]</span>SNAKE.EXE
             </p>
             <p className="mt-2 font-mono text-xs text-white/55">A tiny game. A quick break.</p>
           </div>
@@ -261,7 +261,7 @@ export default function SnakeGame() {
                       ? `Final score: ${game.score}. One more run?`
                       : game.status === 'PAUSED'
                         ? 'Take your time. The board is waiting.'
-                        : 'Collect the blue bytes. Keep your process alive.'}
+                        : 'Collect the lime bytes. Keep your process alive.'}
                   </p>
                   {game.status === 'GAME OVER' ? (
                     <button
@@ -314,7 +314,7 @@ export default function SnakeGame() {
                 <span className="text-white/65">ENTER</span> start
                 <span className="mt-1 block">FOCUS THE BOARD TO USE KEYS</span>
               </p>
-              <p className="mt-2 font-mono text-label text-white/40">while (snack) {'{'} keepGoing() {'}'}</p>
+              <p className="mt-2 font-mono text-label text-white/60">while (snack) {'{'} keepGoing() {'}'}</p>
             </div>
 
             <div className="grid w-fit touch-none grid-cols-3 gap-1 self-center sm:self-auto" aria-label="Touch controls">

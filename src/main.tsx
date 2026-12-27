@@ -3,10 +3,8 @@ import { createRoot, hydrateRoot } from 'react-dom/client'
 import { BrowserRouter } from 'react-router-dom'
 import App from './App'
 import '@fontsource-variable/schibsted-grotesk/wght.css'
-import '@fontsource/jetbrains-mono/400.css'
-import '@fontsource/jetbrains-mono/500.css'
-import '@fontsource/instrument-serif/400.css'
-import '@fontsource/instrument-serif/400-italic.css'
+import '@fontsource/jetbrains-mono/latin-400.css'
+import '@fontsource/instrument-serif/latin-400-italic.css'
 import './index.css'
 
 // The site used hash routing until late 2026 (`/#/blog/<slug>`, `/#/#work`).

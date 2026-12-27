@@ -4,7 +4,7 @@ import { prerender } from 'react-dom/static'
 import { StaticRouter } from 'react-router-dom'
 import App from './App'
 
-export { getPages, NOT_FOUND_META, renderHead, canonicalUrl } from './seo'
+export { getPages, NOT_FOUND_META, renderFeed, renderHead, canonicalUrl } from './seo'
 
 export async function render(url: string): Promise<string> {
   // prerender waits for lazy routes to resolve, unlike renderToString.
