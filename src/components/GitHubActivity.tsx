@@ -73,10 +73,6 @@ function formatDay(date: string): string {
   })
 }
 
-function formatCount(value: number): string {
-  return value.toLocaleString('en-US')
-}
-
 function isContributionDay(value: unknown): value is ContributionDay {
   if (!value || typeof value !== 'object') return false
   const day = value as Record<string, unknown>
@@ -222,29 +218,6 @@ function buildMonthLabels(weeks: Week[]): MonthLabel[] {
   return labels
 }
 
-function Stat({
-  label,
-  value,
-  active,
-}: {
-  label: string
-  value: string
-  active: boolean
-}) {
-  return (
-    <div>
-      <p
-        className={`text-2xl font-medium tracking-tight sm:text-3xl ${
-          active ? 'text-white' : 'text-white/45'
-        }`}
-      >
-        {value}
-      </p>
-      <p className="mt-1.5 text-small text-white/65">{label}</p>
-    </div>
-  )
-}
-
 export default function GitHubActivity() {
   const [status, setStatus] = useState<Status>('loading')
   const [data, setData] = useState<ContributionData | null>(null)
@@ -338,13 +311,6 @@ export default function GitHubActivity() {
   const year =
     years.length > 0 && !years.includes(selectedYear) ? years[years.length - 1] : selectedYear
 
-  const allTime = years.reduce((sum, value) => sum + (totals[String(value)] ?? 0), 0)
-  const yearTotal = totals[String(year)] ?? 0
-  const bestYear = years.reduce(
-    (best, value) => ((totals[String(value)] ?? 0) > (totals[String(best)] ?? 0) ? value : best),
-    years[0] ?? year,
-  )
-
   const weeks = useMemo(
     () => (data ? buildWeeks(year, data.contributions) : []),
     [data, year],
@@ -364,19 +330,7 @@ export default function GitHubActivity() {
     const yearStrip = yearsRef.current
     if (yearStrip && loadedYearCount > 0) yearStrip.scrollLeft = yearStrip.scrollWidth
   }, [loadedYearCount])
-  const activeDays = useMemo(
-    () =>
-      data
-        ? data.contributions.filter(
-            (day) => day.date.startsWith(`${year}-`) && day.count > 0,
-          ).length
-        : 0,
-    [data, year],
-  )
-
-  const hasGrid = status === 'ready' || status === 'snapshot'
-  const statusLabel = status === 'ready' ? 'live' : status === 'loading' ? 'syncing' : 'snapshot'
-  const imageSrc = `${import.meta.env.BASE_URL}${GITHUB_ACTIVITY.fallbackImage}`
+  const statusLabel = { ready: 'live', loading: 'syncing', snapshot: 'snapshot', fallback: 'offline' }[status]
 
   return (
     <section
@@ -408,31 +362,6 @@ export default function GitHubActivity() {
               </span>
             </div>
 
-            <div
-              className={`mt-7 grid grid-cols-2 gap-x-6 gap-y-6 border-t border-line-dark pt-7 sm:gap-x-10 ${
-                hasGrid ? 'sm:grid-cols-4' : 'sm:grid-cols-3'
-              }`}
-            >
-              <Stat
-                label="All-time contributions"
-                value={status === 'loading' ? '—' : formatCount(allTime)}
-                active={status !== 'loading'}
-              />
-              <Stat
-                label={`${year}${year === CURRENT_YEAR ? ' so far' : ''}`}
-                value={status === 'loading' ? '—' : formatCount(yearTotal)}
-                active={status !== 'loading'}
-              />
-              <Stat
-                label={`Best year · ${bestYear}`}
-                value={status === 'loading' ? '—' : formatCount(totals[String(bestYear)] ?? 0)}
-                active={status !== 'loading'}
-              />
-              {hasGrid ? (
-                <Stat label={`Active days · ${year}`} value={formatCount(activeDays)} active />
-              ) : null}
-            </div>
-
             {status === 'loading' ? (
               <div className="mt-8 animate-pulse" aria-hidden>
                 <div className="mb-2 h-3.5 w-40 rounded-sm bg-white/[0.07]" />
@@ -451,34 +380,7 @@ export default function GitHubActivity() {
                   </div>
                 </div>
               </div>
-            ) : status === 'fallback' ? (
-              <div className="mt-7">
-                <div className="max-h-[520px] overflow-y-auto rounded-lg border border-line-dark bg-panel">
-                  <img
-                    src={imageSrc}
-                    alt={`GitHub contribution graph for ${GITHUB_ACTIVITY.username} from ${
-                      years[0]
-                    } to ${years[years.length - 1]}, ${formatCount(allTime)} contributions in total`}
-                    className="w-full"
-                    loading="lazy"
-                    decoding="async"
-                  />
-                </div>
-                <div className="mt-3 flex flex-wrap items-center justify-between gap-3">
-                  <p className="font-mono text-label text-white/55">
-                    Static snapshot · scroll to explore
-                  </p>
-                  <a
-                    href={imageSrc}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="label inline-flex items-center gap-1.5 text-white/65 transition-colors hover:text-white"
-                  >
-                    Open full image <Icon name="out" />
-                  </a>
-                </div>
-              </div>
-            ) : (
+            ) : status === 'fallback' ? null : (
               <div className="mt-7">
                 <div
                   ref={yearsRef}
@@ -552,9 +454,7 @@ export default function GitHubActivity() {
 
                         <div
                           role="img"
-                          aria-label={`GitHub contribution graph for ${year}: ${formatCount(
-                            yearTotal,
-                          )} contributions`}
+                          aria-label={`GitHub contribution calendar for ${year}`}
                           className="grid"
                           style={{
                             gridTemplateColumns: `repeat(${weeks.length}, var(--cell))`,
@@ -634,7 +534,7 @@ export default function GitHubActivity() {
                     ? `${GITHUB_ACTIVITY.snapshotNote}${snapshotDate ? ` (${formatDay(snapshotDate)})` : ''}.`
                     : status === 'loading'
                     ? 'Fetching the contribution calendar from GitHub.'
-                    : `Public contributions across ${years.length} years.`}
+                    : `${years.length} years of contributions.`}
               </p>
               <a
                 href={GITHUB_ACTIVITY.profileUrl}

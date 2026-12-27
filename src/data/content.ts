@@ -48,7 +48,7 @@ export const HERO = {
   headlineLines: ['9M+ users.', '12 organizations.', 'One shared'],
   emphasis: 'core',
   intro:
-    'a hands-on frontend engineer in Mumbai, focused on frontend architecture, React, React Native and JavaScript.',
+    'a hands-on frontend engineer in Mumbai, focused on frontend architecture, React, TypeScript and React Native.',
   primaryCta: 'View the case study',
   contactCta: 'Get in touch',
   /** Role, employer and tenure: the facts a hiring visitor looks for first. */
@@ -108,18 +108,6 @@ export const ABOUT = {
     {
       title: 'Reuse has to be earned',
       body: 'Shared components and modules exist to remove real duplication. Abstraction that doesn’t pay for itself is just indirection.',
-    },
-    {
-      title: 'Constraints come first',
-      body: 'Team shape, data shape, deadlines and the existing system decide what “good” looks like. Architecture is choosing where complexity is allowed to live.',
-    },
-    {
-      title: 'Accessibility is part of done',
-      body: 'Keyboard paths, focus, semantics and contrast are not a final pass. They are how the interface is built in the first place.',
-    },
-    {
-      title: 'Product thinking, not ticket thinking',
-      body: 'The best frontend work happens with backend, product and design in the same conversation, before the implementation, not after it.',
     },
   ],
 } as const
@@ -463,10 +451,12 @@ export const JOURNEY = [
 
 /** Role, scope, leadership and delivery breadth. Architecture work is told once, in CASE_CHALLENGES. */
 export const EXPERIENCE_POINTS = [
-  'Own frontend architecture, engineering standards and delivery for a multi-tenant InsurTech platform serving 9M+ users across brokers, insurers, employers and employees: 300+ business modules and 550+ routes for 11 insurance brokers and 1 insurer.',
-  'Partner with product leaders and enterprise clients (CEOs, CTOs and department heads) to turn complex insurance workflows into configurable solutions, owning delivery, production support and incident resolution.',
-  'Delivered 180+ business modules across RFQ and plan management, E-Cashless claims, TPA portals, aviation insurance and flexible enrollment, integrating payment gateways, wellness platforms and TPAs.',
-  'Helped grow the frontend team from 3 to 9 engineers and lead it hands-on: technical design, code review, mentoring, sprint and release planning, and frontend interviews.',
+  'Own frontend architecture and engineering standards for a multi-tenant React platform with 300+ business modules and 550+ routes.',
+  'Built a backend-driven permission engine and business rules, so pricing and eligibility changes ship without a frontend release.',
+  'Cut production builds from 14 minutes to 3 by moving from Create React App to Vite 6, and later from 2.4 minutes to about 10 seconds with Vite 8.',
+  'Split the broker and insurer applications into separate repositories, and led the React 16 to 18 migration while feature delivery continued.',
+  'Delivered 180+ business modules with the team across claims, quotes, TPA portals and enrollment, working directly with enterprise clients on requirements.',
+  'Set technical direction for a frontend team that grew from 3 to 9 engineers, through design discussions, code review and mentoring.',
 ] as const
 
 /* ------------------------------------------------------------------ */
@@ -574,20 +564,19 @@ export function formatPostDate(iso: string): string {
 export const GITHUB_SECTION = {
   title: 'The work shows up daily.',
   intro:
-    'A live look at public GitHub activity since 2019: the side projects, experiments and small fixes that keep the tools sharp.',
+    'My GitHub contribution calendar since 2019, updated from my public profile.',
 } as const
 
 export const GITHUB_ACTIVITY = {
   username: 'SalmanAhmd',
   profileUrl: 'https://github.com/SalmanAhmd',
   apiUrl: 'https://github-contributions-api.jogruber.de/v4/SalmanAhmd?y=all',
-  fallbackImage: 'contributions.png',
   snapshotFile: 'github-snapshot.json',
   cacheKey: 'github-activity:SalmanAhmd:v1',
   cacheTtlMs: 12 * 60 * 60 * 1000,
   requestTimeoutMs: 8000,
   readoutDefault: 'Hover or tap a square to see the day.',
-  fallbackNote: 'Live feed unavailable, showing the static snapshot.',
+  fallbackNote: 'The contribution calendar could not load.',
   snapshotNote: 'Live feed unavailable, showing the last saved snapshot',
   fallbackTotals: githubTotals as Record<string, number>,
 } as const

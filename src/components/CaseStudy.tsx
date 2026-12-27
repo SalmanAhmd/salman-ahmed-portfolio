@@ -34,22 +34,37 @@ function Layers() {
 
   return (
     <div id="architecture" className="mt-20 grid gap-x-14 lg:mt-28 lg:grid-cols-12">
-      <ol ref={listRef} className="lg:col-span-5 lg:py-[6vh]">
+      {/* Phones have no portal beside the text, so the layers collapse to a short list there. */}
+      <ol className="border-b border-line lg:hidden">
+        {CASE_LAYERS.map((layer) => (
+          <li key={layer.id} className="border-t border-line">
+            <details className="group/layer">
+              <summary className="group flex min-h-16 cursor-pointer list-none items-center justify-between gap-4 py-4 [&::-webkit-details-marker]:hidden">
+                <h3 className="text-2xl">{layer.title}</h3>
+                <Icon name="plus" className="text-xl group-open/layer:rotate-45" />
+              </summary>
+              <p className="max-w-lg pb-6 text-body leading-relaxed text-ink-muted sm:text-base">{layer.detail}</p>
+            </details>
+          </li>
+        ))}
+      </ol>
+
+      <ol ref={listRef} className="hidden lg:col-span-5 lg:block lg:py-[6vh]">
         {CASE_LAYERS.map((layer) => (
           <li
             key={layer.id}
             id={`layer-${layer.id}`}
             data-id={layer.id}
-            className="border-t border-line py-7 lg:py-10"
+            className="border-t border-line py-10"
           >
             <h3
-              className={`text-2xl transition-colors duration-500 sm:text-3xl ${
-                active === layer.id ? '' : 'lg:text-ink-faint'
+              className={`text-3xl transition-colors duration-500 ${
+                active === layer.id ? '' : 'text-ink-faint'
               }`}
             >
               {layer.title}
             </h3>
-            <p className="mt-3 max-w-lg text-body leading-relaxed text-ink-muted sm:text-base">{layer.detail}</p>
+            <p className="mt-3 max-w-lg text-base leading-relaxed text-ink-muted">{layer.detail}</p>
           </li>
         ))}
       </ol>

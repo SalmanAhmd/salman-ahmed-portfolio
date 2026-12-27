@@ -46,7 +46,7 @@ Craft and engineering in equal weight. The site itself is meant as evidence: an 
 - Case study metrics, architecture layers and challenges: `CASE_METRICS`, `CASE_LAYERS`, `CASE_CHALLENGES` in `src/data/content.ts`.
 - Career timeline (`JOURNEY`), experience points, stack, and projects (Employee Benefit Platform, React Native apps, Life OS, Finance OS, LinkCraft; others are `hidden`) in `content.ts` and `source/projects.ts`.
 - Blog posts in `ALL_POSTS` (`src/data/source/posts.ts`).
-- Live GitHub activity: `public/github-snapshot.json`, `src/data/github-totals.json`, `public/contributions.png`.
+- Live GitHub activity: `public/github-snapshot.json`, `src/data/github-totals.json`. Show the calendar only, not contribution totals.
 - Resume: `public/SalmanResume.pdf`.
 - **Absent, do not fabricate:** testimonials, client logos, employer screenshots of internal products, or metrics beyond those in `content.ts`.
 
